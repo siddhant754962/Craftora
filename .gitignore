@@ -1,0 +1,70 @@
+# Virtual Environment
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Environment Variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+
+# Environment
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Database
+db.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+
+# Media
+media/
+
+# Static collection
+staticfiles/
+
+
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+venv/
+.venv/
+env/
+
+db.sqlite3
+*.sqlite3
+
+media/
+staticfiles/
+.DS_Store
+.vscode/
+.idea/

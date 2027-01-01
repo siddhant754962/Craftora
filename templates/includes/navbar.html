@@ -1,0 +1,1062 @@
+<nav class="navbar navbar-expand-lg craftora-navbar sticky-top">
+    <div class="container">
+
+        <!-- BRAND -->
+        <a class="navbar-brand craftora-brand" href="{% url 'home' %}">
+            <span class="brand-icon">
+                <i class="bi bi-flower1"></i>
+            </span>
+
+            <span class="brand-text-wrap">
+                <span class="brand-name">Craftora</span>
+                <small>Handmade with Love</small>
+            </span>
+        </a>
+
+        <!-- MOBILE TOGGLE -->
+        <button class="navbar-toggler craftora-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#craftoraNavbar"
+                aria-controls="craftoraNavbar"
+                aria-expanded="false"
+                aria-label="Open navigation menu">
+
+            <span class="toggler-line"></span>
+            <span class="toggler-line"></span>
+            <span class="toggler-line"></span>
+        </button>
+
+        <!-- NAVIGATION CONTENT -->
+        <div class="collapse navbar-collapse craftora-collapse"
+             id="craftoraNavbar">
+
+            <!-- MAIN NAVIGATION -->
+            <ul class="navbar-nav craftora-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">
+                        <i class="bi bi-house-door"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/products/">
+                        <i class="bi bi-grid"></i>
+                        Shop
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/custom-orders/">
+                        <i class="bi bi-palette"></i>
+                        Custom Crafts
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/sellers/">
+                        <i class="bi bi-brush"></i>
+                        For Artists
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/#about">
+                        <i class="bi bi-info-circle"></i>
+                        About
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- RIGHT ACTIONS -->
+            <div class="craftora-actions">
+
+                <!-- SHOPPING ACTIONS -->
+                <div class="shopping-actions">
+
+                    <a href="/products/"
+                       class="craftora-action-icon"
+                       aria-label="Search products"
+                       title="Search Products">
+                        <i class="bi bi-search"></i>
+                        <span class="mobile-action-label">Search Products</span>
+                    </a>
+
+                    <a href="/cart/wishlist/page/"
+                       class="craftora-action-icon wishlist-nav-icon"
+                       aria-label="My Wishlist"
+                       title="My Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="mobile-action-label">My Wishlist</span>
+                    </a>
+
+                    <a href="/cart/page/"
+                       class="craftora-action-icon"
+                       aria-label="Shopping Cart"
+                       title="Shopping Cart">
+                        <i class="bi bi-bag"></i>
+                        <span class="mobile-action-label">Shopping Cart</span>
+                    </a>
+
+                </div>
+
+                <!-- LOGGED IN ACTIONS -->
+                <div id="loggedInActions"
+                     class="logged-in-actions d-none">
+
+                    <!-- NOTIFICATIONS -->
+                    <div class="dropdown notification-dropdown">
+
+                        <button class="craftora-action-icon notification-bell"
+                                type="button"
+                                id="notificationBell"
+                                data-bs-toggle="dropdown"
+                                data-bs-auto-close="outside"
+                                aria-expanded="false"
+                                aria-label="Notifications">
+
+                            <i class="bi bi-bell"></i>
+
+                            <span id="notificationBadge"
+                                  class="notification-badge d-none">
+                                0
+                            </span>
+
+                            <span class="mobile-action-label">
+                                Notifications
+                            </span>
+
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end notification-menu"
+                             aria-labelledby="notificationBell">
+
+                            <div class="notification-header">
+
+                                <div>
+                                    <h6 class="mb-0">Notifications</h6>
+
+                                    <small class="text-muted"
+                                           id="notificationSubtitle">
+                                        Stay updated with Craftora
+                                    </small>
+                                </div>
+
+                                <button type="button"
+                                        id="markAllNotificationsRead"
+                                        class="btn btn-sm notification-mark-all">
+                                    Mark all read
+                                </button>
+
+                            </div>
+
+                            <div id="notificationList"
+                                 class="notification-list">
+
+                                <div class="notification-empty">
+                                    <i class="bi bi-bell-slash"></i>
+                                    <p>No notifications yet</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- MY ORDERS -->
+                    <a href="/orders/my-orders/"
+                       class="account-action">
+
+                        <i class="bi bi-box-seam"></i>
+                        <span>My Orders</span>
+
+                    </a>
+
+                    <!-- MY ACCOUNT -->
+                    <a href="/accounts/profile-page/"
+                       class="account-action">
+
+                        <i class="bi bi-person-circle"></i>
+                        <span>My Account</span>
+
+                    </a>
+
+                    <!-- LOGOUT -->
+                    <button type="button"
+                            id="logoutButton"
+                            class="logout-action">
+
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Logout</span>
+
+                    </button>
+
+                </div>
+
+                <!-- LOGGED OUT ACTIONS -->
+                <div id="loggedOutActions"
+                     class="logged-out-actions">
+
+                    <a href="/accounts/login-page/"
+                       class="login-link">
+                        Login
+                    </a>
+
+                    <a href="/accounts/register-page/"
+                       class="join-button">
+                        <span>Join Craftora</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- NAVBAR AUTHENTICATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loggedInActions =
+        document.getElementById("loggedInActions");
+
+    const loggedOutActions =
+        document.getElementById("loggedOutActions");
+
+    if (!loggedInActions || !loggedOutActions) return;
+
+    function updateNavbarAuth() {
+
+        const accessToken =
+            sessionStorage.getItem("craftora_access");
+
+        if (accessToken) {
+
+            loggedInActions.classList.remove("d-none");
+            loggedInActions.classList.add("is-visible");
+
+            loggedOutActions.classList.add("d-none");
+
+        } else {
+
+            loggedInActions.classList.add("d-none");
+            loggedInActions.classList.remove("is-visible");
+
+            loggedOutActions.classList.remove("d-none");
+
+        }
+    }
+
+    updateNavbarAuth();
+
+    window.addEventListener("storage", updateNavbarAuth);
+
+    // Update when authentication changes in the same tab.
+    window.addEventListener("craftora-auth-changed", updateNavbarAuth);
+
+});
+</script>
+
+
+<!-- PREMIUM CRAFTORA NAVBAR CSS -->
+<style>
+
+/* =========================================
+   1. MAIN NAVBAR
+========================================= */
+
+.craftora-navbar {
+    background: rgba(255, 252, 247, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(183, 121, 69, 0.15);
+
+    box-shadow: 0 4px 20px rgba(41, 40, 32, 0.045);
+
+    padding: 12px 0;
+
+    z-index: 1050;
+}
+
+.craftora-navbar .container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   2. BRAND
+========================================= */
+
+.craftora-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none !important;
+    padding: 0;
+    margin: 0;
+}
+
+.craftora-brand .brand-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #B77945;
+    color: #fff;
+
+    border-radius: 14px 14px 14px 4px;
+
+    font-size: 24px;
+
+    box-shadow: 0 5px 14px rgba(183, 121, 69, 0.2);
+
+    transition: 0.3s ease;
+}
+
+.craftora-brand:hover .brand-icon {
+    transform: rotate(-8deg);
+}
+
+.brand-text-wrap {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.craftora-brand .brand-name {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    color: #292820;
+}
+
+.craftora-brand .brand-text-wrap small {
+    color: #B77945;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   3. DESKTOP NAVIGATION
+========================================= */
+
+.craftora-nav {
+    align-items: center;
+    gap: 3px;
+}
+
+.craftora-nav .nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 11px 12px !important;
+
+    color: #514c42 !important;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 8px;
+
+    transition: all 0.25s ease;
+}
+
+.craftora-nav .nav-link i {
+    font-size: 14px;
+    color: #B77945;
+}
+
+.craftora-nav .nav-link:hover {
+    color: #B77945 !important;
+    background: #F7F1E8;
+}
+
+
+/* =========================================
+   4. RIGHT ACTIONS
+========================================= */
+
+.craftora-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.shopping-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.craftora-action-icon {
+    position: relative;
+
+    width: 39px;
+    height: 39px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #292820;
+
+    font-size: 18px;
+
+    text-decoration: none !important;
+
+    transition: all 0.25s ease;
+}
+
+.craftora-action-icon:hover {
+    background: #F7F1E8;
+    color: #B77945;
+    transform: translateY(-2px);
+}
+
+.mobile-action-label {
+    display: none;
+}
+
+
+/* =========================================
+   5. LOGIN / REGISTER
+========================================= */
+
+.logged-out-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.login-link {
+    color: #292820 !important;
+    text-decoration: none !important;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.login-link:hover {
+    color: #B77945 !important;
+}
+
+.join-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 17px;
+
+    border-radius: 9px;
+
+    background: #B77945;
+    color: white !important;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+
+    box-shadow: 0 4px 12px rgba(183, 121, 69, 0.16);
+
+    transition: all 0.25s ease;
+}
+
+.join-button:hover {
+    background: #925b32;
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.join-button i {
+    transition: transform 0.2s ease;
+}
+
+.join-button:hover i {
+    transform: translateX(3px);
+}
+
+
+/* =========================================
+   6. LOGGED IN ACTIONS
+========================================= */
+
+.logged-in-actions {
+    align-items: center;
+    gap: 12px;
+}
+
+.logged-in-actions.is-visible {
+    display: flex !important;
+}
+
+.account-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #514c42 !important;
+    text-decoration: none !important;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.account-action:hover {
+    color: #B77945 !important;
+}
+
+.account-action i {
+    color: #B77945;
+    font-size: 16px;
+}
+
+.logout-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #ead5ce;
+    border-radius: 8px;
+
+    background: #fff7f4;
+    color: #a34d3e;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.logout-action:hover {
+    background: #a34d3e;
+    color: white;
+}
+
+
+/* =========================================
+   7. NOTIFICATIONS
+========================================= */
+
+.notification-bell {
+    cursor: pointer;
+}
+
+.notification-badge {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    min-width: 18px;
+    height: 18px;
+
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #B77945;
+    color: #fff;
+
+    border: 2px solid #fff;
+    border-radius: 50px;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.notification-menu {
+    width: 360px;
+    max-width: calc(100vw - 30px);
+
+    padding: 0;
+
+    border: 1px solid #eee5dc;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+
+    overflow: hidden;
+}
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 16px;
+
+    border-bottom: 1px solid #eee5dc;
+    background: #fffdf9;
+}
+
+.notification-header h6 {
+    color: #292820;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.notification-header small {
+    font-size: 11px;
+}
+
+.notification-mark-all {
+    color: #B77945;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.notification-mark-all:hover {
+    color: #925b32;
+}
+
+.notification-list {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.notification-empty {
+    padding: 35px 15px;
+    text-align: center;
+    color: #999;
+}
+
+.notification-empty i {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.notification-empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. MOBILE MENU BUTTON
+========================================= */
+
+.craftora-toggler {
+    width: 43px;
+    height: 43px;
+
+    display: none;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: 1px solid #ead9c8 !important;
+    border-radius: 11px;
+
+    background: #fffaf4;
+
+    box-shadow: none !important;
+}
+
+.craftora-toggler:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(183,121,69,0.12) !important;
+}
+
+.toggler-line {
+    width: 19px;
+    height: 2px;
+
+    display: block;
+
+    background: #B77945;
+    border-radius: 5px;
+
+    transition: 0.25s ease;
+}
+
+.craftora-toggler[aria-expanded="true"] .toggler-line:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.craftora-toggler[aria-expanded="true"] .toggler-line:nth-child(2) {
+    opacity: 0;
+}
+
+.craftora-toggler[aria-expanded="true"] .toggler-line:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================================
+   9. TABLET & MOBILE
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .craftora-navbar {
+        padding: 10px 0;
+    }
+
+    .craftora-navbar .container {
+        justify-content: space-between;
+    }
+
+    .craftora-brand .brand-icon {
+        width: 41px;
+        height: 41px;
+        font-size: 21px;
+    }
+
+    .craftora-brand .brand-name {
+        font-size: 23px;
+    }
+
+    .craftora-toggler {
+        display: flex;
+    }
+
+    /* COLLAPSED MENU */
+
+    .craftora-collapse {
+        flex-basis: 100%;
+        width: 100%;
+
+        margin-top: 14px;
+        padding: 15px;
+
+        background: #fffdf9;
+
+        border: 1px solid #eee3d7;
+        border-radius: 15px;
+
+        box-shadow: 0 12px 30px rgba(41,40,32,0.07);
+    }
+
+    /* NAVIGATION SECTION */
+
+    .craftora-nav {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 4px;
+
+        margin: 0 !important;
+        padding-bottom: 13px;
+
+        border-bottom: 1px solid #eee5dc;
+    }
+
+    .craftora-nav .nav-link {
+        width: 100%;
+
+        padding: 12px 13px !important;
+
+        font-size: 14px;
+
+        border-radius: 9px;
+    }
+
+    .craftora-nav .nav-link i {
+        width: 22px;
+        font-size: 16px;
+    }
+
+    .craftora-nav .nav-link:hover {
+        background: #f7f1e8;
+    }
+
+    /* ACTION SECTION */
+
+    .craftora-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        gap: 13px;
+
+        padding-top: 14px;
+    }
+
+    .shopping-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+
+        padding-bottom: 13px;
+
+        border-bottom: 1px solid #eee5dc;
+    }
+
+    .shopping-actions .craftora-action-icon {
+        width: 100%;
+        height: auto;
+
+        min-height: 55px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+
+        background: #f8f3ec;
+        border-radius: 10px;
+
+        font-size: 18px;
+    }
+
+    .mobile-action-label {
+        display: block;
+
+        color: #514c42;
+
+        font-size: 10px;
+        font-weight: 650;
+    }
+
+    /* LOGGED IN */
+
+    .logged-in-actions,
+    .logged-in-actions.is-visible {
+        width: 100%;
+
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 7px;
+    }
+
+    .logged-in-actions.d-none {
+        display: none !important;
+    }
+
+    .account-action {
+        width: 100%;
+
+        padding: 12px;
+
+        background: #f8f3ec;
+        border-radius: 9px;
+
+        font-size: 13px;
+    }
+
+    .account-action i {
+        width: 22px;
+    }
+
+    .logout-action {
+        width: 100%;
+
+        justify-content: center;
+
+        margin-top: 3px;
+        padding: 11px;
+    }
+
+    /* LOGGED OUT */
+
+    .logged-out-actions {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .logged-out-actions.d-none {
+        display: none !important;
+    }
+
+    .login-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 11px;
+
+        background: #f8f3ec;
+        border-radius: 9px;
+
+        font-size: 13px;
+    }
+
+    .join-button {
+        width: 100%;
+        justify-content: center;
+
+        padding: 12px;
+    }
+
+    /* NOTIFICATIONS */
+
+    .notification-dropdown {
+        width: 100%;
+    }
+
+    .notification-bell {
+        width: 100%;
+
+        min-height: 44px;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+
+        padding: 10px 12px;
+
+        background: #f8f3ec;
+        border-radius: 9px;
+
+        font-size: 15px;
+    }
+
+    .notification-bell .mobile-action-label {
+        font-size: 13px;
+    }
+
+    .notification-badge {
+        top: 5px;
+        left: 25px;
+        right: auto;
+    }
+
+    .notification-menu {
+        width: 100%;
+        max-width: 100%;
+
+        position: relative !important;
+        transform: none !important;
+
+        margin-top: 8px !important;
+    }
+
+}
+
+
+/* =========================================
+   10. SMALL MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+
+    .craftora-navbar {
+        padding: 9px 0;
+    }
+
+    .craftora-navbar .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .craftora-brand {
+        gap: 8px;
+    }
+
+    .craftora-brand .brand-icon {
+        width: 39px;
+        height: 39px;
+
+        border-radius: 12px 12px 12px 4px;
+    }
+
+    .craftora-brand .brand-name {
+        font-size: 21px;
+    }
+
+    .craftora-brand .brand-text-wrap small {
+        font-size: 8px;
+        letter-spacing: 0.9px;
+    }
+
+    .craftora-toggler {
+        width: 40px;
+        height: 40px;
+    }
+
+    .craftora-collapse {
+        padding: 12px;
+        margin-top: 11px;
+
+        border-radius: 12px;
+    }
+
+    .notification-menu {
+        max-height: 75vh;
+    }
+
+}
+
+
+/* =========================================
+   11. ANIMATIONS & ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .craftora-collapse.collapsing {
+        transition: height 0.3s ease;
+    }
+
+    .craftora-nav .nav-link,
+    .craftora-action-icon,
+    .account-action,
+    .join-button {
+        transition: all 0.2s ease;
+    }
+
+}
+
+.craftora-navbar a:focus-visible,
+.craftora-navbar button:focus-visible {
+    outline: 2px solid #B77945;
+    outline-offset: 3px;
+}
+
+</style>

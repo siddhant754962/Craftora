@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Shopping Cart | Craftora
+{% endblock %}
+
+{% block content %}
+
+<section class="section-padding">
+
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="text-center mb-5">
+
+            <span class="hero-label">
+                Your Collection
+            </span>
+
+            <h1 class="section-title mt-2">
+                Shopping Cart
+            </h1>
+
+            <p class="section-subtitle">
+                Your favourite handmade creations, all in one place.
+            </p>
+
+        </div>
+
+        <!-- Cart Content -->
+        <div id="cartContainer">
+
+            <div class="text-center py-5">
+                <div class="spinner-border text-warning"></div>
+                <p class="text-muted mt-3">Loading your cart...</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

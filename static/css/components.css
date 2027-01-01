@@ -1,0 +1,783 @@
+
+/* =====================================================
+   CRAFTORA PREMIUM COMPONENTS
+   Version 2.0
+===================================================== */
+
+
+/* =====================================================
+   1. BUTTON COMPONENTS
+===================================================== */
+
+.btn-primary-craftora {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 28px;
+
+    background: var(--terracotta);
+    color: var(--white);
+
+    border: 1px solid var(--terracotta);
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    box-shadow: 0 7px 18px rgba(183, 121, 69, 0.16);
+
+    transition: var(--transition);
+}
+
+.btn-primary-craftora:hover {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--white);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 25px rgba(41, 40, 32, 0.18);
+}
+
+.btn-primary-craftora:active {
+    transform: translateY(-1px);
+}
+
+
+.btn-outline-craftora {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 28px;
+
+    background: transparent;
+    border: 1px solid var(--terracotta);
+    color: var(--terracotta);
+
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.btn-outline-craftora:hover {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--white);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 22px rgba(183, 121, 69, 0.18);
+}
+
+
+/* =====================================================
+   2. HERO SECTION
+===================================================== */
+
+.hero-section {
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(221, 190, 169, 0.35),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #F7F1E8 0%,
+            #FBF7F1 55%,
+            #F0E4D6 100%
+        );
+
+    padding: 95px 0 105px;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* Decorative background circles */
+
+.hero-section::before {
+    content: "";
+
+    position: absolute;
+    width: 380px;
+    height: 380px;
+
+    top: -190px;
+    left: -130px;
+
+    border: 1px solid rgba(183, 121, 69, 0.12);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.hero-section::after {
+    content: "";
+
+    position: absolute;
+    width: 250px;
+    height: 250px;
+
+    right: -100px;
+    bottom: -130px;
+
+    border: 1px solid rgba(107, 112, 92, 0.15);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* Hero label */
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--terracotta);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.hero-label::before {
+    content: "";
+
+    width: 27px;
+    height: 2px;
+
+    background: var(--terracotta);
+}
+
+
+/* Hero heading */
+
+.hero-title {
+    position: relative;
+    z-index: 1;
+
+    font-family: var(--heading-font);
+
+    font-size: clamp(40px, 5.3vw, 72px);
+
+    font-weight: 700;
+    line-height: 1.13;
+
+    letter-spacing: -1.5px;
+
+    margin: 18px 0 22px;
+
+    max-width: 700px;
+
+    color: var(--charcoal);
+}
+
+.hero-title span {
+    color: var(--terracotta);
+    font-style: italic;
+}
+
+
+/* Hero description */
+
+.hero-description {
+    max-width: 490px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin-bottom: 30px;
+}
+
+
+/* Hero buttons spacing */
+
+.hero-section .btn-primary-craftora,
+.hero-section .btn-outline-craftora {
+    margin-right: 8px;
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   3. HERO ARTWORK
+===================================================== */
+
+.hero-artwork {
+    position: relative;
+
+    min-height: 450px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 48% 48% 18px 18px;
+
+    background:
+        radial-gradient(
+            circle at 70% 25%,
+            #E8C5A5 0 13%,
+            transparent 13.5%
+        ),
+        radial-gradient(
+            circle at 30% 65%,
+            #A6A88A 0 17%,
+            transparent 17.5%
+        ),
+        linear-gradient(
+            140deg,
+            #DDBEA9,
+            #B77945
+        );
+
+    box-shadow:
+        0 25px 60px rgba(41, 40, 32, 0.15),
+        inset 0 0 50px rgba(255,255,255,0.12);
+
+    transform-style: preserve-3d;
+
+    transition: var(--transition-slow);
+}
+
+.hero-artwork:hover {
+    transform: translateY(-7px) rotateY(-3deg);
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* Decorative inner border */
+
+.hero-artwork::before {
+    content: "";
+
+    position: absolute;
+    inset: 16px;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: inherit;
+
+    pointer-events: none;
+}
+
+
+/* Artwork caption */
+
+.hero-artwork::after {
+    content: "HANDMADE WITH LOVE";
+
+    position: absolute;
+    bottom: 35px;
+
+    color: var(--white);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    text-align: center;
+}
+
+
+/* Artwork icon */
+
+.hero-artwork i {
+    position: relative;
+    z-index: 2;
+
+    font-size: clamp(85px, 10vw, 130px);
+
+    color: rgba(255,255,255,0.92);
+
+    filter: drop-shadow(0 12px 18px rgba(41,40,32,.18));
+
+    animation: heroFloat 5s ease-in-out infinite;
+}
+
+
+/* Floating animation */
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+
+/* =====================================================
+   4. CATEGORY SECTION
+===================================================== */
+
+.category-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 190px;
+    height: 100%;
+
+    padding: 30px 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FBF7F1,
+            #F0E4D6
+        );
+
+    text-align: center;
+
+    border: 1px solid rgba(183,121,69,0.10);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    transform-style: preserve-3d;
+
+    box-shadow: 0 5px 18px rgba(41,40,32,0.04);
+
+    transition: var(--transition-slow);
+}
+
+
+/* Decorative circle */
+
+.category-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    top: -45px;
+    right: -35px;
+
+    border: 1px solid rgba(183,121,69,0.13);
+    border-radius: 50%;
+
+    transition: var(--transition);
+
+    pointer-events: none;
+}
+
+
+/* Bottom accent */
+
+.category-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 35px;
+    height: 3px;
+
+    bottom: 17px;
+
+    background: var(--terracotta);
+
+    border-radius: 10px;
+
+    opacity: 0;
+
+    transform: scaleX(0);
+
+    transition: var(--transition);
+}
+
+
+.category-card:hover {
+    transform: translateY(-8px) rotateX(2deg);
+
+    background: linear-gradient(
+        145deg,
+        #F7F1E8,
+        #EAD7C5
+    );
+
+    box-shadow: 0 18px 35px rgba(41,40,32,0.11);
+
+    border-color: rgba(183,121,69,0.28);
+}
+
+
+.category-card:hover::before {
+    transform: scale(1.3);
+}
+
+.category-card:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+
+.category-card i {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 66px;
+    height: 66px;
+
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+
+    color: var(--terracotta);
+
+    background: rgba(255,255,255,0.72);
+
+    font-size: 30px;
+
+    box-shadow: 0 6px 18px rgba(41,40,32,0.05);
+
+    transition: var(--transition);
+}
+
+
+.category-card:hover i {
+    color: var(--white);
+    background: var(--terracotta);
+
+    transform: translateY(-4px) rotate(-7deg);
+}
+
+
+.category-card h5 {
+    position: relative;
+    z-index: 1;
+
+    margin: 0;
+
+    font-family: var(--heading-font);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    color: var(--charcoal);
+}
+
+
+.category-card p {
+    position: relative;
+    z-index: 1;
+
+    margin: 8px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   5. FEATURE CARDS
+===================================================== */
+
+.feature-card {
+    position: relative;
+
+    height: 100%;
+
+    padding: 32px 27px;
+
+    background: var(--white);
+
+    border: 1px solid rgba(41,40,32,0.08);
+    border-radius: 17px;
+
+    box-shadow: 0 6px 20px rgba(41,40,32,0.04);
+
+    overflow: hidden;
+
+    transition: var(--transition-slow);
+}
+
+
+.feature-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--terracotta);
+
+    transition: width .4s ease;
+}
+
+
+.feature-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(183,121,69,0.22);
+
+    box-shadow: 0 20px 40px rgba(41,40,32,0.09);
+}
+
+
+.feature-card:hover::before {
+    width: 100%;
+}
+
+
+.feature-card i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    color: var(--terracotta);
+
+    background: var(--cream);
+
+    border-radius: 15px;
+
+    font-size: 27px;
+
+    transition: var(--transition);
+}
+
+
+.feature-card:hover i {
+    color: var(--white);
+    background: var(--terracotta);
+
+    transform: rotate(-5deg) scale(1.05);
+}
+
+
+.feature-card h5 {
+    margin: 20px 0 10px;
+
+    font-family: var(--heading-font);
+
+    font-size: 19px;
+    font-weight: 700;
+
+    color: var(--charcoal);
+}
+
+
+.feature-card p {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.9;
+
+    margin-bottom: 0;
+}
+
+
+/* =====================================================
+   6. RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        padding: 70px 0;
+    }
+
+    .hero-artwork {
+        min-height: 370px;
+    }
+
+    .category-card {
+        min-height: 170px;
+        padding: 25px 14px;
+    }
+
+    .feature-card {
+        padding: 27px 22px;
+    }
+
+}
+
+
+/* =====================================================
+   7. RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .hero-section {
+        padding: 55px 0 60px;
+        text-align: center;
+    }
+
+    .hero-label {
+        justify-content: center;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-title {
+        max-width: 100%;
+
+        font-size: clamp(36px, 9vw, 48px);
+
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+
+        margin: 15px 0;
+    }
+
+    .hero-description {
+        max-width: 100%;
+
+        margin: 0 auto 23px;
+
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .hero-section .btn-primary-craftora,
+    .hero-section .btn-outline-craftora {
+        margin-right: 3px;
+        margin-left: 3px;
+    }
+
+    .hero-artwork {
+        min-height: 330px;
+
+        max-width: 440px;
+
+        margin: 35px auto 0;
+
+        border-radius: 45% 45% 15px 15px;
+    }
+
+    .hero-artwork::after {
+        bottom: 25px;
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .category-card {
+        min-height: 155px;
+        padding: 23px 10px;
+        border-radius: 13px;
+    }
+
+    .category-card i {
+        width: 54px;
+        height: 54px;
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+
+    .category-card h5 {
+        font-size: 14px;
+    }
+
+    .feature-card {
+        padding: 25px 20px;
+    }
+
+    .feature-card h5 {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =====================================================
+   8. RESPONSIVE — SMALL MOBILE
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .hero-section {
+        padding: 45px 0;
+    }
+
+    .hero-title {
+        font-size: 35px;
+    }
+
+    .hero-artwork {
+        min-height: 270px;
+    }
+
+    .btn-primary-craftora,
+    .btn-outline-craftora {
+        padding: 11px 18px;
+        font-size: 11px;
+    }
+
+    .category-card {
+        min-height: 140px;
+    }
+
+    .category-card i {
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+    }
+
+    .category-card h5 {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================================
+   9. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-artwork i {
+        animation: none;
+    }
+
+    .hero-artwork,
+    .category-card,
+    .feature-card,
+    .btn-primary-craftora,
+    .btn-outline-craftora {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,65 @@
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: #292820;
+    border-bottom: 1px solid #f1ebe5;
+    position: relative;
+    transition: background 0.2s ease;
+}
+
+.notification-item:hover {
+    background: #faf6f1;
+    color: #292820;
+}
+
+.notification-item.unread {
+    background: #fbf7f1;
+}
+
+.notification-item-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f1e5d8;
+    color: #B77945;
+    font-size: 17px;
+}
+
+.notification-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-item-content strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.notification-item-content p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
+
+.notification-item-content small {
+    font-size: 10px;
+    color: #999;
+}
+
+.notification-unread-dot {
+    width: 8px;
+    height: 8px;
+    background: #B77945;
+    border-radius: 50%;
+    margin-top: 7px;
+}

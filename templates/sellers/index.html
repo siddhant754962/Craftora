@@ -1,0 +1,1257 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sell Your Art | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+/* =====================================================
+   CRAFTORA ARTIST PAGE — PREMIUM RESPONSIVE DESIGN
+===================================================== */
+
+.artist-page {
+    --art-dark: #292820;
+    --art-brown: #514334;
+    --art-cream: #F7F1E8;
+    --art-gold: #DDBEA9;
+    --art-terracotta: #B77945;
+    --art-muted: #77746B;
+
+    width: 100%;
+    overflow: hidden;
+    background: var(--art-cream);
+    color: var(--art-dark);
+    isolation: isolate;
+}
+
+.artist-page,
+.artist-page * {
+    box-sizing: border-box;
+}
+
+.artist-page img {
+    display: block;
+    max-width: 100%;
+}
+
+.artist-page a {
+    text-decoration: none;
+}
+
+.artist-page h1,
+.artist-page h2,
+.artist-page h3,
+.artist-page h4,
+.artist-page p {
+    overflow-wrap: break-word;
+}
+
+.artist-page section {
+    position: relative;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.artist-page .artist-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 95px 0 105px;
+    color: #fff !important;
+    background:
+        radial-gradient(circle at 78% 30%, rgba(183,121,69,.28), transparent 32%),
+        radial-gradient(circle at 10% 90%, rgba(221,190,169,.13), transparent 30%),
+        linear-gradient(125deg, #24231e, #514334);
+}
+
+.artist-page .artist-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .13;
+    pointer-events: none;
+    background-image: radial-gradient(#ddbEA9 1px, transparent 1px);
+    background-size: 27px 27px;
+    animation: artistPattern 28s linear infinite;
+}
+
+.artist-page .artist-hero::after {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    right: -160px;
+    top: -210px;
+    border: 1px solid rgba(221,190,169,.28);
+    border-radius: 50%;
+    box-shadow: 0 0 70px rgba(221,190,169,.12);
+    pointer-events: none;
+    animation: artistOrbit 24s linear infinite;
+}
+
+@keyframes artistPattern {
+    to { background-position: 120px 120px; }
+}
+
+@keyframes artistOrbit {
+    to { transform: rotate(360deg); }
+}
+
+.artist-page .artist-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.artist-page .artist-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #E7C7A8 !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.artist-page .artist-eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: #E7C7A8;
+}
+
+.artist-page .artist-hero h1 {
+    max-width: 650px;
+    margin: 24px 0;
+    color: #fff !important;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(40px, 5.3vw, 68px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+    text-shadow: 0 5px 25px rgba(0,0,0,.25);
+}
+
+.artist-page .artist-hero h1 span {
+    display: block;
+    color: #E7C7A8 !important;
+    font-style: italic;
+}
+
+.artist-page .artist-hero-description {
+    max-width: 510px;
+    margin: 0;
+    color: #E9E0D5 !important;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.artist-page .artist-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.artist-page .artist-btn,
+.artist-page .artist-outline-btn {
+    min-height: 52px;
+    padding: 0 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    transition: .3s ease;
+}
+
+.artist-page .artist-btn {
+    color: #fff !important;
+    background: #B77945;
+    border: 1px solid #B77945;
+    box-shadow: 0 10px 25px rgba(183,121,69,.25);
+}
+
+.artist-page .artist-btn:hover {
+    color: #fff !important;
+    background: #965c32;
+    border-color: #965c32;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(183,121,69,.3);
+}
+
+.artist-page .artist-outline-btn {
+    color: #fff !important;
+    border: 1px solid rgba(221,190,169,.65);
+    background: rgba(255,255,255,.05);
+}
+
+.artist-page .artist-outline-btn:hover {
+    color: #292820 !important;
+    background: #fff;
+    transform: translateY(-4px);
+}
+
+.artist-page .artist-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
+    color: #E9DCCD !important;
+    font-size: 11px;
+}
+
+.artist-page .artist-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #E9DCCD !important;
+}
+
+.artist-page .artist-trust i {
+    color: #E7C18C !important;
+    font-size: 15px;
+}
+
+/* =====================================================
+   3D MADHUBANI GALLERY
+===================================================== */
+
+.artist-page .artist-gallery {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    min-height: 490px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1300px;
+    transform-style: preserve-3d;
+}
+
+.artist-page .artist-gallery-glow {
+    position: absolute;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(221,190,169,.35), transparent 70%);
+    filter: blur(25px);
+    animation: galleryGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes galleryGlow {
+    from { transform: scale(.9); opacity: .6; }
+    to { transform: scale(1.2); opacity: 1; }
+}
+
+.artist-page .artist-orbit {
+    position: absolute;
+    width: 90%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(221,190,169,.3);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+    animation: orbitSpin 22s linear infinite;
+    pointer-events: none;
+}
+
+.artist-page .artist-orbit-two {
+    width: 72%;
+    border-style: dashed;
+    transform: rotateY(60deg);
+    animation-duration: 28s;
+    animation-direction: reverse;
+}
+
+@keyframes orbitSpin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+.artist-page .artist-art-card {
+    position: absolute;
+    overflow: hidden;
+    border: 7px solid #EAD7B9;
+    border-radius: 8px;
+    background: #EAD7B9;
+    box-shadow: 0 25px 55px rgba(0,0,0,.42);
+    transform-style: preserve-3d;
+}
+
+.artist-page .artist-art-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artist-page .artist-art-main {
+    z-index: 3;
+    width: 61%;
+    height: 365px;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    transform:
+        rotateX(var(--tilt-x))
+        rotateY(var(--tilt-y))
+        rotateZ(-4deg)
+        translateZ(35px);
+    transition: transform .18s ease-out;
+    animation: mainArtFloat 6s ease-in-out infinite;
+}
+
+@keyframes mainArtFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+.artist-page .artist-art-left {
+    z-index: 2;
+    width: 42%;
+    height: 230px;
+    left: 0;
+    top: 9%;
+    transform: rotateY(12deg) rotateZ(-10deg) translateZ(-25px);
+    animation: sideArtFloat 6s ease-in-out infinite;
+}
+
+.artist-page .artist-art-right {
+    z-index: 4;
+    width: 39%;
+    height: 225px;
+    right: 0;
+    bottom: 7%;
+    transform: rotateY(-12deg) rotateZ(8deg) translateZ(70px);
+    animation: sideArtFloat 6s ease-in-out infinite reverse;
+}
+
+@keyframes sideArtFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -14px; }
+}
+
+.artist-page .artist-art-caption {
+    position: absolute;
+    z-index: 5;
+    bottom: 3%;
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    padding: 11px 17px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(221,190,169,.3);
+    border-radius: 30px;
+    background: rgba(41,40,32,.95);
+    color: #F3DDBD !important;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.artist-page .artist-art-credit {
+    position: absolute;
+    z-index: 6;
+    bottom: -18px;
+    width: 100%;
+    color: #EAD8C2 !important;
+    font-size: 9px;
+    text-align: center;
+}
+
+.artist-page .artist-art-credit a {
+    color: #F1CFA8 !important;
+    text-decoration: underline;
+}
+
+/* Image fallback appearance */
+.artist-page .artist-art-card img,
+.artist-page .artist-showcase-card img {
+    background: #EAD7B9;
+}
+
+/* =====================================================
+   COMMON SECTION STYLES
+===================================================== */
+
+.artist-page .artist-section {
+    padding: 88px 0;
+}
+
+.artist-page .artist-section-heading {
+    max-width: 680px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.artist-page .artist-section-label {
+    color: #A76536 !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.artist-page .artist-section-title {
+    margin: 13px 0;
+    color: #292820 !important;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.artist-page .artist-section-title span {
+    color: #B77945 !important;
+    font-style: italic;
+}
+
+.artist-page .artist-section-description {
+    margin: 0;
+    color: #77746B !important;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   BENEFITS
+===================================================== */
+
+.artist-page .artist-benefits {
+    background: #FFFDFA;
+}
+
+.artist-page .artist-benefit-card {
+    position: relative;
+    height: 100%;
+    padding: 30px 25px;
+    overflow: hidden;
+    border: 1px solid #EEE5DC;
+    border-radius: 15px;
+    background: #fff;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.artist-page .artist-benefit-card:hover {
+    transform: translateY(-9px);
+    border-color: #D8B995;
+    box-shadow: 0 18px 40px rgba(41,40,32,.1);
+}
+
+.artist-page .artist-benefit-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    border-radius: 13px;
+    color: #B77945 !important;
+    background: #F3E8DC;
+    font-size: 24px;
+}
+
+.artist-page .artist-benefit-card h3 {
+    margin: 0 0 11px;
+    color: #292820 !important;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.artist-page .artist-benefit-card p {
+    margin: 0;
+    color: #77746B !important;
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+/* =====================================================
+   HOW IT WORKS
+===================================================== */
+
+.artist-page .artist-process {
+    background: #F7F1E8;
+}
+
+.artist-page .artist-step-card {
+    height: 100%;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.artist-page .artist-step-number {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    border: 1px solid #C89C70;
+    border-radius: 50%;
+    color: #fff !important;
+    background: #B77945;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    box-shadow: 0 8px 22px rgba(183,121,69,.2);
+    transition: transform .3s ease;
+}
+
+.artist-page .artist-step-card:hover .artist-step-number {
+    transform: scale(1.1) rotate(8deg);
+}
+
+.artist-page .artist-step-card h3 {
+    margin-bottom: 10px;
+    color: #292820 !important;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.artist-page .artist-step-card p {
+    max-width: 280px;
+    margin: auto;
+    color: #77746B !important;
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+/* =====================================================
+   ARTWORK SHOWCASE
+===================================================== */
+
+.artist-page .artist-showcase {
+    background: #FFFDFA;
+}
+
+.artist-page .artist-showcase-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #EEE5DC;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(41,40,32,.06);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.artist-page .artist-showcase-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(41,40,32,.12);
+}
+
+.artist-page .artist-showcase-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform .65s ease;
+}
+
+.artist-page .artist-showcase-card:hover img {
+    transform: scale(1.07);
+}
+
+.artist-page .artist-showcase-info {
+    padding: 18px;
+    background: #fff;
+}
+
+.artist-page .artist-showcase-info h3 {
+    margin: 0 0 6px;
+    color: #292820 !important;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.artist-page .artist-showcase-info p {
+    margin: 0 0 10px;
+    color: #77746B !important;
+    font-size: 12px;
+}
+
+.artist-page .artist-showcase-info small {
+    display: block;
+    color: #77746B !important;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.artist-page .artist-showcase-info small a {
+    color: #A76536 !important;
+    text-decoration: underline;
+}
+
+/* =====================================================
+   FINAL CTA
+===================================================== */
+
+.artist-page .artist-cta-section {
+    padding: 70px 0;
+    background: #F7F1E8;
+}
+
+.artist-page .artist-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 65px 25px;
+    border-radius: 18px;
+    text-align: center;
+    color: #fff !important;
+    background:
+        radial-gradient(circle at 80% 0%, rgba(221,190,169,.18), transparent 35%),
+        linear-gradient(120deg, #292820, #514334);
+}
+
+.artist-page .artist-cta::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 300px;
+    height: 300px;
+    top: -190px;
+    left: -100px;
+    border: 1px solid rgba(221,190,169,.35);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(221,190,169,.12);
+    animation: artistOrbit 18s linear infinite;
+}
+
+.artist-page .artist-cta .artist-section-label {
+    color: #E7C7A8 !important;
+}
+
+.artist-page .artist-cta h2 {
+    max-width: 650px;
+    margin: 15px auto;
+    color: #fff !important;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(29px, 4vw, 45px);
+    line-height: 1.2;
+}
+
+.artist-page .artist-cta p {
+    max-width: 540px;
+    margin: 0 auto 28px;
+    color: #E9DED0 !important;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+    .artist-page .artist-hero {
+        padding: 75px 0 85px;
+    }
+
+    .artist-page .artist-gallery {
+        min-height: 430px;
+        margin-top: 25px;
+    }
+
+    .artist-page .artist-art-main {
+        height: 325px;
+    }
+}
+
+@media (max-width: 767px) {
+    .artist-page .artist-hero {
+        padding: 60px 0 70px;
+        text-align: center;
+    }
+
+    .artist-page .artist-eyebrow {
+        justify-content: center;
+    }
+
+    .artist-page .artist-hero h1 {
+        margin: 20px auto;
+        font-size: clamp(37px, 9vw, 52px);
+        letter-spacing: -1px;
+    }
+
+    .artist-page .artist-hero-description {
+        margin: auto;
+        font-size: 13px;
+    }
+
+    .artist-page .artist-actions {
+        justify-content: center;
+    }
+
+    .artist-page .artist-trust {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .artist-page .artist-gallery {
+        min-height: 380px;
+        max-width: 410px;
+        margin-top: 20px;
+    }
+
+    .artist-page .artist-art-main {
+        width: 58%;
+        height: 290px;
+    }
+
+    .artist-page .artist-art-left {
+        height: 180px;
+    }
+
+    .artist-page .artist-art-right {
+        height: 175px;
+    }
+
+    .artist-page .artist-section {
+        padding: 65px 0;
+    }
+
+    .artist-page .artist-showcase-card img {
+        height: 230px;
+    }
+}
+
+@media (max-width: 480px) {
+    .artist-page .artist-hero {
+        padding: 48px 0 60px;
+    }
+
+    .artist-page .artist-hero h1 {
+        font-size: 39px;
+    }
+
+    .artist-page .artist-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .artist-page .artist-btn,
+    .artist-page .artist-outline-btn {
+        width: 100%;
+    }
+
+    .artist-page .artist-trust {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .artist-page .artist-gallery {
+        min-height: 315px;
+        max-width: 340px;
+    }
+
+    .artist-page .artist-art-main {
+        width: 59%;
+        height: 245px;
+    }
+
+    .artist-page .artist-art-left {
+        width: 39%;
+        height: 145px;
+        top: 10%;
+    }
+
+    .artist-page .artist-art-right {
+        width: 38%;
+        height: 140px;
+        bottom: 8%;
+    }
+
+    .artist-page .artist-art-card {
+        border-width: 5px;
+    }
+
+    .artist-page .artist-art-caption {
+        bottom: 0;
+        font-size: 7px;
+        padding: 9px 12px;
+    }
+
+    .artist-page .artist-art-credit {
+        bottom: -24px;
+        font-size: 8px;
+    }
+
+    .artist-page .artist-section {
+        padding: 52px 0;
+    }
+
+    .artist-page .artist-section-heading {
+        margin-bottom: 32px;
+    }
+
+    .artist-page .artist-benefit-card {
+        padding: 23px 18px;
+    }
+
+    .artist-page .artist-cta-section {
+        padding: 45px 0;
+    }
+
+    .artist-page .artist-cta {
+        padding: 43px 18px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .artist-page *,
+    .artist-page *::before,
+    .artist-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="artist-page">
+
+    <!-- HERO -->
+    <section class="artist-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <span class="artist-eyebrow">
+                        Craftora For Artists
+                    </span>
+
+                    <h1>
+                        Your Art Deserves
+                        <span>The World.</span>
+                    </h1>
+
+                    <p class="artist-hero-description">
+                        Turn your creativity into a business.
+                        Showcase your handmade creations, connect
+                        with customers and grow your artistic brand
+                        with Craftora.
+                    </p>
+
+                    <div class="artist-actions">
+
+                        <a href="{% url 'seller-register-page' %}"
+                           class="artist-btn">
+                            Become a Seller
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                        <a href="#how-it-works"
+                           class="artist-outline-btn">
+                            How It Works
+                            <i class="bi bi-arrow-down"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="artist-trust">
+                        <span>
+                            <i class="bi bi-patch-check-fill"></i>
+                            Artist-focused platform
+                        </span>
+
+                        <span>
+                            <i class="bi bi-brush"></i>
+                            Handmade creativity
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- 3D ART GALLERY -->
+                <div class="col-lg-6">
+
+                    <div class="artist-gallery">
+
+                        <div class="artist-gallery-glow"></div>
+                        <div class="artist-orbit"></div>
+                        <div class="artist-orbit artist-orbit-two"></div>
+
+                        <!-- LEFT IMAGE -->
+                        <div class="artist-art-card artist-art-left">
+                            <img
+                                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Madhubani_paintings.jpg/1280px-Madhubani_paintings.jpg"
+                                alt="Madhubani paintings at Madhubani railway station"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Madhubani_folk_art.jpg/960px-Madhubani_folk_art.jpg';">
+                        </div>
+
+                        <!-- MAIN IMAGE -->
+                        <div class="artist-art-card artist-art-main">
+                            <img
+                                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Madhubani_folk_art.jpg/960px-Madhubani_folk_art.jpg"
+                                alt="Traditional Madhubani folk painting by Aaronwarnerella"
+                                fetchpriority="high"
+                                onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Madhubani_paintings.jpg/1280px-Madhubani_paintings.jpg';">
+                        </div>
+
+                        <!-- RIGHT IMAGE -->
+                        <div class="artist-art-card artist-art-right">
+                            <img
+                                src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Asha_Jha_National_Awardee_Madhubani_Painting.jpg"
+                                alt="Madhubani painting by Asha Jha"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Madhubani_folk_art.jpg/960px-Madhubani_folk_art.jpg';">
+                        </div>
+
+                        <div class="artist-art-caption">
+                            THE BEAUTY OF MITHILA ART
+                        </div>
+
+                        <div class="artist-art-credit">
+                            Art:
+                            <a href="https://commons.wikimedia.org/wiki/File:Madhubani_folk_art.jpg"
+                               target="_blank" rel="noopener noreferrer">
+                                Aaronwarnerella
+                            </a>
+                            ·
+                            <a href="https://commons.wikimedia.org/wiki/File:Asha_Jha_National_Awardee_Madhubani_Painting.jpg"
+                               target="_blank" rel="noopener noreferrer">
+                                Alok Kriti
+                            </a>
+                            ·
+                            <a href="https://commons.wikimedia.org/wiki/File:Madhubani_paintings.jpg"
+                               target="_blank" rel="noopener noreferrer">
+                                Sntshkumar750
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BENEFITS -->
+    <section class="artist-section artist-benefits">
+        <div class="container">
+
+            <div class="artist-section-heading">
+                <span class="artist-section-label">Why Craftora?</span>
+
+                <h2 class="artist-section-title">
+                    Everything You Need
+                    <span>To Grow.</span>
+                </h2>
+
+                <p class="artist-section-description">
+                    Focus on creating beautiful art while Craftora
+                    provides tools to manage your online shop.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="artist-benefit-card">
+                        <div class="artist-benefit-icon">
+                            <i class="bi bi-shop"></i>
+                        </div>
+                        <h3>Your Own Shop</h3>
+                        <p>
+                            Create your artist profile and showcase
+                            your handmade products.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="artist-benefit-card">
+                        <div class="artist-benefit-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h3>Reach Customers</h3>
+                        <p>
+                            Connect with customers looking for
+                            unique handmade creations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="artist-benefit-card">
+                        <div class="artist-benefit-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3>Track Your Growth</h3>
+                        <p>
+                            Monitor your products, inventory and
+                            shop performance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="artist-benefit-card">
+                        <div class="artist-benefit-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3>Seller Dashboard</h3>
+                        <p>
+                            Manage your products and seller
+                            operations from one place.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="artist-section artist-process" id="how-it-works">
+        <div class="container">
+
+            <div class="artist-section-heading">
+                <span class="artist-section-label">Simple Process</span>
+
+                <h2 class="artist-section-title">
+                    Start Selling in
+                    <span>Three Steps.</span>
+                </h2>
+
+                <p class="artist-section-description">
+                    Your journey from artist to online seller starts here.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="artist-step-card">
+                        <div class="artist-step-number">01</div>
+                        <h3>Create Your Account</h3>
+                        <p>
+                            Register as an artist and provide
+                            your basic shop information.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="artist-step-card">
+                        <div class="artist-step-number">02</div>
+                        <h3>Get Verified</h3>
+                        <p>
+                            Submit your seller application and
+                            wait for administrator approval.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="artist-step-card">
+                        <div class="artist-step-number">03</div>
+                        <h3>Start Selling</h3>
+                        <p>
+                            Add your products and manage your
+                            shop through your seller dashboard.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MADHUBANI SHOWCASE -->
+    <section class="artist-section artist-showcase">
+        <div class="container">
+
+            <div class="artist-section-heading">
+                <span class="artist-section-label">
+                    India's Artistic Heritage
+                </span>
+
+                <h2 class="artist-section-title">
+                    Every Creation Has
+                    <span>A Story.</span>
+                </h2>
+
+                <p class="artist-section-description">
+                    Celebrate the intricate patterns, vibrant colours
+                    and cultural heritage of Mithila art.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="artist-showcase-card">
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Madhubani_folk_art.jpg/960px-Madhubani_folk_art.jpg"
+                            alt="Madhubani folk art painting"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Madhubani_paintings.jpg/1280px-Madhubani_paintings.jpg';">
+
+                        <div class="artist-showcase-info">
+                            <h3>Mithila Folk Art</h3>
+                            <p>Traditional art from Bihar</p>
+                            <small>
+                                Image:
+                                <a href="https://commons.wikimedia.org/wiki/File:Madhubani_folk_art.jpg"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Aaronwarnerella · CC BY 4.0
+                                </a>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="artist-showcase-card">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Asha_Jha_National_Awardee_Madhubani_Painting.jpg"
+                            alt="Madhubani painting by Asha Jha"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Madhubani_folk_art.jpg/960px-Madhubani_folk_art.jpg';">
+
+                        <div class="artist-showcase-info">
+                            <h3>Artist's Masterpiece</h3>
+                            <p>Artwork by Asha Jha</p>
+                            <small>
+                                Image:
+                                <a href="https://commons.wikimedia.org/wiki/File:Asha_Jha_National_Awardee_Madhubani_Painting.jpg"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Alok Kriti · CC0
+                                </a>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="artist-showcase-card">
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Madhubani_paintings.jpg/1280px-Madhubani_paintings.jpg"
+                            alt="Madhubani paintings at railway station"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Madhubani_folk_art.jpg/960px-Madhubani_folk_art.jpg';">
+
+                        <div class="artist-showcase-info">
+                            <h3>Living Heritage</h3>
+                            <p>Madhubani art in public spaces</p>
+                            <small>
+                                Image:
+                                <a href="https://commons.wikimedia.org/wiki/File:Madhubani_paintings.jpg"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Sntshkumar750 · CC BY-SA 4.0
+                                </a>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="artist-cta-section">
+        <div class="container">
+
+            <div class="artist-cta">
+
+                <span class="artist-section-label">
+                    Your Creative Journey Starts Here
+                </span>
+
+                <h2>Ready to Share Your Creativity?</h2>
+
+                <p>
+                    Join Craftora, showcase your handmade creations
+                    and take your artistic business to the next level.
+                </p>
+
+                <a href="{% url 'seller-register-page' %}"
+                   class="artist-btn">
+                    Register Your Shop
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const gallery = document.querySelector(
+        ".artist-page .artist-gallery"
+    );
+
+    const mainArt = document.querySelector(
+        ".artist-page .artist-art-main"
+    );
+
+    if (!gallery || !mainArt) return;
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const finePointer = window.matchMedia(
+        "(pointer: fine)"
+    ).matches;
+
+    if (reduceMotion || !finePointer) return;
+
+    gallery.addEventListener("pointermove", function (event) {
+
+        const rect = gallery.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateX = (0.5 - y) * 12;
+        const rotateY = (x - 0.5) * 16;
+
+        // CSS variables are used so the float animation is not overwritten.
+        mainArt.style.setProperty(
+            "--tilt-x",
+            rotateX + "deg"
+        );
+
+        mainArt.style.setProperty(
+            "--tilt-y",
+            rotateY + "deg"
+        );
+
+    });
+
+    gallery.addEventListener("pointerleave", function () {
+
+        mainArt.style.setProperty("--tilt-x", "0deg");
+        mainArt.style.setProperty("--tilt-y", "0deg");
+
+    });
+
+});
+</script>
+{% endblock %}

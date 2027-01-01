@@ -1,0 +1,277 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register Your Shop | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+.seller-register-section {
+    background: #F7F1E8;
+    padding: 65px 15px;
+    min-height: 85vh;
+}
+
+.seller-register-card {
+    max-width: 850px;
+    margin: auto;
+    background: #fff;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.07);
+}
+
+.seller-register-title {
+    font-family: 'Playfair Display', serif;
+    color: #292820;
+    font-weight: 700;
+}
+
+.seller-register-card label {
+    font-weight: 600;
+    color: #292820;
+    margin-bottom: 7px;
+}
+
+.seller-register-card .form-control {
+    padding: 12px;
+    border: 1px solid #e4ddd5;
+    border-radius: 7px;
+}
+
+.seller-register-card .form-control:focus {
+    border-color: #B77945;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.12);
+}
+
+.seller-submit-btn {
+    background: #B77945;
+    color: #fff;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.seller-submit-btn:hover {
+    background: #965c32;
+}
+
+.seller-submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.seller-message {
+    display: none;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.seller-message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #246b35;
+}
+
+.seller-message.error {
+    display: block;
+    background: #fdecec;
+    color: #a12b2b;
+}
+
+@media(max-width:576px) {
+    .seller-register-card {
+        padding: 25px 18px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="seller-register-section">
+
+    <div class="seller-register-card">
+
+        <div class="text-center mb-4">
+
+            <span class="text-uppercase text-muted small fw-bold">
+                Craftora Artist Community
+            </span>
+
+            <h2 class="seller-register-title mt-2">
+                Register Your Shop
+            </h2>
+
+            <p class="text-muted">
+                Tell us about your creative business.
+            </p>
+
+        </div>
+
+        <div id="sellerMessage" class="seller-message"></div>
+
+        <form id="sellerRegistrationForm">
+
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <!-- Shop Name -->
+                <div class="col-md-6">
+                    <label for="shop_name">Shop Name *</label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="shop_name"
+                           name="shop_name"
+                           maxlength="150"
+                           required
+                           placeholder="Enter your shop name">
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                    <label for="phone">Phone Number</label>
+
+                    <input type="tel"
+                           class="form-control"
+                           id="phone"
+                           name="phone"
+                           maxlength="15"
+                           placeholder="Enter phone number">
+                </div>
+
+                <!-- Location -->
+                <div class="col-md-12">
+                    <label for="location">Shop Location</label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="location"
+                           name="location"
+                           maxlength="200"
+                           placeholder="City, State">
+                </div>
+
+                <!-- Description -->
+                <div class="col-md-12">
+                    <label for="description">Shop Description</label>
+
+                    <textarea class="form-control"
+                              id="description"
+                              name="description"
+                              rows="4"
+                              maxlength="2000"
+                              placeholder="Tell customers about your handmade products and creativity"></textarea>
+                </div>
+
+                <!-- Logo -->
+                <div class="col-md-6">
+                    <label for="logo">Shop Logo</label>
+
+                    <input type="file"
+                           class="form-control"
+                           id="logo"
+                           name="logo"
+                           accept="image/*">
+                </div>
+
+                <!-- Banner -->
+                <div class="col-md-6">
+                    <label for="banner">Shop Banner</label>
+
+                    <input type="file"
+                           class="form-control"
+                           id="banner"
+                           name="banner"
+                           accept="image/*">
+                </div>
+
+                <!-- Website -->
+                <div class="col-md-6">
+                    <label for="website">Website URL</label>
+
+                    <input type="url"
+                           class="form-control"
+                           id="website"
+                           name="website"
+                           placeholder="https://example.com">
+                </div>
+
+                <!-- Instagram -->
+                <div class="col-md-6">
+                    <label for="instagram">Instagram URL</label>
+
+                    <input type="url"
+                           class="form-control"
+                           id="instagram"
+                           name="instagram"
+                           placeholder="https://instagram.com/yourshop">
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+
+                <div class="form-check">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="sellerAgreement"
+                           required>
+
+                    <label class="form-check-label small"
+                           for="sellerAgreement">
+
+                        I confirm that the information provided
+                        is correct and agree to the seller
+                        registration process.
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        id="sellerSubmitButton"
+                        class="seller-submit-btn w-100">
+
+                    Submit Seller Application
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="text-center mt-4">
+
+            <small class="text-muted">
+                Already registered?
+                <a href="/sellers/dashboard/"
+                   class="text-decoration-none"
+                   style="color:#B77945;">
+                    Open Seller Dashboard
+                </a>
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'js/seller-register.js' %}"></script>
+{% endblock %}

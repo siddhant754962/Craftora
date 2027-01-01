@@ -1,0 +1,243 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+.register-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F7F1E8;
+    padding: 50px 15px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 540px;
+    background: white;
+    padding: 38px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(41,40,32,.08);
+}
+
+.register-title {
+    font-family: 'Playfair Display', serif;
+    color: #292820;
+    font-weight: 700;
+}
+
+.register-input {
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #ddd;
+}
+
+.register-input:focus {
+    border-color: #B77945;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.12);
+}
+
+.register-btn {
+    background: #B77945;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.register-btn:hover {
+    background: #292820;
+    color: white;
+}
+
+.register-link {
+    color: #B77945;
+    text-decoration: none;
+    font-weight: 600;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="register-section">
+
+    <div class="register-card">
+
+        <div class="text-center mb-4">
+            <h2 class="register-title">Create Your Account</h2>
+            <p class="text-muted">
+                Join Craftora and discover handmade creativity.
+            </p>
+        </div>
+
+        <div id="registerMessage"></div>
+
+        <form id="registerForm">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text"
+                           id="first_name"
+                           class="form-control register-input"
+                           required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text"
+                           id="last_name"
+                           class="form-control register-input"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email"
+                       id="email"
+                       class="form-control register-input"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel"
+                       id="phone_number"
+                       class="form-control register-input"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password"
+                       id="password"
+                       class="form-control register-input"
+                       minlength="8"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <input type="password"
+                       id="confirm_password"
+                       class="form-control register-input"
+                       minlength="8"
+                       required>
+            </div>
+
+            <button type="submit"
+                    id="registerButton"
+                    class="btn register-btn w-100">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already have an account?
+            <a href="/accounts/login-page/" class="register-link">
+                Login
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+const registerForm = document.getElementById("registerForm");
+
+registerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("registerMessage");
+    const button = document.getElementById("registerButton");
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm_password").value;
+
+    if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        message.className = "alert alert-danger";
+        return;
+    }
+
+    const payload = {
+        first_name: document.getElementById("first_name").value.trim(),
+        last_name: document.getElementById("last_name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone_number: document.getElementById("phone_number").value.trim(),
+        password: password,
+        confirm_password: confirmPassword,
+        role: "CUSTOMER"
+    };
+
+    button.disabled = true;
+    button.textContent = "Creating account...";
+
+    message.textContent = "";
+
+    try {
+
+        const response = await fetch("/accounts/register/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            const errors = Object.entries(data)
+                .map(([field, errors]) =>
+                    `${field}: ${Array.isArray(errors) ? errors.join(", ") : errors}`
+                )
+                .join("\n");
+
+            throw new Error(errors || "Registration failed.");
+
+        }
+
+        message.className = "alert alert-success";
+        message.textContent = "Account created successfully! Redirecting to login...";
+
+        registerForm.reset();
+
+        setTimeout(() => {
+            window.location.href = "/accounts/login-page/";
+        }, 1500);
+
+    } catch(error) {
+
+        message.className = "alert alert-danger";
+        message.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Create Account";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

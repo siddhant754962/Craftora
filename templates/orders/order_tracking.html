@@ -1,0 +1,389 @@
+
+{% extends "base.html" %}
+
+{% block title %}Track Order | Craftora{% endblock %}
+
+{% block content %}
+
+<style>
+    .tracking-page {
+        background: #F7F1E8;
+        min-height: 85vh;
+        padding: 40px 0;
+        color: #292820;
+    }
+
+    .tracking-card {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        border: 1px solid #eee5dc;
+    }
+
+    .tracking-hero {
+        background: linear-gradient(135deg,#292820,#6B705C);
+        color: white;
+        border-radius: 18px;
+        padding: 30px;
+    }
+
+    .tracking-number {
+        color: #B77945;
+        font-weight: 700;
+        word-break: break-all;
+    }
+
+    .tracking-badge {
+        background: #e8f3e9;
+        color: #397447;
+        border-radius: 20px;
+        padding: 7px 15px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 5px;
+        bottom: 10px;
+        width: 2px;
+        background: #DDBEA9;
+    }
+
+    .timeline-item {
+        position: relative;
+        padding-bottom: 25px;
+    }
+
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -28px;
+        top: 4px;
+        height: 13px;
+        width: 13px;
+        background: #B77945;
+        border-radius: 50%;
+    }
+
+    .timeline-item:last-child {
+        padding-bottom: 0;
+    }
+
+    .shipment-box {
+        background: #faf8f5;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .tracking-label {
+        color: #888;
+        font-size: 13px;
+    }
+
+    .tracking-value {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .back-link {
+        color: #B77945;
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+
+<div class="tracking-page">
+    <div class="container">
+
+        <a href="/orders/my-orders/" class="back-link">
+            ← Back to My Orders
+        </a>
+
+        <div id="trackingContainer" class="mt-4">
+
+            <div class="tracking-card text-center py-5">
+                <div class="spinner-border text-warning"></div>
+                <p class="text-muted mt-3">
+                    Loading tracking information...
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+
+const orderNumber = "{{ order_id|escapejs }}";
+
+document.addEventListener("DOMContentLoaded", loadTracking);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function formatDate(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+
+    return isNaN(date)
+        ? "Not available"
+        : date.toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
+}
+
+function renderHistory(history) {
+
+    if (!history || !history.length) {
+        return `
+            <p class="text-muted">
+                No status updates available yet.
+            </p>
+        `;
+    }
+
+    return history.map(item => `
+        <div class="timeline-item">
+
+            <h6 class="fw-bold mb-1">
+                ${escapeHTML(
+                    String(item.new_status || "").replaceAll("_", " ")
+                )}
+            </h6>
+
+            <small class="text-muted">
+                ${formatDate(item.created_at)}
+            </small>
+
+            ${item.note ? `
+                <p class="small mt-1 mb-0">
+                    ${escapeHTML(item.note)}
+                </p>
+            ` : ""}
+
+        </div>
+    `).join("");
+}
+
+function renderShipments(shipments) {
+
+    if (!shipments || !shipments.length) {
+        return `
+            <p class="text-muted">
+                Seller shipment information is not available yet.
+            </p>
+        `;
+    }
+
+    return shipments.map(shipment => `
+
+        <div class="shipment-box">
+
+            <h6 class="fw-bold mb-3">
+                <i class="bi bi-shop me-2"></i>
+                ${escapeHTML(shipment.shop_name || "Seller")}
+            </h6>
+
+            <p class="mb-2">
+                <span class="tracking-label">Shipment Status</span><br>
+                <strong>${escapeHTML(shipment.status)}</strong>
+            </p>
+
+            <p class="mb-2">
+                <span class="tracking-label">Shipping Provider</span><br>
+                <span class="tracking-value">
+                    ${escapeHTML(shipment.shipping_provider || "Not assigned")}
+                </span>
+            </p>
+
+            <p class="mb-2">
+                <span class="tracking-label">Tracking Number</span><br>
+                <span class="tracking-value">
+                    ${escapeHTML(shipment.tracking_number || "Not available")}
+                </span>
+            </p>
+
+            <p class="mb-2">
+                <span class="tracking-label">Shipped At</span><br>
+                ${formatDate(shipment.shipped_at)}
+            </p>
+
+            <p class="mb-0">
+                <span class="tracking-label">Delivered At</span><br>
+                ${formatDate(shipment.delivered_at)}
+            </p>
+
+            ${
+                shipment.status_history?.length
+                ? `
+                    <hr>
+                    <h6 class="fw-bold">Shipment History</h6>
+                    ${renderHistory(shipment.status_history)}
+                `
+                : ""
+            }
+
+        </div>
+
+    `).join("");
+}
+
+async function loadTracking() {
+
+    const container = document.getElementById("trackingContainer");
+
+    try {
+
+        if (!window.CraftoraAuth ||
+            !CraftoraAuth.isLoggedIn()) {
+            throw new Error("Please login to track your order.");
+        }
+
+        // Existing UUID-based order detail API
+        const response = await CraftoraAuth.apiFetch(
+            `/orders/detail-api/${encodeURIComponent(orderNumber)}/`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Unable to load tracking information."
+            );
+        }
+
+        container.innerHTML = `
+
+            <div class="tracking-hero mb-4">
+
+                <span class="badge bg-light text-dark mb-3">
+                    CRAFTORA ORDER TRACKING
+                </span>
+
+                <h2 class="fw-bold">Track Your Order</h2>
+
+                <p class="mb-2">
+                    Order #${escapeHTML(data.order_number)}
+                </p>
+
+                <span class="tracking-badge">
+                    ${escapeHTML(data.status)}
+                </span>
+
+                <p class="small mt-3 mb-0">
+                    Ordered on ${formatDate(data.created_at)}
+                </p>
+
+            </div>
+
+            <div class="tracking-card">
+
+                <h5 class="fw-bold mb-4">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Order Journey
+                </h5>
+
+                <div class="timeline">
+                    ${renderHistory(data.status_history)}
+                </div>
+
+            </div>
+
+            <div class="tracking-card">
+
+                <h5 class="fw-bold mb-4">
+                    <i class="bi bi-truck me-2"></i>
+                    Seller Shipments
+                </h5>
+
+                ${renderShipments(data.seller_fulfillments)}
+
+            </div>
+
+            <div class="tracking-card">
+
+                <h5 class="fw-bold mb-3">
+                    Delivery Address
+                </h5>
+
+                <p class="mb-1 fw-bold">
+                    ${escapeHTML(data.full_name)}
+                </p>
+
+                <p class="mb-1">
+                    ${escapeHTML(data.address)}
+                </p>
+
+                <p class="mb-0">
+                    ${escapeHTML(data.city)}, 
+                    ${escapeHTML(data.state)} -
+                    ${escapeHTML(data.postal_code)}
+                </p>
+
+            </div>
+
+            <div class="text-center mb-4">
+
+                <a href="/orders/detail/${encodeURIComponent(orderNumber)}/"
+                   class="btn btn-dark me-2">
+                    View Order Details
+                </a>
+
+                <a href="/orders/my-orders/"
+                   class="btn btn-outline-dark">
+                    My Orders
+                </a>
+
+            </div>
+
+        `;
+
+    } catch (error) {
+
+        container.innerHTML = `
+            <div class="tracking-card text-center py-5">
+
+                <i class="bi bi-exclamation-circle fs-1 text-danger"></i>
+
+                <h5 class="mt-3">Tracking unavailable</h5>
+
+                <p class="text-muted">
+                    ${escapeHTML(error.message)}
+                </p>
+
+                <button class="btn btn-dark"
+                        onclick="loadTracking()">
+                    Try Again
+                </button>
+
+            </div>
+        `;
+
+    }
+}
+
+</script>
+{% endblock %}

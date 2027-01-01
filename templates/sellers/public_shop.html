@@ -1,0 +1,586 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Artist Shop | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+.public-shop-page {
+    background: #F8F5EF;
+    min-height: 100vh;
+    padding-bottom: 70px;
+    color: #292820;
+}
+
+/* SHOP BANNER */
+
+.shop-banner-wrapper {
+    position: relative;
+    height: 340px;
+    background: linear-gradient(135deg, #B77945, #6B705C);
+    overflow: hidden;
+}
+
+.shop-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.shop-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.55),
+        transparent
+    );
+}
+
+/* SHOP HEADER */
+
+.shop-profile-container {
+    position: relative;
+    margin-top: -75px;
+    z-index: 2;
+}
+
+.shop-profile-card {
+    background: #fff;
+    border: 1px solid #eee8de;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(41,40,32,.06);
+}
+
+.shop-logo {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    background: #f0e6da;
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+}
+
+.shop-logo-placeholder {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #f0e6da;
+    border: 5px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a96d3c;
+    font-size: 42px;
+}
+
+.shop-name {
+    font-size: 30px;
+    font-weight: 800;
+    color: #292820;
+    margin-bottom: 8px;
+}
+
+.shop-description {
+    color: #77736b;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.shop-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 17px;
+}
+
+.shop-meta-item {
+    font-size: 13px;
+    color: #77736b;
+}
+
+.shop-meta-item i {
+    color: #a96d3c;
+    margin-right: 5px;
+}
+
+.shop-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    background: #f5eee5;
+    color: #8c5b34;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    margin: 5px 5px 0 0;
+}
+
+.shop-social-link:hover {
+    background: #e9d8c6;
+    color: #704525;
+}
+
+/* SHOP STATS */
+
+.shop-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.shop-stat-card {
+    background: white;
+    border: 1px solid #eee8de;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.shop-stat-card h3 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.shop-stat-card p {
+    font-size: 12px;
+    color: #999;
+    margin: 0;
+}
+
+/* PRODUCTS */
+
+.shop-products-section {
+    margin-top: 45px;
+}
+
+.shop-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.shop-section-header h3 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.shop-section-header p {
+    color: #999;
+    font-size: 13px;
+    margin: 0;
+}
+
+.shop-search {
+    max-width: 280px;
+    border: 1px solid #e8e1d7;
+    border-radius: 10px;
+    padding: 11px 14px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+}
+
+.shop-search:focus {
+    border-color: #b77945;
+}
+
+/* PRODUCT GRID */
+
+.shop-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.shop-product-card {
+    background: white;
+    border: 1px solid #eee8de;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .25s ease;
+}
+
+.shop-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(41,40,32,.09);
+}
+
+.shop-product-image-wrapper {
+    height: 230px;
+    background: #f0e9df;
+    overflow: hidden;
+    position: relative;
+}
+
+.shop-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.shop-product-card:hover .shop-product-image {
+    transform: scale(1.05);
+}
+
+.shop-product-info {
+    padding: 17px;
+}
+
+.shop-product-info h5 {
+    font-size: 15px;
+    font-weight: 750;
+    color: #292820;
+    margin-bottom: 9px;
+}
+
+.shop-product-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #a96d3c;
+    margin-bottom: 14px;
+}
+
+.shop-view-product {
+    display: block;
+    text-align: center;
+    background: #292820;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.shop-view-product:hover {
+    background: #a96d3c;
+    color: white;
+}
+
+/* LOADING / EMPTY */
+
+.shop-loading,
+.shop-empty,
+.shop-error {
+    text-align: center;
+    padding: 75px 20px;
+    color: #888;
+}
+
+.shop-empty i {
+    font-size: 45px;
+    color: #c5b7a5;
+}
+
+.shop-empty h5 {
+    color: #292820;
+    margin-top: 15px;
+    font-weight: 750;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 992px) {
+    .shop-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 768px) {
+    .shop-banner-wrapper {
+        height: 240px;
+    }
+
+    .shop-profile-card {
+        padding: 20px;
+    }
+
+    .shop-name {
+        font-size: 24px;
+    }
+
+    .shop-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .shop-product-image-wrapper {
+        height: 190px;
+    }
+}
+
+@media(max-width: 480px) {
+    .shop-products-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .shop-product-image-wrapper {
+        height: 150px;
+    }
+
+    .shop-product-info {
+        padding: 12px;
+    }
+
+    .shop-product-info h5 {
+        font-size: 13px;
+    }
+
+    .shop-profile-container {
+        margin-top: -45px;
+    }
+
+    .shop-logo,
+    .shop-logo-placeholder {
+        width: 95px;
+        height: 95px;
+    }
+
+    .shop-stats {
+        gap: 8px;
+    }
+
+    .shop-stat-card {
+        padding: 13px;
+    }
+
+    .shop-stat-card h3 {
+        font-size: 20px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="public-shop-page">
+
+    <!-- SHOP BANNER -->
+    <section class="shop-banner-wrapper">
+
+        <img
+            src=""
+            id="publicShopBanner"
+            class="shop-banner"
+            alt="Shop Banner"
+        >
+
+        <div class="shop-banner-overlay"></div>
+
+    </section>
+
+
+    <div class="container">
+
+        <!-- SHOP PROFILE -->
+        <div class="shop-profile-container">
+
+            <div class="shop-profile-card">
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-auto">
+
+                        <img
+                            src=""
+                            id="publicShopLogo"
+                            class="shop-logo"
+                            alt="Shop Logo"
+                            style="display:none;"
+                        >
+
+                        <div
+                            id="publicShopLogoPlaceholder"
+                            class="shop-logo-placeholder"
+                        >
+                            <i class="bi bi-shop"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col">
+
+                        <h1 class="shop-name" id="publicShopName">
+                            Loading Shop...
+                        </h1>
+
+                        <p
+                            class="shop-description"
+                            id="publicShopDescription"
+                        >
+                            Loading shop information...
+                        </p>
+
+                        <div class="shop-meta">
+
+                            <span class="shop-meta-item">
+                                <i class="bi bi-geo-alt"></i>
+                                <span id="publicShopLocation">-</span>
+                            </span>
+
+                            <span class="shop-meta-item">
+                                <i class="bi bi-box-seam"></i>
+                                <span id="publicShopProductCount">0 Products</span>
+                            </span>
+
+                            <span class="shop-meta-item">
+                                <i class="bi bi-patch-check-fill"></i>
+                                Verified Artist
+                            </span>
+
+                        </div>
+
+                        <div class="mt-3">
+
+                            <a
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                id="publicShopWebsite"
+                                class="shop-social-link"
+                                style="display:none;"
+                            >
+                                <i class="bi bi-globe"></i>
+                                Website
+                            </a>
+
+                            <a
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                id="publicShopInstagram"
+                                class="shop-social-link"
+                                style="display:none;"
+                            >
+                                <i class="bi bi-instagram"></i>
+                                Instagram
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SHOP STATS -->
+        <div class="shop-stats">
+
+            <div class="shop-stat-card">
+                <h3 id="shopTotalProducts">0</h3>
+                <p>Published Products</p>
+            </div>
+
+            <div class="shop-stat-card">
+                <h3>Verified</h3>
+                <p>Artist Status</p>
+            </div>
+
+            <div class="shop-stat-card">
+                <h3>Craftora</h3>
+                <p>Marketplace</p>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS SECTION -->
+        <section class="shop-products-section">
+
+            <div class="shop-section-header">
+
+                <div>
+                    <h3>Explore Our Collection</h3>
+                    <p>Discover handmade creations from this artist.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="shopProductSearch"
+                    class="shop-search"
+                    placeholder="Search products..."
+                >
+
+            </div>
+
+
+            <!-- LOADING -->
+            <div id="shopProductsLoading" class="shop-loading">
+
+                <div class="spinner-border text-secondary"></div>
+
+                <p class="mt-3">
+                    Loading beautiful handmade products...
+                </p>
+
+            </div>
+
+
+            <!-- PRODUCTS -->
+            <div
+                id="shopProductsGrid"
+                class="shop-products-grid"
+            ></div>
+
+
+            <!-- EMPTY -->
+            <div
+                id="shopProductsEmpty"
+                class="shop-empty d-none"
+            >
+
+                <i class="bi bi-basket"></i>
+
+                <h5>No Products Available</h5>
+
+                <p>This artist has not published any products yet.</p>
+
+            </div>
+
+
+            <!-- ERROR -->
+            <div
+                id="shopProductsError"
+                class="shop-error d-none"
+            >
+                Unable to load this shop. Please try again later.
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+    window.CRAFTORA_PUBLIC_SHOP_SLUG = "{{ shop_slug|escapejs }}";
+</script>
+
+<script src="{% static 'js/public-shop.js' %}"></script>
+
+{% endblock %}

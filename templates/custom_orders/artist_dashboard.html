@@ -1,0 +1,1919 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Artist Custom Orders | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+/* =====================================================
+   CRAFTORA ARTIST DASHBOARD — PREMIUM UI
+===================================================== */
+
+.artist-dashboard {
+    --ad-dark: #292820;
+    --ad-brown: #514334;
+    --ad-cream: #F7F1E8;
+    --ad-terracotta: #B77945;
+    --ad-gold: #DDBEA9;
+    --ad-muted: #77746B;
+    --ad-border: #EEE5DC;
+
+    min-height: 100vh;
+    padding: 42px 0 75px;
+    background:
+        radial-gradient(circle at 5% 5%, rgba(221,190,169,.2), transparent 25%),
+        #F7F1E8;
+    color: var(--ad-dark);
+    overflow: hidden;
+}
+
+.artist-dashboard,
+.artist-dashboard * {
+    box-sizing: border-box;
+}
+
+.artist-dashboard h1,
+.artist-dashboard h2,
+.artist-dashboard h3,
+.artist-dashboard h4,
+.artist-dashboard p {
+    overflow-wrap: break-word;
+}
+
+.artist-dashboard button,
+.artist-dashboard select {
+    font-family: inherit;
+}
+
+/* =====================================================
+   DASHBOARD HERO
+===================================================== */
+
+.artist-dashboard .ad-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 42px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(221,190,169,.2);
+    border-radius: 22px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(183,121,69,.3), transparent 32%),
+        linear-gradient(125deg, #292820, #514334);
+    box-shadow: 0 18px 45px rgba(41,40,32,.12);
+}
+
+.artist-dashboard .ad-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 330px;
+    height: 330px;
+    right: -110px;
+    top: -190px;
+    border: 1px solid rgba(221,190,169,.25);
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(221,190,169,.1);
+    animation: adOrbit 25s linear infinite;
+}
+
+.artist-dashboard .ad-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .09;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 23px 23px;
+    pointer-events: none;
+    animation: adPattern 30s linear infinite;
+}
+
+@keyframes adOrbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes adPattern {
+    to { background-position: 100px 100px; }
+}
+
+.artist-dashboard .ad-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.artist-dashboard .ad-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    margin-bottom: 17px;
+    border: 1px solid rgba(221,190,169,.3);
+    border-radius: 30px;
+    color: #F1D7B9;
+    background: rgba(255,255,255,.08);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.artist-dashboard .ad-hero h1 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(29px, 4vw, 43px);
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.artist-dashboard .ad-hero h1 span {
+    color: #E6C6A5;
+}
+
+.artist-dashboard .ad-hero p {
+    max-width: 570px;
+    margin: 0;
+    color: #E5DCD0;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.artist-dashboard .ad-hero-decoration {
+    position: absolute;
+    right: 45px;
+    bottom: 25px;
+    color: rgba(221,190,169,.13);
+    font-size: 115px;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.artist-dashboard .ad-stat-card {
+    position: relative;
+    height: 100%;
+    min-height: 165px;
+    padding: 23px;
+    overflow: hidden;
+    border: 1px solid var(--ad-border);
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(41,40,32,.035);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.artist-dashboard .ad-stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(41,40,32,.09);
+}
+
+.artist-dashboard .ad-stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -42px;
+    bottom: -45px;
+    border-radius: 50%;
+    background: rgba(183,121,69,.055);
+}
+
+.artist-dashboard .ad-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.artist-dashboard .ad-stat-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: #B77945;
+    background: #F6EDE3;
+    font-size: 21px;
+}
+
+.artist-dashboard .ad-stat-label {
+    margin: 17px 0 5px;
+    color: #77746B;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.artist-dashboard .ad-stat-number {
+    margin: 0;
+    color: #292820;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.artist-dashboard .ad-stat-card:nth-child(2) .ad-stat-icon {
+    color: #A66D29;
+    background: #FBF0DB;
+}
+
+.artist-dashboard .ad-stat-card:nth-child(3) .ad-stat-icon {
+    color: #386D99;
+    background: #E9F2FA;
+}
+
+.artist-dashboard .ad-stat-card:nth-child(4) .ad-stat-icon {
+    color: #387B5B;
+    background: #E8F4EC;
+}
+
+/* =====================================================
+   SECTION HEADING / FILTERS
+===================================================== */
+
+.artist-dashboard .ad-section-heading {
+    margin-bottom: 22px;
+}
+
+.artist-dashboard .ad-section-heading h2 {
+    margin: 0 0 5px;
+    color: #292820;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.artist-dashboard .ad-section-heading p {
+    margin: 0;
+    color: #77746B;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.artist-dashboard .ad-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.artist-dashboard .ad-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.artist-dashboard .ad-filter {
+    min-width: 175px;
+    min-height: 43px;
+    padding: 0 37px 0 14px;
+    border: 1px solid #E6DCCF;
+    border-radius: 10px;
+    outline: none;
+    color: #292820;
+    background-color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+.artist-dashboard .ad-filter:focus {
+    border-color: #B77945;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.12);
+}
+
+.artist-dashboard .ad-refresh {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #E6DCCF;
+    border-radius: 10px;
+    color: #514334;
+    background: #fff;
+    font-size: 17px;
+    transition: .25s ease;
+}
+
+.artist-dashboard .ad-refresh:hover {
+    color: #fff;
+    border-color: #B77945;
+    background: #B77945;
+}
+
+.artist-dashboard .ad-refresh:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.artist-dashboard .ad-refresh.is-loading i {
+    animation: adSpin 1s linear infinite;
+}
+
+@keyframes adSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   MESSAGE AREA
+===================================================== */
+
+.artist-dashboard #dashboardMessage {
+    margin-bottom: 18px;
+}
+
+.artist-dashboard #dashboardMessage:empty {
+    display: none;
+}
+
+.artist-dashboard .alert {
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+/* =====================================================
+   ORDER CARDS
+===================================================== */
+
+.artist-dashboard .ad-order-card {
+    position: relative;
+    padding: 23px;
+    margin-bottom: 17px;
+    overflow: hidden;
+    border: 1px solid #EEE5DC;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(41,40,32,.035);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.artist-dashboard .ad-order-card:hover {
+    transform: translateY(-3px);
+    border-color: #D8B995;
+    box-shadow: 0 15px 35px rgba(41,40,32,.08);
+}
+
+.artist-dashboard .ad-order-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 21px;
+}
+
+.artist-dashboard .ad-order-image-wrap {
+    width: 112px;
+    height: 112px;
+    flex: 0 0 112px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #F3E8DC;
+}
+
+.artist-dashboard .ad-order-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.artist-dashboard .ad-order-card:hover .ad-order-image {
+    transform: scale(1.07);
+}
+
+.artist-dashboard .ad-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #B77945;
+    font-size: 32px;
+}
+
+.artist-dashboard .ad-order-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.artist-dashboard .ad-order-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.artist-dashboard .ad-order-title {
+    margin: 0;
+    color: #292820;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.artist-dashboard .ad-order-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    color: #9A7554;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.artist-dashboard .ad-order-description {
+    margin: 13px 0;
+    color: #69665E;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.artist-dashboard .ad-order-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-top: 13px;
+    border-top: 1px solid #F1ECE6;
+}
+
+.artist-dashboard .ad-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #77746B;
+    font-size: 11px;
+}
+
+.artist-dashboard .ad-meta-item i {
+    color: #B77945;
+    font-size: 14px;
+}
+
+.artist-dashboard .ad-meta-item strong {
+    color: #514334;
+    font-weight: 750;
+}
+
+.artist-dashboard .ad-customer {
+    margin-top: 12px;
+    color: #77746B;
+    font-size: 11px;
+}
+
+.artist-dashboard .ad-customer strong {
+    color: #514334;
+}
+
+.artist-dashboard .ad-notes {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-left: 3px solid #B77945;
+    border-radius: 7px;
+    color: #5C554B;
+    background: #FBF6EF;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.artist-dashboard .ad-notes strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #514334;
+}
+
+.artist-dashboard .ad-reference-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: #A76536;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.artist-dashboard .ad-reference-link:hover {
+    color: #754526;
+    text-decoration: underline;
+}
+
+/* =====================================================
+   STATUS BADGES
+===================================================== */
+
+.artist-dashboard .ad-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    text-transform: capitalize;
+}
+
+.artist-dashboard .ad-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.artist-dashboard .status-PENDING {
+    color: #96620C;
+    background: #FFF2D5;
+}
+
+.artist-dashboard .status-ACCEPTED {
+    color: #23754D;
+    background: #E4F4EA;
+}
+
+.artist-dashboard .status-REJECTED {
+    color: #A43B3B;
+    background: #FBE9E8;
+}
+
+.artist-dashboard .status-IN_PROGRESS {
+    color: #285D94;
+    background: #E7F1FC;
+}
+
+.artist-dashboard .status-COMPLETED {
+    color: #23754D;
+    background: #E4F4EA;
+}
+
+/* =====================================================
+   ORDER ACTIONS
+===================================================== */
+
+.artist-dashboard .ad-order-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.artist-dashboard .ad-action-btn {
+    min-height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 750;
+    transition: .25s ease;
+}
+
+.artist-dashboard .ad-action-primary {
+    color: #fff;
+    background: #B77945;
+}
+
+.artist-dashboard .ad-action-primary:hover {
+    color: #fff;
+    background: #925B32;
+    transform: translateY(-2px);
+}
+
+.artist-dashboard .ad-action-success {
+    color: #fff;
+    background: #367A55;
+}
+
+.artist-dashboard .ad-action-success:hover {
+    color: #fff;
+    background: #286342;
+    transform: translateY(-2px);
+}
+
+.artist-dashboard .ad-action-danger {
+    color: #A43B3B;
+    border-color: #EBD0CF;
+    background: #fff;
+}
+
+.artist-dashboard .ad-action-danger:hover {
+    color: #fff;
+    border-color: #A43B3B;
+    background: #A43B3B;
+}
+
+.artist-dashboard .ad-action-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none;
+}
+
+/* =====================================================
+   EMPTY / LOADING / ERROR
+===================================================== */
+
+.artist-dashboard .ad-state-card {
+    padding: 55px 20px;
+    border: 1px solid #EEE5DC;
+    border-radius: 17px;
+    background: #fff;
+    text-align: center;
+}
+
+.artist-dashboard .ad-state-icon {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 17px;
+    border-radius: 20px;
+    color: #B77945;
+    background: #F6EDE3;
+    font-size: 30px;
+}
+
+.artist-dashboard .ad-state-card h3 {
+    margin: 0 0 8px;
+    color: #292820;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.artist-dashboard .ad-state-card p {
+    margin: 0;
+    color: #77746B;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.artist-dashboard .ad-loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #EDE2D5;
+    border-top-color: #B77945;
+    border-radius: 50%;
+    animation: adSpin .8s linear infinite;
+    margin: 0 auto 15px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+    .artist-dashboard {
+        padding: 25px 0 55px;
+    }
+
+    .artist-dashboard .ad-hero {
+        padding: 28px 22px;
+        border-radius: 17px;
+    }
+
+    .artist-dashboard .ad-hero-decoration {
+        right: 10px;
+        bottom: 10px;
+        font-size: 80px;
+    }
+
+    .artist-dashboard .ad-stat-card {
+        min-height: 145px;
+        padding: 17px;
+    }
+
+    .artist-dashboard .ad-stat-number {
+        font-size: 25px;
+    }
+
+    .artist-dashboard .ad-stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .artist-dashboard .ad-order-card {
+        padding: 17px;
+    }
+
+    .artist-dashboard .ad-order-layout {
+        gap: 14px;
+    }
+
+    .artist-dashboard .ad-order-image-wrap {
+        width: 85px;
+        height: 85px;
+        flex-basis: 85px;
+    }
+
+    .artist-dashboard .ad-order-title {
+        font-size: 15px;
+    }
+
+    .artist-dashboard .ad-toolbar {
+        align-items: stretch;
+    }
+
+    .artist-dashboard .ad-toolbar-actions {
+        width: 100%;
+    }
+
+    .artist-dashboard .ad-filter {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .artist-dashboard .ad-order-layout {
+        flex-direction: column;
+    }
+
+    .artist-dashboard .ad-order-image-wrap {
+        width: 100%;
+        height: 175px;
+        flex-basis: auto;
+    }
+
+    .artist-dashboard .ad-order-image {
+        object-position: center;
+    }
+
+    .artist-dashboard .ad-order-topline {
+        align-items: flex-start;
+    }
+
+    .artist-dashboard .ad-order-meta {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .artist-dashboard .ad-order-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .artist-dashboard .ad-action-btn {
+        width: 100%;
+    }
+
+    .artist-dashboard .ad-hero h1 {
+        font-size: 29px;
+    }
+
+    .artist-dashboard .ad-section-heading h2 {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artist-dashboard *,
+    .artist-dashboard *::before,
+    .artist-dashboard *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+
+
+/* =========================================
+   CRAFTORA DASHBOARD OVERLAP FIX
+========================================= */
+
+/* HERO LAYER FIX */
+.artist-dashboard .ad-hero {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+}
+
+.artist-dashboard .ad-hero-content {
+    position: relative !important;
+    z-index: 5 !important;
+    width: 100%;
+    max-width: 720px;
+}
+
+.artist-dashboard .ad-hero h1 {
+    position: relative;
+    z-index: 5;
+    max-width: 100%;
+    padding: 0;
+    margin: 0 0 15px;
+    line-height: 1.35 !important;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+.artist-dashboard .ad-hero h1 span {
+    display: inline-block;
+    color: #E6C6A5 !important;
+}
+
+.artist-dashboard .ad-hero p {
+    position: relative;
+    z-index: 5;
+    max-width: 550px;
+    margin: 0;
+    line-height: 1.9 !important;
+    color: #E5DCD0 !important;
+}
+
+/* Decorative icon must stay behind text */
+.artist-dashboard .ad-hero-decoration {
+    position: absolute !important;
+    z-index: 0 !important;
+    right: 25px;
+    bottom: 15px;
+    opacity: .35;
+    pointer-events: none;
+}
+
+/* Background layers */
+.artist-dashboard .ad-hero::before,
+.artist-dashboard .ad-hero::after {
+    pointer-events: none !important;
+}
+
+/* STATISTICS FIX */
+.artist-dashboard .ad-stat-card {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.artist-dashboard .ad-stat-top,
+.artist-dashboard .ad-stat-label,
+.artist-dashboard .ad-stat-number {
+    position: relative;
+    z-index: 2;
+}
+
+/* ORDER CARD TEXT FIX */
+.artist-dashboard .ad-order-card {
+    position: relative;
+    isolation: isolate;
+}
+
+.artist-dashboard .ad-order-content {
+    min-width: 0;
+    width: 100%;
+}
+
+.artist-dashboard .ad-order-topline {
+    align-items: flex-start;
+    gap: 12px 18px;
+}
+
+.artist-dashboard .ad-order-topline > div {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.artist-dashboard .ad-order-title {
+    display: block;
+    position: relative;
+    max-width: 100%;
+    line-height: 1.5 !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.artist-dashboard .ad-status {
+    position: relative;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Prevent description and metadata collisions */
+.artist-dashboard .ad-order-description {
+    position: relative;
+    display: block;
+    clear: both;
+    margin-top: 15px;
+    line-height: 1.9 !important;
+    overflow-wrap: anywhere;
+}
+
+.artist-dashboard .ad-order-meta {
+    align-items: flex-start;
+    line-height: 1.7;
+}
+
+.artist-dashboard .ad-meta-item {
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+/* MOBILE FIX */
+@media (max-width: 767px) {
+
+    .artist-dashboard .ad-hero {
+        padding: 28px 22px !important;
+    }
+
+    .artist-dashboard .ad-hero-content {
+        max-width: 100%;
+    }
+
+    .artist-dashboard .ad-hero h1 {
+        font-size: clamp(27px, 7vw, 36px) !important;
+        line-height: 1.35 !important;
+    }
+
+    .artist-dashboard .ad-hero p {
+        font-size: 13px;
+        line-height: 1.85 !important;
+    }
+
+    .artist-dashboard .ad-hero-decoration {
+        right: 8px;
+        bottom: 5px;
+        font-size: 65px !important;
+        opacity: .12;
+    }
+
+    .artist-dashboard .ad-order-topline {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .artist-dashboard .ad-hero {
+        padding: 25px 18px !important;
+    }
+
+    .artist-dashboard .ad-hero-decoration {
+        display: none;
+    }
+
+    .artist-dashboard .ad-order-card {
+        padding: 16px;
+    }
+
+    .artist-dashboard .ad-order-title {
+        font-size: 16px;
+    }
+
+    .artist-dashboard .ad-status {
+        align-self: flex-start;
+    }
+}
+/* ===== FIX BLACK TEXT ON DARK BACKGROUND ===== */
+
+.artist-dashboard .ad-hero,
+.artist-dashboard .ad-hero * {
+    color: #ffffff;
+}
+
+.artist-dashboard .ad-hero h1,
+.artist-dashboard .ad-hero h1 span {
+    color: #ffffff !important;
+}
+
+.artist-dashboard .ad-hero p {
+    color: #f1eee8 !important;
+}
+
+.artist-dashboard .ad-stat-card {
+    background: #ffffff !important;
+}
+
+.artist-dashboard .ad-stat-card h3,
+.artist-dashboard .ad-stat-card p,
+.artist-dashboard .ad-stat-number,
+.artist-dashboard .ad-stat-card span {
+    color: #292820 !important;
+}
+
+.artist-dashboard .ad-order-card {
+    background: #ffffff !important;
+    color: #292820 !important;
+}
+
+.artist-dashboard .ad-order-card h3,
+.artist-dashboard .ad-order-card h4,
+.artist-dashboard .ad-order-card p,
+.artist-dashboard .ad-order-card span,
+.artist-dashboard .ad-order-card strong {
+    color: #292820;
+}
+
+.artist-dashboard .ad-order-title {
+    color: #292820 !important;
+}
+
+.artist-dashboard .ad-filter {
+    background: #ffffff !important;
+    color: #292820 !important;
+}
+
+.artist-dashboard .ad-filter option {
+    background: #ffffff;
+    color: #292820;
+}
+
+.artist-dashboard .ad-refresh {
+    color: #ffffff !important;
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="artist-dashboard">
+
+    <div class="container">
+
+        <!-- HERO -->
+        <section class="ad-hero">
+
+            <div class="ad-hero-content">
+
+                <span class="ad-hero-badge">
+                    <i class="bi bi-stars"></i>
+                    ARTIST WORKSPACE
+                </span>
+
+                <h1>
+                    Custom Orders
+                    <span>Dashboard.</span>
+                </h1>
+
+                <p>
+                    Your creative workspace. Review customer requests,
+                    manage your custom projects and turn artistic ideas
+                    into beautiful handmade creations.
+                </p>
+
+            </div>
+
+            <div class="ad-hero-decoration">
+                <i class="bi bi-palette2"></i>
+            </div>
+
+        </section>
+
+
+        <!-- ALERT MESSAGE -->
+        <div id="dashboardMessage"></div>
+
+
+        <!-- STATISTICS -->
+        <div class="row g-3 mb-5">
+
+            <div class="col-6 col-lg-3">
+                <div class="ad-stat-card">
+
+                    <div class="ad-stat-top">
+                        <div class="ad-stat-icon">
+                            <i class="bi bi-inbox"></i>
+                        </div>
+                    </div>
+
+                    <p class="ad-stat-label">Total Requests</p>
+                    <h3 class="ad-stat-number" id="totalOrders">0</h3>
+
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+                <div class="ad-stat-card">
+
+                    <div class="ad-stat-top">
+                        <div class="ad-stat-icon">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                    </div>
+
+                    <p class="ad-stat-label">Available Requests</p>
+                    <h3 class="ad-stat-number" id="pendingOrders">0</h3>
+
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+                <div class="ad-stat-card">
+
+                    <div class="ad-stat-top">
+                        <div class="ad-stat-icon">
+                            <i class="bi bi-gear-wide-connected"></i>
+                        </div>
+                    </div>
+
+                    <p class="ad-stat-label">In Progress</p>
+                    <h3 class="ad-stat-number" id="progressOrders">0</h3>
+
+                </div>
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+                <div class="ad-stat-card">
+
+                    <div class="ad-stat-top">
+                        <div class="ad-stat-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <p class="ad-stat-label">Completed</p>
+                    <h3 class="ad-stat-number" id="completedOrders">0</h3>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- REQUESTS SECTION -->
+        <section>
+
+            <div class="ad-toolbar">
+
+                <div class="ad-section-heading mb-0">
+                    <h2>Customer Requests</h2>
+                    <p>
+                        Review new projects and manage your creative work.
+                    </p>
+                </div>
+
+                <div class="ad-toolbar-actions">
+
+                    <select id="orderFilter" class="ad-filter">
+
+                        <option value="ALL">All Requests</option>
+                        <option value="PENDING">Available</option>
+                        <option value="ACCEPTED">Accepted</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="COMPLETED">Completed</option>
+                        <option value="REJECTED">Rejected</option>
+
+                    </select>
+
+                    <button
+                        type="button"
+                        id="refreshOrders"
+                        class="ad-refresh"
+                        title="Refresh requests"
+                        aria-label="Refresh requests">
+
+                        <i class="bi bi-arrow-clockwise"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDERS CONTAINER -->
+            <div id="artistOrdersContainer">
+
+                <div class="ad-state-card">
+
+                    <div class="ad-loading-spinner"></div>
+
+                    <h3>Loading your workspace</h3>
+
+                    <p>
+                        Please wait while we fetch your custom requests.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "/custom-orders/artist/api/";
+
+    const container = document.getElementById(
+        "artistOrdersContainer"
+    );
+
+    const filter = document.getElementById("orderFilter");
+
+    const messageBox = document.getElementById(
+        "dashboardMessage"
+    );
+
+    const refreshButton = document.getElementById(
+        "refreshOrders"
+    );
+
+    let allOrders = [];
+
+    // ================================================
+    // AUTHENTICATION
+    // ================================================
+
+    if (!window.CraftoraAuth ||
+        !CraftoraAuth.isLoggedIn()) {
+
+        container.innerHTML = `
+            <div class="ad-state-card">
+
+                <div class="ad-state-icon">
+                    <i class="bi bi-lock"></i>
+                </div>
+
+                <h3>Login Required</h3>
+
+                <p>
+                    Please login as an artist to access this dashboard.
+                </p>
+
+                <a href="/accounts/login-page/"
+                   class="btn mt-3"
+                   style="background:#B77945;color:#fff;">
+                    Login to Continue
+                </a>
+
+            </div>
+        `;
+
+        return;
+    }
+
+
+    // ================================================
+    // ESCAPE HTML
+    // ================================================
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+
+    }
+
+
+    // ================================================
+    // FORMAT DATE
+    // ================================================
+
+    function formatDate(value) {
+
+        if (!value) return "Not specified";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not specified";
+        }
+
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+
+    }
+
+
+    // ================================================
+    // DISPLAY MESSAGE
+    // ================================================
+
+    function showMessage(type, message) {
+
+        messageBox.innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show">
+
+                ${escapeHTML(message)}
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+                </button>
+
+            </div>
+        `;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    // ================================================
+    // STATUS BADGE
+    // ================================================
+
+    function getStatusBadge(status) {
+
+        const safeStatus = String(status || "PENDING")
+            .toUpperCase();
+
+        const allowedStatuses = [
+            "PENDING",
+            "ACCEPTED",
+            "REJECTED",
+            "IN_PROGRESS",
+            "COMPLETED"
+        ];
+
+        const statusClass = allowedStatuses.includes(safeStatus)
+            ? safeStatus
+            : "PENDING";
+
+        return `
+            <span class="ad-status status-${statusClass}">
+                ${escapeHTML(
+                    safeStatus.replaceAll("_", " ")
+                )}
+            </span>
+        `;
+
+    }
+
+
+    // ================================================
+    // UPDATE STATISTICS
+    // ================================================
+
+    function updateStatistics() {
+
+        const assignedOrders = allOrders.filter(
+            order => order.artist !== null
+        );
+
+        document.getElementById("totalOrders").textContent =
+            assignedOrders.length;
+
+        document.getElementById("pendingOrders").textContent =
+            allOrders.filter(
+                order => order.status === "PENDING"
+            ).length;
+
+        document.getElementById("progressOrders").textContent =
+            allOrders.filter(
+                order => order.status === "IN_PROGRESS"
+            ).length;
+
+        document.getElementById("completedOrders").textContent =
+            allOrders.filter(
+                order => order.status === "COMPLETED"
+            ).length;
+
+    }
+
+
+    // ================================================
+    // RENDER ORDERS
+    // ================================================
+
+    function renderOrders() {
+
+        const selectedStatus = filter.value;
+
+        const orders = allOrders.filter(order => {
+
+            if (selectedStatus === "ALL") return true;
+
+            return order.status === selectedStatus;
+
+        });
+
+
+        // EMPTY STATE
+        if (!orders.length) {
+
+            container.innerHTML = `
+                <div class="ad-state-card">
+
+                    <div class="ad-state-icon">
+                        <i class="bi bi-inbox"></i>
+                    </div>
+
+                    <h3>No requests found</h3>
+
+                    <p>
+                        There are no custom requests in this category right now.
+                        Try selecting another filter.
+                    </p>
+
+                </div>
+            `;
+
+            return;
+        }
+
+
+        container.innerHTML = orders.map(order => {
+
+            const isAssigned = order.artist !== null;
+
+            // REFERENCE IMAGE
+            const image = order.reference_image
+                ? `
+                    <img
+                        src="${escapeHTML(order.reference_image)}"
+                        class="ad-order-image"
+                        alt="Customer reference image"
+                        loading="lazy"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+
+                    <div class="ad-image-placeholder"
+                         style="display:none;">
+                        <i class="bi bi-image"></i>
+                    </div>
+                `
+                : `
+                    <div class="ad-image-placeholder">
+                        <i class="bi bi-image"></i>
+                    </div>
+                `;
+
+
+            // ORDER ACTIONS
+            let actions = "";
+
+
+            if (order.status === "PENDING" && !isAssigned) {
+
+                actions = `
+                    <button
+                        type="button"
+                        class="ad-action-btn ad-action-primary"
+                        data-action="accept"
+                        data-id="${Number(order.id)}">
+
+                        <i class="bi bi-check-lg"></i>
+                        Accept Request
+
+                    </button>
+                `;
+
+            } else if (
+                order.artist !== null &&
+                order.status === "ACCEPTED"
+            ) {
+
+                actions = `
+                    <button
+                        type="button"
+                        class="ad-action-btn ad-action-primary"
+                        data-action="start"
+                        data-id="${Number(order.id)}">
+
+                        <i class="bi bi-play-fill"></i>
+                        Start Work
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="ad-action-btn ad-action-danger"
+                        data-action="reject"
+                        data-id="${Number(order.id)}">
+
+                        <i class="bi bi-x-lg"></i>
+                        Reject
+
+                    </button>
+                `;
+
+            } else if (
+                order.artist !== null &&
+                order.status === "IN_PROGRESS"
+            ) {
+
+                actions = `
+                    <button
+                        type="button"
+                        class="ad-action-btn ad-action-success"
+                        data-action="complete"
+                        data-id="${Number(order.id)}">
+
+                        <i class="bi bi-check-circle"></i>
+                        Mark Completed
+
+                    </button>
+                `;
+
+            }
+
+
+            // ORDER NOTES
+            const notes = order.artist_notes
+                ? `
+                    <div class="ad-notes">
+                        <strong>
+                            <i class="bi bi-journal-text me-1"></i>
+                            Artist Notes
+                        </strong>
+
+                        ${escapeHTML(order.artist_notes)}
+                    </div>
+                `
+                : "";
+
+
+            // REFERENCE LINK
+            const referenceLink = order.reference_image
+                ? `
+                    <a
+                        href="${escapeHTML(order.reference_image)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ad-reference-link">
+
+                        <i class="bi bi-image"></i>
+                        View Customer Reference Image
+                        <i class="bi bi-box-arrow-up-right"></i>
+
+                    </a>
+                `
+                : "";
+
+
+            return `
+                <article class="ad-order-card">
+
+                    <div class="ad-order-layout">
+
+                        <!-- IMAGE -->
+                        <div class="ad-order-image-wrap">
+                            ${image}
+                        </div>
+
+
+                        <!-- CONTENT -->
+                        <div class="ad-order-content">
+
+                            <div class="ad-order-topline">
+
+                                <div>
+
+                                    <h3 class="ad-order-title">
+                                        ${escapeHTML(order.title)}
+                                    </h3>
+
+                                    <span class="ad-order-type">
+                                        <i class="bi bi-palette"></i>
+                                        ${escapeHTML(order.product_type)}
+                                    </span>
+
+                                </div>
+
+                                ${getStatusBadge(order.status)}
+
+                            </div>
+
+
+                            <p class="ad-order-description">
+                                ${escapeHTML(order.description)}
+                            </p>
+
+
+                            <!-- ORDER DETAILS -->
+                            <div class="ad-order-meta">
+
+                                <span class="ad-meta-item">
+                                    <i class="bi bi-currency-rupee"></i>
+
+                                    <span>
+                                        <strong>Budget:</strong>
+
+                                        ${
+                                            order.budget
+                                                ? "₹" + escapeHTML(order.budget)
+                                                : "Not specified"
+                                        }
+                                    </span>
+                                </span>
+
+
+                                <span class="ad-meta-item">
+                                    <i class="bi bi-calendar-event"></i>
+
+                                    <span>
+                                        <strong>Required:</strong>
+                                        ${formatDate(order.required_date)}
+                                    </span>
+                                </span>
+
+                            </div>
+
+
+                            <!-- CUSTOMER -->
+                            <div class="ad-customer">
+                                <i class="bi bi-person-circle me-1"></i>
+
+                                <strong>Customer:</strong>
+
+                                ${escapeHTML(
+                                    order.customer_name || "Customer"
+                                )}
+                            </div>
+
+
+                            ${notes}
+
+                            ${referenceLink}
+
+
+                            <!-- ACTION BUTTONS -->
+                            ${
+                                actions
+                                    ? `
+                                        <div class="ad-order-actions">
+                                            ${actions}
+                                        </div>
+                                    `
+                                    : ""
+                            }
+
+                        </div>
+
+                    </div>
+
+                </article>
+            `;
+
+        }).join("");
+
+    }
+
+
+    // ================================================
+    // LOAD ORDERS
+    // ================================================
+
+    async function loadOrders() {
+
+        refreshButton.disabled = true;
+        refreshButton.classList.add("is-loading");
+
+        container.innerHTML = `
+            <div class="ad-state-card">
+
+                <div class="ad-loading-spinner"></div>
+
+                <h3>Loading requests</h3>
+
+                <p>
+                    Please wait while your dashboard is updated.
+                </p>
+
+            </div>
+        `;
+
+        try {
+
+            const response = await CraftoraAuth.apiFetch(API_URL);
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail || "Unable to load artist requests."
+                );
+
+            }
+
+            allOrders = Array.isArray(data)
+                ? data
+                : (data.results || []);
+
+            updateStatistics();
+
+            renderOrders();
+
+        } catch (error) {
+
+            console.error("Artist orders error:", error);
+
+            container.innerHTML = `
+                <div class="ad-state-card">
+
+                    <div class="ad-state-icon">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+
+                    <h3>Unable to load requests</h3>
+
+                    <p>${escapeHTML(error.message)}</p>
+
+                    <button
+                        type="button"
+                        class="ad-action-btn ad-action-primary mt-3"
+                        id="retryOrders">
+
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Try Again
+
+                    </button>
+
+                </div>
+            `;
+
+            const retryButton = document.getElementById("retryOrders");
+
+            if (retryButton) {
+                retryButton.addEventListener("click", loadOrders);
+            }
+
+        } finally {
+
+            refreshButton.disabled = false;
+            refreshButton.classList.remove("is-loading");
+
+        }
+
+    }
+
+
+    // ================================================
+    // ACCEPT / REJECT / START / COMPLETE
+    // ================================================
+
+    container.addEventListener("click", async function (event) {
+
+        const button = event.target.closest("[data-action]");
+
+        if (!button) return;
+
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+
+        let url = "";
+        let method = "POST";
+        let body = undefined;
+
+
+        if (action === "accept") {
+
+            url = `${API_URL}${id}/accept/`;
+
+        } else if (action === "reject") {
+
+            if (!confirm(
+                "Are you sure you want to reject this request?"
+            )) {
+                return;
+            }
+
+            url = `${API_URL}${id}/reject/`;
+
+        } else if (action === "start") {
+
+            url = `${API_URL}${id}/status/`;
+
+            method = "PATCH";
+
+            body = {
+                status: "IN_PROGRESS"
+            };
+
+        } else if (action === "complete") {
+
+            if (!confirm(
+                "Mark this custom order as completed?"
+            )) {
+                return;
+            }
+
+            url = `${API_URL}${id}/status/`;
+
+            method = "PATCH";
+
+            body = {
+                status: "COMPLETED"
+            };
+
+        } else {
+
+            return;
+
+        }
+
+
+        const originalHTML = button.innerHTML;
+
+        button.disabled = true;
+
+        button.innerHTML = `
+            <span class="spinner-border spinner-border-sm"
+                  aria-hidden="true"></span>
+            Please wait...
+        `;
+
+
+        try {
+
+            const options = {
+                method: method
+            };
+
+            if (body) {
+
+                options.headers = {
+                    "Content-Type": "application/json"
+                };
+
+                options.body = JSON.stringify(body);
+
+            }
+
+            const response = await CraftoraAuth.apiFetch(
+                url,
+                options
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message ||
+                    result.detail ||
+                    "Action failed."
+                );
+
+            }
+
+            showMessage(
+                "success",
+                result.message || "Order updated successfully."
+            );
+
+            await loadOrders();
+
+        } catch (error) {
+
+            showMessage("danger", error.message);
+
+            button.disabled = false;
+            button.innerHTML = originalHTML;
+
+        }
+
+    });
+
+
+    // ================================================
+    // FILTER
+    // ================================================
+
+    filter.addEventListener("change", renderOrders);
+
+
+    // ================================================
+    // REFRESH
+    // ================================================
+
+    refreshButton.addEventListener("click", loadOrders);
+
+
+    // ================================================
+    // INITIAL LOAD
+    // ================================================
+
+    loadOrders();
+
+});
+</script>
+
+{% endblock %}

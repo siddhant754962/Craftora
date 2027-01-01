@@ -1,0 +1,716 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Addresses | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+.address-page {
+    background: #F7F1E8;
+    min-height: 80vh;
+    padding: 55px 0;
+    color: #292820;
+}
+
+.address-heading {
+    font-weight: 800;
+    font-size: 2rem;
+}
+
+.address-subtitle {
+    color: #777568;
+}
+
+.address-card {
+    background: #fff;
+    border: 1px solid #eee3d6;
+    border-radius: 16px;
+    padding: 22px;
+    height: 100%;
+    transition: .25s ease;
+}
+
+.address-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(41,40,32,.08);
+}
+
+.address-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #F7F1E8;
+    color: #B77945;
+    font-size: 20px;
+}
+
+.address-type {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.default-badge {
+    background: #eaf3e8;
+    color: #477343;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.address-text {
+    color: #777568;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.craftora-btn {
+    background: #B77945;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-weight: 600;
+}
+
+.craftora-btn:hover {
+    background: #965e32;
+    color: white;
+}
+
+.outline-btn {
+    border: 1px solid #B77945;
+    color: #B77945;
+    background: transparent;
+    border-radius: 8px;
+    padding: 7px 13px;
+}
+
+.outline-btn:hover {
+    background: #B77945;
+    color: white;
+}
+
+.address-modal {
+    border-radius: 18px;
+    border: none;
+}
+
+.address-modal .modal-header {
+    border-bottom: 1px solid #eee3d6;
+}
+
+.address-modal .form-control,
+.address-modal .form-select {
+    border-radius: 9px;
+    padding: 11px;
+    border-color: #e5ddd2;
+}
+
+.address-modal .form-control:focus,
+.address-modal .form-select:focus {
+    border-color: #B77945;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.12);
+}
+
+.empty-address {
+    background: white;
+    border-radius: 16px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+@media(max-width:576px) {
+    .address-page {
+        padding: 30px 0;
+    }
+
+    .address-heading {
+        font-size: 1.6rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="address-page">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h1 class="address-heading mb-2">My Addresses</h1>
+                <p class="address-subtitle mb-0">
+                    Manage your delivery addresses.
+                </p>
+            </div>
+
+            <button class="craftora-btn"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addressModal"
+                    onclick="openAddAddress()">
+                + Add New Address
+            </button>
+
+        </div>
+
+        <div id="addressMessage"></div>
+
+        <div id="addressLoading" class="text-center py-5">
+            <div class="spinner-border" style="color:#B77945"></div>
+            <p class="mt-3 text-muted">Loading your addresses...</p>
+        </div>
+
+        <div id="addressesContainer" class="row g-4"></div>
+
+    </div>
+</section>
+
+<!-- ADD / EDIT ADDRESS MODAL -->
+
+<div class="modal fade" id="addressModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content address-modal">
+
+            <div class="modal-header px-4 py-3">
+                <h5 class="modal-title fw-bold" id="addressModalTitle">
+                    Add New Address
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body p-4">
+
+                <form id="addressForm">
+
+                    <input type="hidden" id="addressId">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="fullName"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel"
+                                   class="form-control"
+                                   id="phone"
+                                   maxlength="15"
+                                   required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Address Line 1 *</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="addressLine1"
+                                   placeholder="House no., Building, Street"
+                                   required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Address Line 2</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="addressLine2"
+                                   placeholder="Area, Colony, Apartment">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Landmark</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="landmark">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">City *</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="city"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">State *</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="state"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Postal Code *</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="postalCode"
+                                   maxlength="10"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Country *</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="country"
+                                   value="India"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Address Type *</label>
+                            <select class="form-select"
+                                    id="addressType"
+                                    required>
+                                <option value="HOME">Home</option>
+                                <option value="WORK">Work</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="isDefault">
+
+                                <label class="form-check-label"
+                                       for="isDefault">
+                                    Set as default address
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
+                        <button type="button"
+                                class="btn btn-light"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="craftora-btn"
+                                id="saveAddressBtn">
+                            Save Address
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+const ADDRESS_API = "/accounts/addresses/";
+
+let addresses = [];
+
+function showAddressMessage(message, type = "success") {
+    document.getElementById("addressMessage").innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show">
+            ${message}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    `;
+}
+
+async function addressRequest(url, options = {}) {
+
+    if (!window.CraftoraAuth ||
+        !CraftoraAuth.isLoggedIn()) {
+        window.location.href = "/accounts/login-page/";
+        throw new Error("Please login first.");
+    }
+
+    const response = await CraftoraAuth.apiFetch(url, options);
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+
+        const errorMessage =
+            errorData.detail ||
+            Object.values(errorData).flat().join(" ") ||
+            "Something went wrong.";
+
+        throw new Error(errorMessage);
+    }
+
+    if (response.status === 204) {
+        return null;
+    }
+
+    return response.json();
+}
+
+
+async function loadAddresses() {
+
+    const loading = document.getElementById("addressLoading");
+    const container = document.getElementById("addressesContainer");
+
+    loading.style.display = "block";
+    container.innerHTML = "";
+
+    try {
+
+        const data = await addressRequest(ADDRESS_API);
+
+        addresses = Array.isArray(data)
+            ? data
+            : (data.results || []);
+
+        renderAddresses();
+
+    } catch (error) {
+
+        showAddressMessage(error.message, "danger");
+
+    } finally {
+
+        loading.style.display = "none";
+
+    }
+}
+
+
+function renderAddresses() {
+
+    const container = document.getElementById("addressesContainer");
+
+    if (!addresses.length) {
+
+        container.innerHTML = `
+            <div class="col-12">
+                <div class="empty-address">
+                    <div style="font-size:45px;color:#B77945;">⌖</div>
+                    <h4 class="fw-bold mt-3">No addresses yet</h4>
+                    <p class="text-muted">
+                        Add your delivery address to get started.
+                    </p>
+                    <button class="craftora-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#addressModal"
+                            onclick="openAddAddress()">
+                        Add Your First Address
+                    </button>
+                </div>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = addresses.map(address => {
+
+        const type = address.address_type || "OTHER";
+
+        const icon = type === "HOME"
+            ? "⌂"
+            : type === "WORK"
+            ? "▣"
+            : "⌖";
+
+        const addressLines = [
+            address.address_line_1,
+            address.address_line_2,
+            address.landmark,
+            address.city,
+            address.state,
+            address.postal_code,
+            address.country
+        ].filter(Boolean).join(", ");
+
+        return `
+            <div class="col-md-6 col-lg-4">
+
+                <div class="address-card">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="address-icon">
+                                ${icon}
+                            </div>
+
+                            <div>
+                                <div class="address-type">
+                                    ${escapeAddress(type)}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        ${address.is_default
+                            ? '<span class="default-badge">DEFAULT</span>'
+                            : ''
+                        }
+
+                    </div>
+
+                    <div class="address-text">
+
+                        <strong>${escapeAddress(address.full_name)}</strong><br>
+
+                        ${escapeAddress(addressLines)}<br>
+
+                        Phone: ${escapeAddress(address.phone)}
+
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+
+                        <button class="outline-btn"
+                                onclick="editAddress(${address.id})">
+                            Edit
+                        </button>
+
+                        <button class="outline-btn"
+                                onclick="deleteAddress(${address.id})">
+                            Delete
+                        </button>
+
+                        ${!address.is_default ? `
+                            <button class="outline-btn"
+                                    onclick="setDefaultAddress(${address.id})">
+                                Set Default
+                            </button>
+                        ` : ''}
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+function escapeAddress(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+}
+
+
+function openAddAddress() {
+
+    document.getElementById("addressForm").reset();
+
+    document.getElementById("addressId").value = "";
+
+    document.getElementById("country").value = "India";
+
+    document.getElementById("addressModalTitle").textContent =
+        "Add New Address";
+
+    document.getElementById("saveAddressBtn").textContent =
+        "Save Address";
+
+}
+
+
+function editAddress(id) {
+
+    const address = addresses.find(item => item.id === id);
+
+    if (!address) return;
+
+    document.getElementById("addressId").value = address.id;
+    document.getElementById("fullName").value = address.full_name || "";
+    document.getElementById("phone").value = address.phone || "";
+
+    document.getElementById("addressLine1").value =
+        address.address_line_1 || "";
+
+    document.getElementById("addressLine2").value =
+        address.address_line_2 || "";
+
+    document.getElementById("landmark").value =
+        address.landmark || "";
+
+    document.getElementById("city").value = address.city || "";
+    document.getElementById("state").value = address.state || "";
+
+    document.getElementById("postalCode").value =
+        address.postal_code || "";
+
+    document.getElementById("country").value =
+        address.country || "India";
+
+    document.getElementById("addressType").value =
+        address.address_type || "HOME";
+
+    document.getElementById("isDefault").checked =
+        address.is_default || false;
+
+    document.getElementById("addressModalTitle").textContent =
+        "Edit Address";
+
+    document.getElementById("saveAddressBtn").textContent =
+        "Update Address";
+
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("addressModal")
+    ).show();
+
+}
+
+
+document.getElementById("addressForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("addressId").value;
+
+        const payload = {
+            full_name: document.getElementById("fullName").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            address_line_1: document.getElementById("addressLine1").value.trim(),
+            address_line_2: document.getElementById("addressLine2").value.trim(),
+            landmark: document.getElementById("landmark").value.trim(),
+            city: document.getElementById("city").value.trim(),
+            state: document.getElementById("state").value.trim(),
+            postal_code: document.getElementById("postalCode").value.trim(),
+            country: document.getElementById("country").value.trim(),
+            address_type: document.getElementById("addressType").value,
+            is_default: document.getElementById("isDefault").checked
+        };
+
+        const button = document.getElementById("saveAddressBtn");
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+
+            await addressRequest(
+                id ? `${ADDRESS_API}${id}/` : ADDRESS_API,
+                {
+                    method: id ? "PATCH" : "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                }
+            );
+
+            bootstrap.Modal.getOrCreateInstance(
+                document.getElementById("addressModal")
+            ).hide();
+
+            showAddressMessage(
+                id ? "Address updated successfully!" :
+                     "Address added successfully!"
+            );
+
+            await loadAddresses();
+
+        } catch (error) {
+
+            showAddressMessage(error.message, "danger");
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent = id
+                ? "Update Address"
+                : "Save Address";
+
+        }
+
+    }
+);
+
+
+async function deleteAddress(id) {
+
+    if (!confirm("Are you sure you want to delete this address?")) {
+        return;
+    }
+
+    try {
+
+        await addressRequest(
+            `${ADDRESS_API}${id}/delete/`,
+            { method: "DELETE" }
+        );
+
+        showAddressMessage("Address deleted successfully!");
+
+        await loadAddresses();
+
+    } catch (error) {
+
+        showAddressMessage(error.message, "danger");
+
+    }
+
+}
+
+
+async function setDefaultAddress(id) {
+
+    try {
+
+        await addressRequest(
+            `${ADDRESS_API}${id}/set-default/`,
+            { method: "POST" }
+        );
+
+        showAddressMessage("Default address updated!");
+
+        await loadAddresses();
+
+    } catch (error) {
+
+        showAddressMessage(error.message, "danger");
+
+    }
+
+}
+
+
+document.addEventListener("DOMContentLoaded", loadAddresses);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1011 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+.checkout-page {
+    background: #F7F1E8;
+    min-height: 85vh;
+    padding: 45px 0;
+    color: #292820;
+}
+.checkout-title {
+    font-size: 30px;
+    font-weight: 800;
+}
+.checkout-card {
+    background: #fff;
+    border: 1px solid #eee3d6;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+.section-title {
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+.delivery-address {
+    border: 1px solid #e8dfd3;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: .2s;
+}
+.delivery-address.selected {
+    border: 2px solid #B77945;
+    background: #fffaf5;
+}
+.delivery-address input {
+    accent-color: #B77945;
+}
+.checkout-input {
+    border: 1px solid #e5ddd2;
+    border-radius: 9px;
+    padding: 12px;
+}
+.checkout-input:focus {
+    border-color: #B77945;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.1);
+}
+.payment-option {
+    border: 1px solid #e8dfd3;
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: .2s;
+    background: #fff;
+}
+.payment-option:hover {
+    border-color: #B77945;
+}
+.payment-option.selected {
+    border: 2px solid #B77945;
+    background: #fffaf5;
+}
+.payment-option input {
+    accent-color: #B77945;
+    width: 18px;
+    height: 18px;
+}
+.payment-icon {
+    width: 48px;
+    height: 48px;
+    background: #f5eee6;
+    color: #B77945;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+.payment-method-badge {
+    background: #f5eee6;
+    color: #965e32;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0ece6;
+}
+.summary-image {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #f4eee6;
+}
+.summary-price {
+    margin-left: auto;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 13px 0;
+    color: #777568;
+}
+.summary-total {
+    border-top: 1px solid #e8dfd3;
+    padding-top: 17px;
+    font-weight: 800;
+    font-size: 19px;
+    color: #292820;
+}
+.place-order-btn {
+    width: 100%;
+    background: #B77945;
+    border: 0;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 750;
+    font-size: 16px;
+}
+.place-order-btn:hover {
+    background: #965e32;
+}
+.place-order-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.checkout-note {
+    background: #faf7f2;
+    border: 1px solid #eee3d6;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 13px;
+    color: #777568;
+}
+@media(max-width:767px) {
+    .checkout-page {
+        padding: 25px 0;
+    }
+    .checkout-title {
+        font-size: 25px;
+    }
+    .checkout-card {
+        padding: 18px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="checkout-page">
+<div class="container">
+
+    <div class="mb-4">
+        <h1 class="checkout-title">Secure Checkout</h1>
+        <p class="text-muted mb-0">
+            Almost there! Confirm your delivery details.
+        </p>
+    </div>
+
+    <div id="checkoutMessage"></div>
+
+    <div id="checkoutLoading" class="text-center py-5">
+        <div class="spinner-border" style="color:#B77945"></div>
+        <p class="mt-3 text-muted">Preparing your checkout...</p>
+    </div>
+
+    <div class="row g-4" id="checkoutContent" style="display:none;">
+
+        <div class="col-lg-7">
+
+            <!-- DELIVERY ADDRESS -->
+            <div class="checkout-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-title mb-0">1. Delivery Address</h5>
+                    <a href="/accounts/addresses-page/"
+                       class="text-decoration-none"
+                       style="color:#B77945;font-weight:600">
+                        Manage Addresses
+                    </a>
+                </div>
+
+                <div id="addressContainer"></div>
+
+                <a href="/accounts/addresses-page/"
+                   class="btn btn-sm btn-outline-secondary mt-2">
+                    + Add New Address
+                </a>
+            </div>
+
+            <!-- PAYMENT METHOD -->
+            <div class="checkout-card">
+                <h5 class="section-title">2. Select Payment Method</h5>
+
+                <label class="payment-option selected d-flex align-items-center gap-3 mb-3"
+                       for="razorpayPayment">
+
+                    <input type="radio"
+                           id="razorpayPayment"
+                           name="paymentMethod"
+                           value="RAZORPAY"
+                           checked>
+
+                    <div class="payment-icon">
+                        <i class="bi bi-credit-card"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Online Payment</div>
+                        <div class="text-muted small mt-1">
+                            Pay securely using UPI, Debit Card,
+                            Credit Card or Net Banking.
+                        </div>
+                        <div class="mt-2">
+                            <span class="payment-method-badge">
+                                POWERED BY RAZORPAY
+                            </span>
+                        </div>
+                    </div>
+
+                    <i class="bi bi-shield-lock-fill fs-3"
+                       style="color:#B77945"></i>
+                </label>
+
+                <label class="payment-option d-flex align-items-center gap-3"
+                       for="codPayment">
+
+                    <input type="radio"
+                           id="codPayment"
+                           name="paymentMethod"
+                           value="COD">
+
+                    <div class="payment-icon">
+                        <i class="bi bi-cash-coin"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Cash on Delivery</div>
+                        <div class="text-muted small mt-1">
+                            Pay in cash when your order is delivered.
+                        </div>
+                        <div class="mt-2">
+                            <span class="payment-method-badge">
+                                PAY AFTER DELIVERY
+                            </span>
+                        </div>
+                    </div>
+
+                    <i class="bi bi-box-seam fs-3"
+                       style="color:#B77945"></i>
+                </label>
+
+                <div class="checkout-note mt-3" id="paymentInfo">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Your payment details are securely processed by Razorpay.
+                </div>
+            </div>
+
+            <!-- ORDER INSTRUCTIONS -->
+            <div class="checkout-card">
+                <h5 class="section-title">3. Order Instructions</h5>
+
+                <label class="form-label">
+                    Special instructions (optional)
+                </label>
+
+                <textarea id="orderNotes"
+                          class="form-control checkout-input"
+                          rows="3"
+                          maxlength="500"
+                          placeholder="Any special delivery instructions..."></textarea>
+            </div>
+
+            <div class="checkout-note">
+                <strong>Craftora Promise</strong>
+                <br>
+                Your handmade products are carefully packed.
+                Delivery details will be shared after order confirmation.
+            </div>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div class="col-lg-5">
+            <div class="checkout-card">
+
+                <h5 class="section-title">4. Order Summary</h5>
+
+                <div id="checkoutItems"></div>
+
+                <div class="mt-4">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotalAmount">₹0</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <strong id="shippingAmount">₹0</strong>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="totalAmount">₹0</span>
+                    </div>
+                </div>
+
+                <button type="button"
+                        class="place-order-btn mt-3"
+                        id="placeOrderButton"
+                        onclick="placeOrder()">
+
+                    <i class="bi bi-lock-fill me-2"></i>
+                    Place Order
+                </button>
+
+                <p class="text-center text-muted small mt-3 mb-0">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Secure checkout powered by Craftora.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+
+<!-- Razorpay Checkout SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+const CART_API = "/cart/";
+const ADDRESS_API = "/accounts/addresses/";
+const CHECKOUT_API = "/orders/checkout/";
+
+const RAZORPAY_CREATE_API = "/payments/create-order/";
+const RAZORPAY_VERIFY_API = "/payments/verify/";
+const RAZORPAY_CAPTURE_API = "/payments/capture/";
+
+let checkoutCart = null;
+let checkoutAddresses = [];
+let selectedAddressId = null;
+let placingOrder = false;
+
+// =========================================
+// MONEY FORMAT
+// =========================================
+
+function money(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+// =========================================
+// SAFE TEXT
+// =========================================
+
+function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// =========================================
+// CHECKOUT MESSAGE
+// =========================================
+
+function showCheckoutMessage(message, type = "danger") {
+    document.getElementById("checkoutMessage").innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show">
+            ${safeText(message)}
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    `;
+}
+
+// =========================================
+// API REQUEST
+// =========================================
+
+async function checkoutRequest(url, options = {}) {
+
+    if (!window.CraftoraAuth || !CraftoraAuth.isLoggedIn()) {
+        window.location.href = "/accounts/login-page/";
+        throw new Error("Please login to continue.");
+    }
+
+    const response = await CraftoraAuth.apiFetch(url, options);
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        const message =
+            data.detail ||
+            data.error ||
+            Object.values(data).flat().join(" ") ||
+            "Request failed.";
+
+        throw new Error(
+            typeof message === "string" ? message : JSON.stringify(message)
+        );
+    }
+
+    return data;
+}
+
+// =========================================
+// INITIALIZE CHECKOUT
+// =========================================
+
+async function initializeCheckout() {
+    try {
+        const [cartData, addressData] = await Promise.all([
+            checkoutRequest(CART_API),
+            checkoutRequest(ADDRESS_API)
+        ]);
+
+        checkoutCart = cartData;
+
+        checkoutAddresses = Array.isArray(addressData)
+            ? addressData
+            : (addressData.results || []);
+
+        if (!checkoutCart.items || !checkoutCart.items.length) {
+            showCheckoutMessage("Your cart is empty.", "warning");
+            return;
+        }
+
+        selectedAddressId =
+            checkoutAddresses.find(a => a.is_default)?.id ||
+            checkoutAddresses[0]?.id ||
+            null;
+
+        renderAddresses();
+        renderCheckoutItems();
+        renderCheckoutTotals();
+
+        document.getElementById("checkoutContent").style.display = "flex";
+
+        if (!checkoutAddresses.length) {
+            showCheckoutMessage(
+                "Please add a delivery address before placing your order.",
+                "warning"
+            );
+        }
+
+    } catch (error) {
+        showCheckoutMessage(error.message);
+    } finally {
+        document.getElementById("checkoutLoading").style.display = "none";
+    }
+}
+
+// =========================================
+// RENDER ADDRESSES
+// =========================================
+
+function renderAddresses() {
+    const container = document.getElementById("addressContainer");
+
+    if (!checkoutAddresses.length) {
+        container.innerHTML = `
+            <div class="text-center py-4">
+                <h6>No saved delivery address</h6>
+                <p class="text-muted small">
+                    Add an address to continue checkout.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = checkoutAddresses.map(address => {
+        const selected = address.id === selectedAddressId;
+
+        const fullAddress = [
+            address.address_line_1,
+            address.address_line_2,
+            address.landmark,
+            address.city,
+            address.state,
+            address.postal_code,
+            address.country
+        ].filter(Boolean).join(", ");
+
+        return `
+            <div class="delivery-address ${selected ? "selected" : ""}"
+                 onclick="selectAddress(${Number(address.id)})">
+
+                <div class="d-flex gap-3">
+                    <input type="radio"
+                           name="deliveryAddress"
+                           ${selected ? "checked" : ""}
+                           onclick="event.stopPropagation();selectAddress(${Number(address.id)})">
+
+                    <div>
+                        <div class="fw-bold">
+                            ${safeText(address.full_name)}
+
+                            <span class="badge bg-light text-dark ms-2">
+                                ${safeText(address.address_type)}
+                            </span>
+
+                            ${
+                                address.is_default
+                                    ? '<span class="badge bg-success ms-1">Default</span>'
+                                    : ''
+                            }
+                        </div>
+
+                        <div class="text-muted small mt-2">
+                            ${safeText(fullAddress)}
+                        </div>
+
+                        <div class="text-muted small mt-1">
+                            Phone: ${safeText(address.phone)}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+// =========================================
+// SELECT ADDRESS
+// =========================================
+
+function selectAddress(id) {
+    selectedAddressId = id;
+    renderAddresses();
+}
+
+// =========================================
+// RENDER CHECKOUT ITEMS
+// =========================================
+
+function renderCheckoutItems() {
+    const container = document.getElementById("checkoutItems");
+
+    container.innerHTML = checkoutCart.items.map(item => {
+        const product = item.product_details || {};
+
+        const imageUrl =
+            product.main_image ||
+            product.images?.find(img => img.is_primary)?.image ||
+            product.images?.[0]?.image ||
+            "";
+
+        const imageHTML = imageUrl
+            ? `
+                <img src="${safeText(imageUrl)}"
+                     class="summary-image"
+                     alt="${safeText(product.name)}"
+                     onerror="this.onerror=null;this.style.display='none'">
+            `
+            : `
+                <div class="summary-image d-flex align-items-center justify-content-center">
+                    <small>No image</small>
+                </div>
+            `;
+
+        return `
+            <div class="summary-item">
+                ${imageHTML}
+
+                <div>
+                    <div class="fw-semibold">
+                        ${safeText(product.name)}
+                    </div>
+                    <small class="text-muted">
+                        Qty: ${Number(item.quantity)}
+                    </small>
+                </div>
+
+                <div class="summary-price">
+                    ${money(item.line_total)}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+// =========================================
+// RENDER CHECKOUT TOTALS
+// =========================================
+
+function renderCheckoutTotals() {
+    const subtotal = Number(checkoutCart.subtotal || 0);
+    const shipping = subtotal >= 2000 ? 0 : 80;
+    const total = subtotal + shipping;
+
+    document.getElementById("subtotalAmount").textContent = money(subtotal);
+
+    document.getElementById("shippingAmount").textContent =
+        shipping === 0 ? "FREE" : money(shipping);
+
+    document.getElementById("totalAmount").textContent = money(total);
+}
+
+// =========================================
+// SET BUTTON STATE
+// =========================================
+
+function setButtonLoading(loading, message = "Place Order") {
+    const button = document.getElementById("placeOrderButton");
+
+    button.disabled = loading;
+
+    if (loading) {
+        button.innerHTML = `
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            ${safeText(message)}
+        `;
+    } else {
+        button.innerHTML = `
+            <i class="bi bi-lock-fill me-2"></i>
+            ${safeText(message)}
+        `;
+    }
+}
+
+// =========================================
+// CREATE CRAFTORA ORDER
+// =========================================
+
+async function createCraftoraOrder(paymentMethod) {
+
+    const payload = {
+        address_id: selectedAddressId,
+        notes: document.getElementById("orderNotes").value.trim(),
+        payment_method: paymentMethod
+    };
+
+    return await checkoutRequest(CHECKOUT_API, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+}
+
+// =========================================
+// REDIRECT TO ORDER DETAILS
+// =========================================
+
+function redirectToOrder(order) {
+
+    const orderNumber = order?.order_number;
+
+    if (!orderNumber) {
+        showCheckoutMessage(
+            "Order was created, but its order number was not returned. Please check your orders.",
+            "warning"
+        );
+        setButtonLoading(false);
+        return;
+    }
+
+    window.location.href =
+        `/orders/detail/${encodeURIComponent(orderNumber)}/`;
+}
+
+// =========================================
+// CASH ON DELIVERY
+// =========================================
+
+async function placeCODOrder() {
+
+    setButtonLoading(true, "Placing COD Order...");
+
+    const result = await createCraftoraOrder("COD");
+
+    if (!result.success || !result.order) {
+        throw new Error("Unable to create your COD order.");
+    }
+
+    sessionStorage.setItem(
+        "craftora_pending_order_id",
+        result.order.id
+    );
+
+    showCheckoutMessage(
+        "Your Cash on Delivery order has been placed successfully!",
+        "success"
+    );
+
+    redirectToOrder(result.order);
+}
+
+// =========================================
+// CREATE RAZORPAY ORDER
+// =========================================
+
+async function createRazorpayOrder(orderId) {
+
+    return await checkoutRequest(RAZORPAY_CREATE_API, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            order_id: orderId
+        })
+    });
+}
+
+// =========================================
+// VERIFY RAZORPAY PAYMENT
+// =========================================
+
+async function verifyRazorpayPayment(paymentResponse) {
+
+    return await checkoutRequest(RAZORPAY_VERIFY_API, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            razorpay_order_id: paymentResponse.razorpay_order_id,
+            razorpay_payment_id: paymentResponse.razorpay_payment_id,
+            razorpay_signature: paymentResponse.razorpay_signature
+        })
+    });
+}
+
+// =========================================
+// CAPTURE RAZORPAY PAYMENT
+// =========================================
+
+async function captureRazorpayPayment(paymentResponse) {
+
+    return await checkoutRequest(RAZORPAY_CAPTURE_API, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            razorpay_order_id: paymentResponse.razorpay_order_id,
+            razorpay_payment_id: paymentResponse.razorpay_payment_id
+        })
+    });
+}
+
+// =========================================
+// OPEN RAZORPAY CHECKOUT
+// =========================================
+
+async function openRazorpayCheckout(order) {
+
+    if (!window.Razorpay) {
+        throw new Error(
+            "Razorpay checkout SDK could not load. Please refresh and try again."
+        );
+    }
+
+    setButtonLoading(true, "Preparing Payment...");
+
+    const paymentData = await createRazorpayOrder(order.id);
+
+    if (
+        !paymentData.razorpay_order_id ||
+        !paymentData.razorpay_key_id
+    ) {
+        throw new Error("Invalid Razorpay order response.");
+    }
+
+    const options = {
+        key: paymentData.razorpay_key_id,
+
+        amount: paymentData.amount,
+
+        currency: paymentData.currency || "INR",
+
+        name: "Craftora",
+
+        description: `Payment for order ${order.order_number || ""}`,
+
+        order_id: paymentData.razorpay_order_id,
+
+        prefill: {
+            name: order.full_name || "",
+            email: order.email || "",
+            contact: order.phone || ""
+        },
+
+        theme: {
+            color: "#B77945"
+        },
+
+        handler: async function (response) {
+
+            try {
+
+                setButtonLoading(true, "Verifying Payment...");
+
+                // STEP 1: Verify Razorpay signature
+                await verifyRazorpayPayment(response);
+
+                // STEP 2: Capture payment on backend
+                const captureResult =
+                    await captureRazorpayPayment(response);
+
+                if (captureResult.success === false) {
+                    throw new Error(
+                        captureResult.message ||
+                        "Payment capture was unsuccessful."
+                    );
+                }
+
+                sessionStorage.removeItem(
+                    "craftora_pending_order_id"
+                );
+
+                showCheckoutMessage(
+                    "Payment successful! Your order is confirmed.",
+                    "success"
+                );
+
+                redirectToOrder(order);
+
+            } catch (error) {
+
+                showCheckoutMessage(
+                    "Payment was received but confirmation is pending. Please do not pay again immediately. Check your order status or contact support. " +
+                    error.message,
+                    "warning"
+                );
+
+                setButtonLoading(false, "Check Payment Status");
+            }
+        },
+
+        modal: {
+            ondismiss: function () {
+
+                showCheckoutMessage(
+                    "Payment window closed. Your order is still pending payment. You can check its status in your orders.",
+                    "warning"
+                );
+
+                setButtonLoading(false);
+            }
+        }
+    };
+
+    const razorpay = new Razorpay(options);
+
+    razorpay.on("payment.failed", function (response) {
+
+        const description =
+            response.error?.description ||
+            "Payment could not be completed.";
+
+        showCheckoutMessage(description, "danger");
+
+        setButtonLoading(false);
+    });
+
+    razorpay.open();
+}
+
+// =========================================
+// PLACE ORDER
+// =========================================
+
+async function placeOrder() {
+
+    if (placingOrder) {
+        return;
+    }
+
+    if (!selectedAddressId) {
+        showCheckoutMessage(
+            "Please select a delivery address.",
+            "warning"
+        );
+        return;
+    }
+
+    const paymentMethod = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    );
+
+    if (!paymentMethod) {
+        showCheckoutMessage(
+            "Please select a payment method.",
+            "warning"
+        );
+        return;
+    }
+
+    placingOrder = true;
+    setButtonLoading(true, "Processing...");
+
+    try {
+
+        if (paymentMethod.value === "COD") {
+
+            await placeCODOrder();
+
+        } else if (paymentMethod.value === "RAZORPAY") {
+
+            // Create Craftora order first
+            const result = await createCraftoraOrder("RAZORPAY");
+
+            if (!result.success || !result.order) {
+                throw new Error("Unable to create your order.");
+            }
+
+            sessionStorage.setItem(
+                "craftora_pending_order_id",
+                result.order.id
+            );
+
+            // Open Razorpay popup
+            await openRazorpayCheckout(result.order);
+
+        } else {
+
+            throw new Error("Invalid payment method.");
+
+        }
+
+    } catch (error) {
+
+        showCheckoutMessage(error.message, "danger");
+        setButtonLoading(false);
+
+    } finally {
+
+        placingOrder = false;
+
+    }
+}
+
+// =========================================
+// PAYMENT METHOD SELECTION
+// =========================================
+
+document.querySelectorAll(
+    'input[name="paymentMethod"]'
+).forEach(input => {
+
+    input.addEventListener("change", function () {
+
+        document.querySelectorAll(".payment-option").forEach(option => {
+            option.classList.remove("selected");
+        });
+
+        this.closest(".payment-option")?.classList.add("selected");
+
+        const paymentInfo = document.getElementById("paymentInfo");
+
+        if (this.value === "COD") {
+
+            paymentInfo.innerHTML = `
+                <i class="bi bi-info-circle me-1"></i>
+                You will pay the order amount in cash when your order is delivered.
+            `;
+
+        } else {
+
+            paymentInfo.innerHTML = `
+                <i class="bi bi-shield-check me-1"></i>
+                Your payment details are securely processed by Razorpay.
+            `;
+
+        }
+    });
+});
+
+// =========================================
+// INITIALIZE
+// =========================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeCheckout
+);
+</script>
+
+{% endblock %}

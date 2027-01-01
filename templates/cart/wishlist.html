@@ -1,0 +1,501 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Wishlist | Craftora{% endblock %}
+
+{% block content %}
+
+<style>
+    .wishlist-page {
+        background: #F7F1E8;
+        min-height: 85vh;
+        padding: 45px 0;
+        color: #292820;
+    }
+
+    .wishlist-hero {
+        background: linear-gradient(135deg, #292820, #6B705C);
+        color: white;
+        padding: 35px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+
+    .wishlist-stat {
+        background: white;
+        padding: 20px;
+        border-radius: 14px;
+        border: 1px solid #eee5dc;
+    }
+
+    .wishlist-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #eee5dc;
+        height: 100%;
+        transition: .25s;
+    }
+
+    .wishlist-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,.07);
+    }
+
+    .wishlist-image {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        background: #f5eee6;
+    }
+
+    .wishlist-body {
+        padding: 20px;
+    }
+
+    .wishlist-price {
+        color: #B77945;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .wishlist-btn {
+        background: #B77945;
+        color: white;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .wishlist-btn:hover {
+        background: #965d32;
+        color: white;
+    }
+
+    .wishlist-remove {
+        background: #f5eee6;
+        color: #965d32;
+        border: none;
+        padding: 10px 13px;
+        border-radius: 8px;
+    }
+
+    .wishlist-empty {
+        background: white;
+        border-radius: 18px;
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+    .wishlist-empty i {
+        font-size: 65px;
+        color: #B77945;
+    }
+
+    .wishlist-artist {
+        font-size: 13px;
+        color: #888;
+    }
+
+    @media(max-width:576px) {
+        .wishlist-hero {
+            padding: 25px 20px;
+        }
+
+        .wishlist-image {
+            height: 190px;
+        }
+    }
+</style>
+
+<div class="wishlist-page">
+
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="wishlist-hero">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3">
+
+                <div>
+                    <span class="badge bg-light text-dark mb-3">
+                        CUSTOMER ACCOUNT
+                    </span>
+
+                    <h1 class="fw-bold mb-2">
+                        <i class="bi bi-heart-fill me-2"></i>
+                        My Wishlist
+                    </h1>
+
+                    <p class="mb-0">
+                        Your favourite handmade creations, all in one place.
+                    </p>
+                </div>
+
+                <a href="/products/" class="btn btn-light fw-semibold">
+                    <i class="bi bi-shop me-2"></i>
+                    Explore Products
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="row mb-4">
+
+            <div class="col-md-4">
+
+                <div class="wishlist-stat">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <i class="bi bi-heart fs-2 text-danger"></i>
+
+                        <div>
+                            <h3 class="fw-bold mb-0"
+                                id="wishlistCount">0</h3>
+
+                            <small class="text-muted">
+                                Saved Products
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MESSAGE -->
+        <div id="wishlistMessage"></div>
+
+        <!-- PRODUCTS -->
+        <div id="wishlistContainer">
+
+            <div class="text-center py-5">
+
+                <div class="spinner-border text-warning"></div>
+
+                <p class="text-muted mt-3">
+                    Loading your wishlist...
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "/cart/wishlist/";
+
+    const container = document.getElementById("wishlistContainer");
+
+    const countElement = document.getElementById("wishlistCount");
+
+    const messageBox = document.getElementById("wishlistMessage");
+
+    let wishlistItems = [];
+
+    // AUTHENTICATION
+    if (!window.CraftoraAuth ||
+        !CraftoraAuth.isLoggedIn()) {
+
+        container.innerHTML = `
+            <div class="alert alert-warning">
+                Please login to view your wishlist.
+                <a href="/accounts/login-page/" class="alert-link">
+                    Login Now
+                </a>
+            </div>
+        `;
+
+        return;
+    }
+
+    // ESCAPE HTML
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+
+    }
+
+    // PRICE
+    function formatPrice(value) {
+
+        return Number(value || 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+    // MESSAGE
+    function showMessage(type, message) {
+
+        messageBox.innerHTML = `
+            <div class="alert alert-${type}">
+                ${escapeHTML(message)}
+            </div>
+        `;
+
+    }
+
+    // RENDER EMPTY
+    function renderEmpty() {
+
+        container.innerHTML = `
+            <div class="wishlist-empty">
+
+                <i class="bi bi-heart"></i>
+
+                <h4 class="fw-bold mt-3">
+                    Your Wishlist is Empty
+                </h4>
+
+                <p class="text-muted">
+                    Save your favourite handmade products here.
+                </p>
+
+                <a href="/products/" class="wishlist-btn text-decoration-none">
+                    <i class="bi bi-shop me-2"></i>
+                    Explore Products
+                </a>
+
+            </div>
+        `;
+
+    }
+
+    // RENDER PRODUCTS
+    function renderWishlist() {
+
+        countElement.textContent = wishlistItems.length;
+
+        if (!wishlistItems.length) {
+            renderEmpty();
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="row g-4">
+
+                ${wishlistItems.map(item => {
+
+                    const product = item.product_details || item.product || {};
+
+                    const productId = typeof item.product === "object"
+                        ? item.product.id
+                        : item.product;
+
+                    const image = product.main_image ||
+                        (product.images?.find(img => img.is_primary)?.image) ||
+                        product.images?.[0]?.image ||
+                        "";
+
+                    const productURL = product.slug
+                        ? `/products/${encodeURIComponent(product.slug)}/`
+                        : `/products/${encodeURIComponent(productId)}/`;
+
+                    return `
+                        <div class="col-md-6 col-lg-4 col-xl-3">
+
+                            <div class="wishlist-card">
+
+                                <a href="${productURL}">
+                                    ${
+                                        image
+                                        ? `
+                                            <img
+                                                src="${escapeHTML(image)}"
+                                                class="wishlist-image"
+                                                alt="${escapeHTML(product.name)}"
+                                                onerror="this.style.display='none'"
+                                            >
+                                        `
+                                        : `
+                                            <div class="wishlist-image
+                                                d-flex align-items-center
+                                                justify-content-center">
+                                                <i class="bi bi-image fs-1 text-secondary"></i>
+                                            </div>
+                                        `
+                                    }
+                                </a>
+
+                                <div class="wishlist-body">
+
+                                    <h5 class="fw-bold mb-2">
+                                        ${escapeHTML(product.name || "Product")}
+                                    </h5>
+
+                                    <p class="wishlist-artist mb-2">
+                                        By ${escapeHTML(product.artist_name || "Craftora Artist")}
+                                    </p>
+
+                                    <div class="wishlist-price mb-3">
+                                        ₹${formatPrice(product.price)}
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+
+                                        <button
+                                            class="wishlist-btn flex-grow-1"
+                                            onclick="moveToCart(${Number(item.id)})"
+                                        >
+                                            <i class="bi bi-cart-plus me-1"></i>
+                                            Add to Cart
+                                        </button>
+
+                                        <button
+                                            class="wishlist-remove"
+                                            onclick="removeWishlistItem(${Number(item.id)})"
+                                            title="Remove"
+                                        >
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    `;
+
+                }).join("")}
+
+            </div>
+        `;
+
+    }
+
+    // LOAD WISHLIST
+    async function loadWishlist() {
+
+        try {
+
+            const response = await CraftoraAuth.apiFetch(API_URL);
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Unable to load wishlist.");
+            }
+
+            wishlistItems = Array.isArray(data)
+                ? data
+                : (data.items || data.results || []);
+
+            renderWishlist();
+
+        } catch (error) {
+
+            console.error("Wishlist Error:", error);
+
+            container.innerHTML = `
+                <div class="alert alert-danger">
+                    ${escapeHTML(error.message)}
+                    <button class="btn btn-sm btn-outline-danger ms-2"
+                        onclick="loadWishlist()">
+                        Retry
+                    </button>
+                </div>
+            `;
+
+        }
+
+    }
+
+    // REMOVE WISHLIST ITEM
+    window.removeWishlistItem = async function (itemId) {
+
+        try {
+
+            const response = await CraftoraAuth.apiFetch(
+                `/cart/wishlist/items/${itemId}/remove/`,
+                { method: "DELETE" }
+            );
+
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.detail || "Unable to remove item.");
+            }
+
+            wishlistItems = wishlistItems.filter(
+                item => Number(item.id) !== Number(itemId)
+            );
+
+            renderWishlist();
+
+            showMessage("success", "Product removed from wishlist.");
+
+        } catch (error) {
+
+            showMessage("danger", error.message);
+
+        }
+
+    };
+
+    // MOVE TO CART
+    window.moveToCart = async function (itemId) {
+
+        try {
+
+            const response = await CraftoraAuth.apiFetch(
+                `/cart/wishlist/items/${itemId}/move-to-cart/`,
+                { method: "POST" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Unable to move product to cart.");
+            }
+
+            wishlistItems = wishlistItems.filter(
+                item => Number(item.id) !== Number(itemId)
+            );
+
+            renderWishlist();
+
+            showMessage("success", "Product moved to your cart.");
+
+        } catch (error) {
+
+            showMessage("danger", error.message);
+
+        }
+
+    };
+
+    // INITIALIZE
+    loadWishlist();
+
+});
+
+</script>
+
+{% endblock %}

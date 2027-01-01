@@ -1,0 +1,470 @@
+
+/* =====================================================
+   CRAFTORA — RESPONSIVE DESIGN SYSTEM
+   Version 2.0
+===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL RESPONSIVE FIXES
+===================================================== */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+.container,
+.container-fluid {
+    min-width: 0;
+}
+
+.row > * {
+    min-width: 0;
+}
+
+button,
+.btn,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =====================================================
+   2. LARGE TABLETS AND SMALL LAPTOPS
+===================================================== */
+
+@media (max-width: 1199px) {
+
+    .navbar-nav {
+        gap: 12px;
+    }
+
+    .navbar-actions {
+        gap: 12px;
+    }
+
+    .hero-section {
+        padding: 75px 0;
+    }
+
+    .hero-title {
+        font-size: clamp(40px, 5vw, 60px);
+    }
+
+    .hero-artwork {
+        min-height: 380px;
+    }
+
+    .section-padding {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+}
+
+
+/* =====================================================
+   3. TABLET AND MOBILE NAVBAR
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .craftora-navbar {
+        padding: 12px 0;
+    }
+
+    .craftora-navbar .navbar-collapse {
+        margin-top: 14px;
+        padding: 15px 18px;
+
+        background: #FFFCF8;
+
+        border: 1px solid rgba(41,40,32,.08);
+        border-radius: 14px;
+
+        box-shadow: 0 12px 30px rgba(41,40,32,.08);
+    }
+
+    .navbar-nav {
+        width: 100%;
+        gap: 3px;
+        padding: 5px 0 15px;
+    }
+
+    .craftora-navbar .nav-link {
+        display: block;
+        padding: 11px 5px;
+        font-size: 13px;
+    }
+
+    .craftora-navbar .nav-link::after {
+        display: none;
+    }
+
+    .craftora-navbar .nav-link:hover {
+        padding-left: 10px;
+    }
+
+    .navbar-actions {
+        width: 100%;
+
+        padding: 13px 0 5px;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+        gap: 14px;
+
+        border-top: 1px solid rgba(41,40,32,.08);
+    }
+
+    .navbar-toggler {
+        border: 1px solid rgba(41,40,32,.15);
+        border-radius: 8px;
+        padding: 7px 10px;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(183,121,69,.15);
+    }
+
+    .navbar-toggler-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .hero-section {
+        padding: 65px 0;
+    }
+
+    .hero-artwork {
+        min-height: 320px;
+        margin-top: 35px;
+    }
+
+    .section-padding {
+        padding: 55px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .craftora-footer {
+        margin-top: 50px;
+    }
+
+}
+
+
+/* =====================================================
+   4. MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 767px) {
+
+    /* General */
+
+    body {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .section-padding {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .section-title {
+        font-size: 29px;
+        line-height: 1.25;
+    }
+
+    .section-subtitle {
+        font-size: 12px;
+    }
+
+
+    /* Announcement */
+
+    .announcement-bar {
+        padding: 8px 10px;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+
+    /* Navbar */
+
+    .brand-name {
+        font-size: 23px;
+    }
+
+    .brand-icon {
+        font-size: 22px;
+    }
+
+    .navbar-actions {
+        gap: 12px;
+    }
+
+    .navbar-actions .btn-craftora {
+        padding: 10px 17px;
+    }
+
+
+    /* Hero */
+
+    .hero-section {
+        padding: 50px 0 55px;
+    }
+
+    .hero-title {
+        font-size: clamp(35px, 8vw, 46px);
+        line-height: 1.2;
+        margin: 15px 0;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .hero-artwork {
+        min-height: 290px;
+        max-width: 440px;
+        margin: 30px auto 0;
+    }
+
+
+    /* Buttons */
+
+    .btn-primary-craftora,
+    .btn-outline-craftora,
+    .btn-craftora {
+        min-height: 42px;
+        padding: 11px 19px;
+        font-size: 11px;
+    }
+
+
+    /* Category cards */
+
+    .category-card {
+        min-height: 150px;
+        padding: 22px 10px;
+    }
+
+    .category-card i {
+        font-size: 25px;
+    }
+
+    .category-card h5 {
+        font-size: 14px;
+    }
+
+
+    /* Feature cards */
+
+    .feature-card {
+        padding: 23px 18px;
+    }
+
+    .feature-card h5 {
+        font-size: 17px;
+    }
+
+
+    /* Product cards */
+
+    #productsContainer {
+        row-gap: 15px;
+    }
+
+    .craftora-product-image-wrap {
+        height: 190px;
+    }
+
+    .craftora-product-content {
+        padding: 13px;
+    }
+
+
+    /* Footer */
+
+    .craftora-footer {
+        padding: 45px 0 20px;
+        margin-top: 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .craftora-footer h5 {
+        margin-top: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   5. SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 576px) {
+
+    .announcement-bar {
+        font-size: 10px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+    }
+
+    .hero-title {
+        font-size: 37px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-artwork {
+        min-height: 260px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .craftora-footer {
+        padding-top: 45px;
+    }
+
+    .craftora-product-image-wrap {
+        height: 175px;
+    }
+
+}
+
+
+/* =====================================================
+   6. EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .hero-title {
+        font-size: 33px;
+    }
+
+    .hero-artwork {
+        min-height: 230px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .category-card {
+        min-height: 135px;
+        padding: 17px 8px;
+    }
+
+    .craftora-product-image-wrap {
+        height: 145px;
+    }
+
+    .craftora-product-content {
+        padding: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   7. LANDSCAPE MOBILE
+===================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero-section {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+
+    .hero-artwork {
+        min-height: 240px;
+    }
+
+}
+
+
+/* =====================================================
+   8. TOUCH DEVICE OPTIMIZATION
+===================================================== */
+
+@media (hover: none) {
+
+    .category-card:hover,
+    .feature-card:hover,
+    .craftora-product-card:hover {
+        transform: none;
+    }
+
+    .hero-artwork:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =====================================================
+   9. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

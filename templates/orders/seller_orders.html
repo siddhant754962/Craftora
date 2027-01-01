@@ -1,0 +1,704 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Seller Orders | Craftora{% endblock %}
+
+{% block content %}
+
+<style>
+    .seller-orders-page {
+        background: #F7F1E8;
+        min-height: 85vh;
+        padding: 45px 0;
+    }
+
+    .orders-hero {
+        background: linear-gradient(135deg, #292820, #6B705C);
+        color: #fff;
+        padding: 38px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+
+    .orders-hero p {
+        color: rgba(255,255,255,.8);
+    }
+
+    .order-stat {
+        background: #fff;
+        padding: 23px;
+        border-radius: 16px;
+        border: 1px solid #eee5dc;
+        height: 100%;
+    }
+
+    .order-stat i {
+        font-size: 26px;
+        color: #B77945;
+    }
+
+    .order-stat h3 {
+        color: #292820;
+    }
+
+    .orders-panel {
+        background: #fff;
+        border: 1px solid #eee5dc;
+        border-radius: 18px;
+        padding: 25px;
+    }
+
+    .orders-table th {
+        background: #faf8f5;
+        color: #6B705C;
+        font-size: 13px;
+        white-space: nowrap;
+        padding: 15px;
+    }
+
+    .orders-table td {
+        padding: 16px 15px;
+        vertical-align: middle;
+    }
+
+    .order-number {
+        color: #B77945;
+        font-weight: 700;
+    }
+
+    .view-order-btn {
+        background: #292820;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .view-order-btn:hover {
+        background: #B77945;
+        color: #fff;
+    }
+
+    .empty-orders {
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .empty-orders i {
+        font-size: 55px;
+        color: #B77945;
+    }
+
+    .modal-content {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background: #F7F1E8;
+        border-bottom: 1px solid #eee5dc;
+    }
+
+    .modal-footer {
+        border-top: 1px solid #eee5dc;
+    }
+
+    .modal-product-image {
+        width: 65px;
+        height: 65px;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #f5eee6;
+    }
+
+    .modal-product {
+        background: #faf8f5;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #292820;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #B77945;
+        box-shadow: 0 0 0 .2rem rgba(183,121,69,.12);
+    }
+
+    .craftora-submit {
+        background: #292820;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 600;
+    }
+
+    .craftora-submit:hover {
+        background: #B77945;
+        color: white;
+    }
+
+    @media(max-width: 576px) {
+        .orders-hero {
+            padding: 25px 20px;
+        }
+
+        .orders-panel {
+            padding: 15px;
+        }
+    }
+</style>
+
+
+<div class="seller-orders-page">
+
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="orders-hero">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <span class="badge bg-light text-dark mb-3">
+                        SELLER DASHBOARD
+                    </span>
+
+                    <h1 class="fw-bold mb-2">
+                        Manage Orders
+                    </h1>
+
+                    <p class="mb-0">
+                        View customer orders and manage your
+                        product fulfillment.
+                    </p>
+
+                </div>
+
+                <a href="/sellers/dashboard/"
+                   class="btn btn-light fw-semibold">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Seller Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER STATISTICS -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-6 col-lg-3">
+
+                <div class="order-stat">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <h3 class="fw-bold mt-2 mb-1"
+                        id="totalOrders">0</h3>
+
+                    <p class="text-muted mb-0">
+                        Total Orders
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <div class="order-stat">
+
+                    <i class="bi bi-clock-history"></i>
+
+                    <h3 class="fw-bold mt-2 mb-1"
+                        id="pendingOrders">0</h3>
+
+                    <p class="text-muted mb-0">
+                        Pending
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <div class="order-stat">
+
+                    <i class="bi bi-truck"></i>
+
+                    <h3 class="fw-bold mt-2 mb-1"
+                        id="shippedOrders">0</h3>
+
+                    <p class="text-muted mb-0">
+                        Shipped
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <div class="order-stat">
+
+                    <i class="bi bi-check-circle"></i>
+
+                    <h3 class="fw-bold mt-2 mb-1"
+                        id="deliveredOrders">0</h3>
+
+                    <p class="text-muted mb-0">
+                        Delivered
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDERS PANEL -->
+        <div class="orders-panel">
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+
+                    <h3 class="fw-bold mb-1">
+                        Order History
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        Manage and update your customer orders.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-dark"
+                        id="refreshOrders">
+
+                    <i class="bi bi-arrow-clockwise me-1"></i>
+                    Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-7">
+
+                    <input type="search"
+                           class="form-control"
+                           id="orderSearch"
+                           placeholder="Search by order number or fulfillment ID...">
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <select class="form-select"
+                            id="orderStatusFilter">
+
+                        <option value="ALL">
+                            All Orders
+                        </option>
+
+                        <option value="PENDING">
+                            Pending
+                        </option>
+
+                        <option value="CONFIRMED">
+                            Confirmed
+                        </option>
+
+                        <option value="PROCESSING">
+                            Processing
+                        </option>
+
+                        <option value="SHIPPED">
+                            Shipped
+                        </option>
+
+                        <option value="DELIVERED">
+                            Delivered
+                        </option>
+
+                        <option value="CANCELLED">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+            <div id="orderMessage"></div>
+
+
+            <!-- LOADING -->
+            <div id="ordersLoading"
+                 class="text-center py-5">
+
+                <div class="spinner-border text-warning"></div>
+
+                <p class="text-muted mt-3">
+                    Loading your orders...
+                </p>
+
+            </div>
+
+
+            <!-- ERROR -->
+            <div id="ordersError"
+                 class="alert alert-danger d-none">
+
+                Unable to load orders.
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+            <div id="ordersEmpty"
+                 class="empty-orders d-none">
+
+                <i class="bi bi-box-seam"></i>
+
+                <h4 class="fw-bold mt-3">
+                    No Orders Found
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Your customer orders will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-responsive"
+                 id="ordersTableWrapper">
+
+                <table class="table orders-table align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Order Number</th>
+
+                            <th>Fulfillment</th>
+
+                            <th>Items</th>
+
+                            <th>Order Date</th>
+
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="sellerOrdersTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================= -->
+<!-- SELLER ORDER DETAILS MODAL -->
+<!-- ========================================= -->
+
+<div class="modal fade"
+     id="sellerOrderModal"
+     tabindex="-1"
+     aria-labelledby="sellerOrderModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content border-0">
+
+            <!-- MODAL HEADER -->
+            <div class="modal-header">
+
+                <div>
+
+                    <h5 class="modal-title fw-bold"
+                        id="sellerOrderModalLabel">
+
+                        Order Details
+
+                    </h5>
+
+                    <small class="text-muted"
+                           id="modalOrderNumber"></small>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+
+            <!-- MODAL BODY -->
+            <div class="modal-body">
+
+
+                <!-- LOADING -->
+                <div id="modalOrderLoading"
+                     class="text-center py-4 d-none">
+
+                    <div class="spinner-border text-secondary"></div>
+
+                    <p class="mt-2">
+                        Loading order details...
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR -->
+                <div id="modalOrderError"
+                     class="alert alert-danger d-none">
+                </div>
+
+
+                <!-- CONTENT -->
+                <div id="modalOrderContent">
+
+
+                    <!-- ORDER INFORMATION -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+
+                            <div class="p-3 rounded bg-light">
+
+                                <small class="text-muted">
+                                    Fulfillment ID
+                                </small>
+
+                                <h6 class="fw-bold mb-0"
+                                    id="modalFulfillmentId">
+                                    —
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="p-3 rounded bg-light">
+
+                                <small class="text-muted">
+                                    Current Status
+                                </small>
+
+                                <h6 class="fw-bold mb-0"
+                                    id="modalCurrentStatus">
+                                    —
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORDERED PRODUCTS -->
+                    <h6 class="fw-bold mb-3">
+                        Ordered Products
+                    </h6>
+
+                    <div id="modalOrderItems"
+                         class="mb-4">
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- UPDATE FULFILLMENT -->
+                    <h6 class="fw-bold mb-3">
+                        Update Fulfillment
+                    </h6>
+
+
+                    <form id="fulfillmentUpdateForm">
+
+                        {% csrf_token %}
+
+
+                        <!-- STATUS -->
+                        <div class="mb-3">
+
+                            <label for="fulfillmentStatus"
+                                   class="form-label">
+
+                                New Status
+
+                            </label>
+
+                            <select class="form-select"
+                                    id="fulfillmentStatus"
+                                    required>
+
+                                <option value="">
+                                    Select next status
+                                </option>
+
+                                <option value="CONFIRMED">
+                                    Confirmed
+                                </option>
+
+                                <option value="PROCESSING">
+                                    Processing
+                                </option>
+
+                                <option value="SHIPPED">
+                                    Shipped
+                                </option>
+
+                                <option value="DELIVERED">
+                                    Delivered
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- SHIPPING INFORMATION -->
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label for="trackingNumber"
+                                       class="form-label">
+
+                                    Tracking Number
+
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="trackingNumber"
+                                       placeholder="Enter tracking number">
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="shippingProvider"
+                                       class="form-label">
+
+                                    Shipping Provider
+
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="shippingProvider"
+                                       placeholder="e.g. India Post">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- UPDATE MESSAGE -->
+                        <div id="fulfillmentUpdateMessage"
+                             class="alert d-none mt-3">
+                        </div>
+
+
+                        <!-- SUBMIT BUTTON -->
+                        <div class="d-flex justify-content-end mt-4">
+
+                            <button type="submit"
+                                    class="craftora-submit"
+                                    id="updateFulfillmentButton">
+
+                                <i class="bi bi-check-circle me-2"></i>
+
+                                Update Fulfillment
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/seller-orders.js' %}"></script>
+
+{% endblock %}

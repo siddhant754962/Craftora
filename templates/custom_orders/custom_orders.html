@@ -1,0 +1,687 @@
+{% extends "base.html" %}
+
+{% block title %}Custom Orders | Craftora{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================================
+   CRAFTORA CUSTOM ORDERS — SCOPED PREMIUM DESIGN
+   All styles are scoped to .craftora-custom-page to avoid
+   affecting the navbar, footer, or other pages.
+========================================================= */
+.craftora-custom-page {
+    --cc-ink: #292820;
+    --cc-muted: #6f7068;
+    --cc-cream: #f7f1e8;
+    --cc-paper: #fffdf9;
+    --cc-line: #e9dfd2;
+    --cc-terra: #a96738;
+    --cc-terra-dark: #85502d;
+    --cc-olive: #626b50;
+    color: var(--cc-ink);
+    background: transparent;
+    overflow: clip;
+}
+.craftora-custom-page *,
+.craftora-custom-page *::before,
+.craftora-custom-page *::after { box-sizing: border-box; }
+.craftora-custom-page h1,
+.craftora-custom-page h2,
+.craftora-custom-page h3,
+.craftora-custom-page h4,
+.craftora-custom-page h5,
+.craftora-custom-page h6,
+.craftora-custom-page p,
+.craftora-custom-page li,
+.craftora-custom-page label,
+.craftora-custom-page strong,
+.craftora-custom-page span { overflow-wrap: anywhere; }
+.craftora-custom-page .custom-page-shell { max-width: 1240px; margin: 0 auto; padding: 42px 18px 76px; }
+
+/* Hero */
+.craftora-custom-page .custom-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, .7fr);
+    align-items: center;
+    gap: 30px;
+    min-height: 285px;
+    padding: clamp(28px, 5vw, 58px);
+    border-radius: 28px;
+    color: #fff !important;
+    background: linear-gradient(120deg, #292820 0%, #414638 58%, #626b50 100%);
+    box-shadow: 0 22px 55px rgba(41,40,32,.15);
+}
+.craftora-custom-page .custom-hero::before,
+.craftora-custom-page .custom-hero::after {
+    content: ""; position: absolute; z-index: -1; border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%; pointer-events: none;
+}
+.craftora-custom-page .custom-hero::before { width: 360px; height: 360px; right: 7%; top: -190px; }
+.craftora-custom-page .custom-hero::after { width: 260px; height: 260px; right: 12%; bottom: -175px; }
+.craftora-custom-page .custom-hero-copy { position: relative; z-index: 2; max-width: 720px; min-width: 0; }
+.craftora-custom-page .custom-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%;
+    padding: 8px 13px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+    background: rgba(255,255,255,.10); color: #f6e5d2 !important; font-size: .76rem;
+    font-weight: 750; letter-spacing: .09em; text-transform: uppercase;
+}
+.craftora-custom-page .custom-hero h1 { max-width: 720px; margin: 18px 0 0; color: #fff !important; font-size: clamp(2rem, 4.2vw, 3.65rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 800; }
+.craftora-custom-page .custom-hero p { max-width: 610px; margin: 17px 0 0; color: #eee9df !important; font-size: clamp(.98rem, 1.5vw, 1.12rem); line-height: 1.75; }
+.craftora-custom-page .custom-hero-art {
+    position: relative; z-index: 1; justify-self: center; display: grid; place-items: center;
+    width: min(100%, 230px); aspect-ratio: 1; border-radius: 34px;
+    border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08);
+    box-shadow: inset 0 0 45px rgba(255,255,255,.05), 0 20px 45px rgba(0,0,0,.12);
+    transform: rotate(3deg);
+}
+.craftora-custom-page .custom-hero-art i { color: #f1c99f !important; font-size: clamp(5rem, 10vw, 8rem); filter: drop-shadow(0 12px 16px rgba(0,0,0,.2)); }
+.craftora-custom-page .custom-hero-art-label { position: absolute; bottom: 18px; left: 12px; right: 12px; color: #fff !important; text-align: center; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Main cards */
+.craftora-custom-page .custom-layout { align-items: start; }
+.craftora-custom-page .custom-card {
+    min-width: 0; height: 100%; padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--cc-line); border-radius: 22px;
+    background: var(--cc-paper) !important; color: var(--cc-ink) !important;
+    box-shadow: 0 12px 34px rgba(55,45,33,.055);
+}
+.craftora-custom-page .custom-card h2,
+.craftora-custom-page .custom-card h3,
+.craftora-custom-page .custom-card h4,
+.craftora-custom-page .custom-card h5,
+.craftora-custom-page .custom-card h6 { color: var(--cc-ink) !important; line-height: 1.35; }
+.craftora-custom-page .custom-section-kicker { color: var(--cc-terra) !important; font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.craftora-custom-page .custom-card-intro { color: var(--cc-muted) !important; line-height: 1.65; }
+.craftora-custom-page .custom-label { display: block; margin: 0 0 8px; color: #39382f !important; font-size: .9rem; font-weight: 750; }
+.craftora-custom-page .custom-input {
+    width: 100%; min-height: 48px; border: 1px solid #ded5c9 !important; border-radius: 12px !important;
+    padding: 11px 14px !important; background: #fff !important; color: #292820 !important;
+    font-size: .94rem; line-height: 1.5; box-shadow: none !important;
+}
+.craftora-custom-page textarea.custom-input { min-height: 142px; resize: vertical; }
+.craftora-custom-page .custom-input::placeholder { color: #929087 !important; opacity: 1; }
+.craftora-custom-page .custom-input:focus { border-color: var(--cc-terra) !important; outline: 0; box-shadow: 0 0 0 4px rgba(169,103,56,.13) !important; }
+.craftora-custom-page .form-text { display: block; margin-top: 9px; color: var(--cc-muted) !important; line-height: 1.55; }
+.craftora-custom-page .custom-submit {
+    display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+    min-height: 52px; padding: 13px 22px; border: 0; border-radius: 13px;
+    background: linear-gradient(135deg, #b77945, #965d32) !important; color: #fff !important;
+    font-weight: 750; box-shadow: 0 10px 20px rgba(150,93,50,.2); transition: transform .2s ease, box-shadow .2s ease;
+}
+.craftora-custom-page .custom-submit:hover { color: #fff !important; transform: translateY(-2px); box-shadow: 0 14px 24px rgba(150,93,50,.25); }
+.craftora-custom-page .custom-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+.craftora-custom-page #customOrderMessage:empty { display: none; }
+.craftora-custom-page #customOrderMessage .alert { overflow-wrap: anywhere; border-radius: 12px; line-height: 1.55; }
+.craftora-custom-page .reference-preview { display: none; max-width: 100%; max-height: 260px; object-fit: contain; margin-top: 14px; padding: 6px; border: 1px solid var(--cc-line); border-radius: 14px; background: #fff; }
+
+/* How it works */
+.craftora-custom-page .custom-step { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 13px; align-items: start; }
+.craftora-custom-page .custom-step-number { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #f4e8da; color: var(--cc-terra-dark) !important; font-weight: 800; }
+.craftora-custom-page .custom-step h6 { margin: 1px 0 5px; }
+.craftora-custom-page .custom-step p { margin: 0; color: var(--cc-muted) !important; font-size: .88rem; line-height: 1.6; }
+.craftora-custom-page .custom-tip-list { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.craftora-custom-page .custom-tip-list li { display: flex; gap: 10px; align-items: flex-start; color: #66665e !important; font-size: .9rem; line-height: 1.55; }
+.craftora-custom-page .custom-tip-list i { flex: 0 0 auto; margin-top: 3px; color: var(--cc-olive) !important; }
+
+/* Requests */
+.craftora-custom-page .custom-requests-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 22px; }
+.craftora-custom-page .custom-requests-heading h2 { margin: 0 0 5px; color: var(--cc-ink) !important; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.25; }
+.craftora-custom-page .custom-requests-heading p { margin: 0; color: var(--cc-muted) !important; line-height: 1.55; }
+.craftora-custom-page .custom-refresh { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid #d8c9b8; border-radius: 12px; background: #fff !important; color: #4b493f !important; font-weight: 700; white-space: nowrap; }
+.craftora-custom-page .custom-refresh:hover { border-color: var(--cc-terra); color: var(--cc-terra-dark) !important; background: #fbf5ee !important; }
+.craftora-custom-page .custom-order-item { min-width: 0; margin-bottom: 15px; padding: clamp(18px, 3vw, 25px); border: 1px solid var(--cc-line); border-radius: 18px; background: #fff !important; color: var(--cc-ink) !important; box-shadow: 0 8px 25px rgba(55,45,33,.045); }
+.craftora-custom-page .custom-order-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; min-width: 0; }
+.craftora-custom-page .custom-order-heading > div { min-width: 0; }
+.craftora-custom-page .custom-order-item h5 { color: var(--cc-ink) !important; line-height: 1.35; overflow-wrap: anywhere; }
+.craftora-custom-page .custom-order-item p { color: #66665e !important; line-height: 1.65; overflow-wrap: anywhere; }
+.craftora-custom-page .custom-order-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+.craftora-custom-page .custom-meta-item { min-width: 0; padding: 12px; border: 1px solid #eee7de; border-radius: 12px; background: #fbf8f3; color: #5e5c53 !important; font-size: .84rem; line-height: 1.5; }
+.craftora-custom-page .custom-meta-item strong { display: block; margin-bottom: 3px; color: #343329 !important; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; }
+.craftora-custom-page .status-badge { display: inline-flex; flex: 0 0 auto; align-items: center; padding: 7px 11px; border-radius: 999px; background: #f3e7d9; color: #85502d !important; font-size: .72rem; font-weight: 800; line-height: 1.25; }
+.craftora-custom-page .custom-reference-link { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border-radius: 10px; background: #f5eee6; color: #85502d !important; font-size: .86rem; font-weight: 750; text-decoration: none; }
+.craftora-custom-page .custom-reference-link:hover { background: #eee0d0; }
+.craftora-custom-page .custom-artist-notes { padding: 14px; border: 1px solid #e8dfd1; border-radius: 12px; background: #f8f5ef; color: #5b594f !important; line-height: 1.6; overflow-wrap: anywhere; }
+.craftora-custom-page .custom-artist-notes strong { color: #333127 !important; }
+.craftora-custom-page .custom-empty-state { padding: 45px 20px; border: 1px dashed #d9cbbb; border-radius: 18px; background: #fffdf9; text-align: center; }
+.craftora-custom-page .custom-empty-state i { color: #b77945 !important; font-size: 2.8rem; }
+.craftora-custom-page .custom-empty-state h5 { margin-top: 14px; color: var(--cc-ink) !important; }
+.craftora-custom-page .custom-empty-state p { margin-bottom: 0; color: var(--cc-muted) !important; }
+.craftora-custom-page .spinner-border { color: var(--cc-terra) !important; }
+
+@media (max-width: 991.98px) {
+    .craftora-custom-page .custom-hero { grid-template-columns: minmax(0,1fr) 180px; }
+    .craftora-custom-page .custom-hero-art { width: 175px; }
+}
+@media (max-width: 767.98px) {
+    .craftora-custom-page .custom-page-shell { padding: 25px 13px 52px; }
+    .craftora-custom-page .custom-hero { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 18px; padding: 30px 23px; border-radius: 21px; }
+    .craftora-custom-page .custom-hero-art { display: none; }
+    .craftora-custom-page .custom-card { padding: 22px 18px; border-radius: 18px; }
+    .craftora-custom-page .custom-order-meta { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 480px) {
+    .craftora-custom-page .custom-page-shell { padding-left: 10px; padding-right: 10px; }
+    .craftora-custom-page .custom-hero { padding: 26px 19px; }
+    .craftora-custom-page .custom-hero h1 { font-size: 2rem; line-height: 1.16; }
+    .craftora-custom-page .custom-hero p { font-size: .93rem; line-height: 1.65; }
+    .craftora-custom-page .custom-requests-heading { align-items: stretch; flex-direction: column; }
+    .craftora-custom-page .custom-refresh { align-self: flex-start; }
+    .craftora-custom-page .custom-order-heading { flex-direction: column; }
+    .craftora-custom-page .custom-submit { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .craftora-custom-page *, .craftora-custom-page *::before, .craftora-custom-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+
+<div class="craftora-custom-page">
+  <div class="custom-page-shell">
+
+    <section class="custom-hero mb-4 mb-lg-5">
+      <div class="custom-hero-copy">
+        <span class="custom-eyebrow"><i class="bi bi-stars"></i> Made just for you</span>
+        <h1>Bring your creative ideas to life.</h1>
+        <p>Share your vision and collaborate with talented Indian artisans to create a handmade piece that feels truly yours.</p>
+      </div>
+      <div class="custom-hero-art" aria-hidden="true">
+        <i class="bi bi-flower1"></i>
+        <span class="custom-hero-art-label">Crafted with care</span>
+      </div>
+    </section>
+
+    <div class="row g-4 custom-layout">
+      <div class="col-lg-7">
+        <section class="custom-card">
+          <span class="custom-section-kicker">Start creating</span>
+          <h2 class="h3 fw-bold mt-2 mb-2">Create a custom request</h2>
+          <p class="custom-card-intro mb-4">Tell our artisan community what you have in mind. Add the details that will help bring your idea to life.</p>
+          <div id="customOrderMessage" aria-live="polite"></div>
+
+          <form id="customOrderForm">
+            <div class="mb-3">
+              <label class="custom-label" for="customProjectTitle">Project title <span aria-hidden="true">*</span></label>
+              <input id="customProjectTitle" type="text" name="title" class="form-control custom-input" placeholder="e.g. Personalised Madhubani painting" maxlength="200" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="custom-label" for="customProductType">Product type <span aria-hidden="true">*</span></label>
+              <select id="customProductType" name="product_type" class="form-select custom-input" required>
+                <option value="">Select a product type</option>
+                <option value="Painting">Painting</option>
+                <option value="Home Decor">Home Decor</option>
+                <option value="Handmade Jewellery">Handmade Jewellery</option>
+                <option value="Handmade Gifts">Handmade Gifts</option>
+                <option value="Pottery">Pottery</option>
+                <option value="Wooden Crafts">Wooden Crafts</option>
+                <option value="Textile Art">Textile Art</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="custom-label" for="customDescription">Describe your requirements <span aria-hidden="true">*</span></label>
+              <textarea id="customDescription" name="description" class="form-control custom-input" rows="5" placeholder="Tell us about the design, colours, size, materials and any details that matter to you..." required></textarea>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="custom-label" for="customBudget">Your budget (₹)</label>
+                <input id="customBudget" type="number" name="budget" class="form-control custom-input" min="0.01" step="0.01" placeholder="e.g. 2500">
+              </div>
+              <div class="col-md-6">
+                <label class="custom-label" for="requiredDate">Required date</label>
+                <input type="date" name="required_date" id="requiredDate" class="form-control custom-input">
+              </div>
+            </div>
+
+            <div class="mt-3 mb-4">
+              <label class="custom-label" for="referenceImage">Reference image <span class="text-muted fw-normal">(optional)</span></label>
+              <input type="file" name="reference_image" id="referenceImage" class="form-control custom-input" accept="image/*">
+              <small class="form-text">Upload an image to show your preferred style or design. Maximum file size: 5 MB.</small>
+              <img id="referencePreview" class="reference-preview" alt="Selected reference image preview">
+            </div>
+
+            <button type="submit" class="custom-submit w-100" id="submitCustomOrder">
+              <i class="bi bi-send"></i> Submit custom request
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <div class="col-lg-5">
+        <section class="custom-card mb-4">
+          <span class="custom-section-kicker">Simple process</span>
+          <h3 class="h4 fw-bold mt-2 mb-4">How it works</h3>
+          <div class="d-grid gap-4">
+            <div class="custom-step">
+              <span class="custom-step-number">01</span>
+              <div><h6 class="fw-bold">Share your idea</h6><p>Describe the handmade product you would love to have.</p></div>
+            </div>
+            <div class="custom-step">
+              <span class="custom-step-number">02</span>
+              <div><h6 class="fw-bold">Artisan review</h6><p>Your request can be reviewed by a suitable artisan.</p></div>
+            </div>
+            <div class="custom-step">
+              <span class="custom-step-number">03</span>
+              <div><h6 class="fw-bold">Discuss the details</h6><p>Finalise the design, budget and requirements with the artisan.</p></div>
+            </div>
+            <div class="custom-step">
+              <span class="custom-step-number">04</span>
+              <div><h6 class="fw-bold">Get your creation</h6><p>Follow the progress of your custom request.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="custom-card">
+          <span class="custom-section-kicker">A little guidance</span>
+          <h3 class="h5 fw-bold mt-2 mb-3"><i class="bi bi-lightbulb me-2" style="color:#a96738"></i>Helpful tips</h3>
+          <ul class="custom-tip-list">
+            <li><i class="bi bi-check-circle-fill"></i><span>Explain your design as clearly as possible.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span>Mention your preferred colours and dimensions.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span>Add a reference image if you have one.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span>Share a realistic budget and required date.</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="mt-5 pt-2">
+      <div class="custom-requests-heading">
+        <div>
+          <span class="custom-section-kicker">Your activity</span>
+          <h2>My custom requests</h2>
+          <p>Keep track of the custom creations you have requested.</p>
+        </div>
+        <button class="custom-refresh" id="refreshCustomOrders" type="button">
+          <i class="bi bi-arrow-clockwise"></i> Refresh requests
+        </button>
+      </div>
+      <div id="myCustomOrders">
+        <div class="text-center py-4">
+          <div class="spinner-border" role="status" aria-label="Loading"></div>
+          <p class="mt-2" style="color:#6f7068">Loading your requests...</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "/custom-orders/api/";
+
+    const form = document.getElementById("customOrderForm");
+    const messageBox = document.getElementById("customOrderMessage");
+    const submitButton = document.getElementById("submitCustomOrder");
+
+    const imageInput = document.getElementById("referenceImage");
+    const imagePreview = document.getElementById("referencePreview");
+
+    const ordersContainer = document.getElementById("myCustomOrders");
+
+    // Authentication check
+    if (!window.CraftoraAuth || !CraftoraAuth.isLoggedIn()) {
+
+        messageBox.innerHTML = `
+            <div class="alert alert-warning">
+                Please login to submit a custom order.
+                <a href="/accounts/login-page/" class="alert-link">
+                    Login here
+                </a>
+            </div>
+        `;
+
+        submitButton.disabled = true;
+
+        ordersContainer.innerHTML = `
+            <div class="alert alert-info">
+                Login to view your custom requests.
+            </div>
+        `;
+
+        return;
+    }
+
+    // Set minimum date
+    document.getElementById("requiredDate").min =
+        new Date().toISOString().split("T")[0];
+
+    // Image preview
+    imageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            imagePreview.style.display = "none";
+            imagePreview.removeAttribute("src");
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Image size must be below 5 MB.");
+            this.value = "";
+            return;
+        }
+
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreview.style.display = "block";
+
+    });
+
+    // Display message
+    function showMessage(type, message) {
+
+        messageBox.innerHTML = `
+            <div class="alert alert-${type}">
+                ${message}
+            </div>
+        `;
+
+        messageBox.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    // Escape HTML
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+
+    }
+
+    // Format date
+    function formatDate(value) {
+
+        if (!value) return "Not specified";
+
+        return new Date(value + "T00:00:00")
+            .toLocaleDateString("en-IN");
+
+    }
+
+    // Format status
+    function statusBadge(status) {
+
+        const colors = {
+            PENDING: "warning",
+            IN_REVIEW: "info",
+            ACCEPTED: "success",
+            REJECTED: "danger",
+            IN_PROGRESS: "primary",
+            COMPLETED: "success",
+            CANCELLED: "secondary"
+        };
+
+        const color = colors[status] || "secondary";
+
+        return `
+            <span class="badge bg-${color}">
+                ${escapeHTML(
+                    String(status || "PENDING").replaceAll("_", " ")
+                )}
+            </span>
+        `;
+
+    }
+
+    // Submit custom order
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const formData = new FormData(form);
+
+        const budget = formData.get("budget");
+
+        if (budget && Number(budget) <= 0) {
+            showMessage("danger", "Budget must be greater than zero.");
+            return;
+        }
+
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = `
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Submitting...
+        `;
+
+        try {
+
+            const response = await CraftoraAuth.apiFetch(API_URL, {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                const errorText = Object.entries(result)
+                    .map(([key, value]) =>
+                        `${escapeHTML(key)}: ${
+                            escapeHTML(
+                                Array.isArray(value)
+                                    ? value.join(", ")
+                                    : value
+                            )
+                        }`
+                    )
+                    .join("<br>");
+
+                throw new Error(
+                    errorText || "Unable to submit custom request."
+                );
+            }
+
+            showMessage(
+                "success",
+                "Your custom order request has been submitted successfully!"
+            );
+
+            form.reset();
+
+            imagePreview.style.display = "none";
+            imagePreview.removeAttribute("src");
+
+            await loadCustomOrders();
+
+        } catch (error) {
+
+            console.error("Custom order error:", error);
+
+            showMessage(
+                "danger",
+                error.message || "Something went wrong."
+            );
+
+        } finally {
+
+            submitButton.disabled = false;
+
+            submitButton.innerHTML = `
+                <i class="bi bi-send me-2"></i>
+                Submit Custom Request
+            `;
+
+        }
+
+    });
+
+    // Load customer's orders
+    async function loadCustomOrders() {
+
+        ordersContainer.innerHTML = `
+            <div class="text-center py-4">
+                <div class="spinner-border text-warning"></div>
+                <p class="text-muted mt-2">Loading requests...</p>
+            </div>
+        `;
+
+        try {
+
+            const response = await CraftoraAuth.apiFetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error("Unable to load custom orders.");
+            }
+
+            const data = await response.json();
+
+            const orders = Array.isArray(data)
+                ? data
+                : (data.results || []);
+
+            if (!orders.length) {
+
+                ordersContainer.innerHTML = `
+                    <div class="custom-empty-state">
+
+                        <i class="bi bi-inbox fs-1 text-muted"></i>
+
+                        <h5 class="mt-3">
+                            No custom requests yet
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Your submitted custom orders will appear here.
+                        </p>
+
+                    </div>
+                `;
+
+                return;
+            }
+
+            ordersContainer.innerHTML = orders.map(order => {
+
+                const imageUrl = order.reference_image;
+
+                return `
+                    <article class="custom-order-item">
+
+                        <div class="custom-order-heading">
+
+                            <div>
+
+                                <h5 class="fw-bold mb-1">
+                                    ${escapeHTML(order.title)}
+                                </h5>
+
+                                <p class="text-muted small mb-2">
+                                    ${escapeHTML(order.product_type)}
+                                </p>
+
+                            </div>
+
+                            ${statusBadge(order.status)}
+
+                        </div>
+
+                        <p class="mb-2">
+                            ${escapeHTML(order.description)}
+                        </p>
+
+                        <div class="custom-order-meta">
+
+                            <div class="custom-meta-item">
+                                <strong>Budget:</strong>
+                                ${
+                                    order.budget
+                                        ? "₹" + escapeHTML(order.budget)
+                                        : "Not specified"
+                                }
+                            </div>
+
+                            <div class="custom-meta-item">
+                                <strong>Required:</strong>
+                                ${formatDate(order.required_date)}
+                            </div>
+
+                            <div class="custom-meta-item">
+                                <strong>Submitted:</strong>
+                                ${formatDate(
+                                    order.created_at
+                                        ? order.created_at.substring(0, 10)
+                                        : null
+                                )}
+                            </div>
+
+                        </div>
+
+                        ${
+                            imageUrl
+                                ? `
+                                    <div class="mt-3">
+                                        <a class="custom-reference-link" href="${escapeHTML(imageUrl)}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            View Reference Image
+                                        </a>
+                                    </div>
+                                `
+                                : ""
+                        }
+
+                        ${
+                            order.artist_notes
+                                ? `
+                                    <div class="custom-artist-notes mt-3">
+                                        <strong>Artist Notes:</strong>
+                                        ${escapeHTML(order.artist_notes)}
+                                    </div>
+                                `
+                                : ""
+                        }
+
+                    </article>
+                `;
+
+            }).join("");
+
+        } catch (error) {
+
+            console.error(error);
+
+            ordersContainer.innerHTML = `
+                <div class="alert alert-danger">
+                    Unable to load your custom requests.
+                    Please try again.
+                </div>
+            `;
+
+        }
+
+    }
+
+    // Refresh orders
+    document.getElementById("refreshCustomOrders")
+        .addEventListener("click", loadCustomOrders);
+
+    // Initial loading
+    loadCustomOrders();
+
+});
+
+</script>
+
+{% endblock %}

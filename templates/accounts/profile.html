@@ -1,0 +1,1491 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | Craftora{% endblock %}
+
+{% block content %}
+
+<style>
+/* =====================================================
+   CRAFTORA PREMIUM PROFILE PAGE
+   Fully responsive | Scoped CSS | No text overlap
+===================================================== */
+
+.profile-page,
+.profile-page * {
+    box-sizing: border-box;
+}
+
+.profile-page {
+    --ink: #292820;
+    --muted: #716f66;
+    --cream: #f7f1e8;
+    --paper: #fffdfa;
+    --line: #e9dfd3;
+    --copper: #a96d3e;
+    --olive: #626b52;
+
+    min-height: 85vh;
+    padding: clamp(25px, 4vw, 55px) 0;
+    background: var(--cream);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.profile-page .container {
+    position: relative;
+    z-index: 1;
+}
+
+.profile-page h1,
+.profile-page h2,
+.profile-page h3,
+.profile-page h4,
+.profile-page h5,
+.profile-page h6 {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.profile-page p,
+.profile-page small {
+    overflow-wrap: anywhere;
+}
+
+/* ================= PAGE HEADING ================= */
+
+.profile-page .profile-page-heading {
+    margin-bottom: 28px;
+}
+
+.profile-page .profile-page-heading .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #eee0d0;
+    color: #80532f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.profile-page .profile-page-heading h2 {
+    margin-bottom: 8px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 850;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+
+.profile-page .profile-page-heading p {
+    max-width: 600px;
+    margin-bottom: 0;
+    color: var(--muted) !important;
+    line-height: 1.65;
+}
+
+/* ================= PROFILE MAIN CARD ================= */
+
+.profile-page .profile-card {
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: 0 12px 35px rgba(41,40,32,.055);
+}
+
+/* ================= PROFILE HEADER ================= */
+
+.profile-page .profile-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(25px, 4vw, 38px);
+    background: linear-gradient(
+        120deg,
+        #292820 0%,
+        #3e4034 55%,
+        #626b52 100%
+    );
+    color: #fff;
+}
+
+.profile-page .profile-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 240px;
+    height: 240px;
+    right: -85px;
+    top: -130px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 22px rgba(255,255,255,.025),
+        0 0 0 46px rgba(255,255,255,.02);
+    pointer-events: none;
+}
+
+.profile-page .profile-header::after {
+    content: "✦";
+    position: absolute;
+    z-index: -1;
+    right: 30px;
+    bottom: -40px;
+    font-size: 150px;
+    line-height: 1;
+    color: rgba(255,255,255,.055);
+    pointer-events: none;
+}
+
+.profile-page .profile-header-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    min-width: 0;
+}
+
+.profile-page .profile-avatar-wrap {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.profile-page .profile-avatar {
+    display: block;
+    width: 112px;
+    height: 112px;
+    max-width: 100%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+    background: #f7f1e8;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22);
+}
+
+.profile-page .profile-avatar-wrap::after {
+    content: "";
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 19px;
+    height: 19px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #8bc79b;
+}
+
+.profile-page .profile-header-info {
+    min-width: 0;
+    flex: 1 1 200px;
+}
+
+.profile-page .profile-header-info h3 {
+    margin-bottom: 7px;
+    color: #fff !important;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.profile-page .profile-header-info p {
+    margin-bottom: 12px;
+    color: #e8e7df !important;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.profile-page #headerRole {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: #f3e5d7 !important;
+    color: #754c2d !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .05em;
+}
+
+/* ================= CARD BODY ================= */
+
+.profile-page .profile-card-body {
+    padding: clamp(20px, 4vw, 38px);
+}
+
+.profile-page .profile-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.profile-page .profile-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border-radius: 13px;
+    background: #f4e9dc;
+    color: #986039;
+    font-size: 19px;
+}
+
+.profile-page .profile-section-heading h5 {
+    margin: 0;
+    color: var(--ink) !important;
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+.profile-page .profile-section-heading p {
+    margin: 4px 0 0;
+    color: var(--muted) !important;
+    font-size: .82rem;
+}
+
+/* ================= FORM LABELS ================= */
+
+.profile-page .profile-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #39372f !important;
+    font-size: .88rem;
+    font-weight: 750;
+}
+
+.profile-page .profile-input {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+    border: 1px solid #ded3c7;
+    border-radius: 11px;
+    background: #fff !important;
+    color: #292820 !important;
+    font-size: .92rem;
+    box-shadow: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.profile-page .profile-input::placeholder {
+    color: #969187 !important;
+    opacity: 1;
+}
+
+.profile-page .profile-input:focus {
+    border-color: #b77945;
+    background: #fff !important;
+    color: #292820 !important;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.13);
+    outline: none;
+}
+
+.profile-page .profile-input[readonly] {
+    background: #f4f1ec !important;
+    color: #69665e !important;
+    cursor: not-allowed;
+}
+
+.profile-page .profile-help-text {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted) !important;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+/* ================= FILE INPUT ================= */
+
+.profile-page input[type="file"].profile-input {
+    padding: 9px;
+    cursor: pointer;
+}
+
+.profile-page input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #eee0d0;
+    color: #754c2d;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ================= FORM DIVIDER ================= */
+
+.profile-page .profile-divider {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    opacity: 1;
+}
+
+/* ================= BUTTONS ================= */
+
+.profile-page .btn-profile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 47px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: #a96d3e;
+    color: #fff !important;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.profile-page .btn-profile:hover {
+    background: #89552f;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(169,109,62,.2);
+}
+
+.profile-page .btn-profile:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.profile-page .btn-address {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 47px;
+    padding: 11px 17px;
+    border: 1px solid #d8cabb;
+    border-radius: 11px;
+    background: #fffdfa;
+    color: #292820 !important;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.profile-page .btn-address:hover {
+    border-color: #a96d3e;
+    background: #f6eee5;
+    color: #754c2d !important;
+}
+
+/* ================= SIDE CARDS ================= */
+
+.profile-page .profile-side-card {
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: 0 10px 30px rgba(41,40,32,.05);
+}
+
+.profile-page .profile-side-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+}
+
+.profile-page .profile-side-heading .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 12px;
+    background: #f4e9dc;
+    color: #986039;
+    font-size: 18px;
+}
+
+.profile-page .profile-side-heading h5 {
+    margin: 0;
+    color: var(--ink) !important;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+/* ================= OVERVIEW BOX ================= */
+
+.profile-page .profile-info-box {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #eee4d9;
+    border-radius: 13px;
+    background: #f8f4ee;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.profile-page .profile-info-box:hover {
+    border-color: #d8b99b;
+    transform: translateY(-2px);
+}
+
+.profile-page .profile-info-box small {
+    display: block;
+    margin-bottom: 7px;
+    color: #777267 !important;
+    font-size: .76rem;
+    font-weight: 650;
+}
+
+.profile-page .profile-info-box h6 {
+    margin: 0;
+    color: #292820 !important;
+    font-size: .96rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* ================= QUICK LINKS ================= */
+
+.profile-page .profile-quick-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 13px 12px;
+    border-radius: 11px;
+    color: #292820 !important;
+    text-decoration: none !important;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.profile-page .profile-quick-link:hover {
+    background: #f6eee5;
+    color: #89552f !important;
+    transform: translateX(3px);
+}
+
+.profile-page .profile-quick-link .quick-link-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    font-size: .89rem;
+    font-weight: 700;
+}
+
+.profile-page .profile-quick-link .quick-link-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 10px;
+    background: #f1e6da;
+    color: #986039;
+    font-size: 16px;
+}
+
+.profile-page .profile-quick-link .arrow {
+    flex: 0 0 auto;
+    color: #a96d3e;
+}
+
+/* ================= MESSAGES ================= */
+
+.profile-page .alert {
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+}
+
+.profile-page .alert-success {
+    color: #155b38;
+}
+
+.profile-page .alert-danger {
+    color: #842029;
+}
+
+/* ================= RESPONSIVE TABLET ================= */
+
+@media (max-width: 991.98px) {
+
+    .profile-page {
+        padding: 32px 0;
+    }
+
+    .profile-page .profile-side-card {
+        padding: 21px;
+    }
+}
+
+/* ================= RESPONSIVE MOBILE ================= */
+
+@media (max-width: 767.98px) {
+
+    .profile-page {
+        padding: 25px 0 35px;
+    }
+
+    .profile-page .profile-header {
+        padding: 25px 20px;
+    }
+
+    .profile-page .profile-header-content {
+        gap: 17px;
+    }
+
+    .profile-page .profile-avatar {
+        width: 88px;
+        height: 88px;
+    }
+
+    .profile-page .profile-header-info h3 {
+        font-size: 1.4rem;
+    }
+
+    .profile-page .profile-card-body {
+        padding: 22px 18px;
+    }
+
+    .profile-page .profile-side-card {
+        padding: 21px;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+
+    .profile-page .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .profile-page .profile-page-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    .profile-page .profile-header {
+        padding: 23px 17px;
+    }
+
+    .profile-page .profile-header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-page .profile-avatar {
+        width: 82px;
+        height: 82px;
+    }
+
+    .profile-page .profile-header-info {
+        width: 100%;
+    }
+
+    .profile-page .profile-card-body {
+        padding: 19px 15px;
+    }
+
+    .profile-page .profile-section-heading {
+        margin-bottom: 20px;
+    }
+
+    .profile-page .profile-form-actions {
+        align-items: stretch !important;
+        flex-direction: column;
+    }
+
+    .profile-page .profile-form-actions a,
+    .profile-page .profile-form-actions button {
+        width: 100%;
+    }
+
+    .profile-page .profile-side-card {
+        padding: 18px;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-page *,
+    .profile-page *::before,
+    .profile-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+
+
+<section class="profile-page">
+
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="profile-page-heading">
+
+            <span class="eyebrow">
+                <i class="bi bi-person-circle"></i>
+                CUSTOMER ACCOUNT
+            </span>
+
+            <h2>My Account</h2>
+
+            <p>
+                Manage your personal information, profile picture
+                and account details in one place.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- LEFT: PROFILE INFORMATION -->
+
+            <div class="col-lg-8">
+
+                <div class="card profile-card">
+
+                    <!-- PROFILE HEADER -->
+
+                    <div class="profile-header">
+
+                        <div class="profile-header-content">
+
+                            <div class="profile-avatar-wrap">
+
+                                <img
+                                    id="profileAvatar"
+                                    src="https://placehold.co/120x120/F7F1E8/292820?text=User"
+                                    class="profile-avatar"
+                                    alt="Profile Picture"
+                                >
+
+                            </div>
+
+
+                            <div class="profile-header-info">
+
+                                <h3 id="headerName">
+                                    My Profile
+                                </h3>
+
+                                <p id="headerEmail">
+                                    Loading profile...
+                                </p>
+
+                                <span
+                                    class="badge"
+                                    id="headerRole"
+                                >
+                                    Customer
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFILE FORM -->
+
+                    <div class="profile-card-body">
+
+                        <div id="profileMessage"></div>
+
+
+                        <form id="profileForm">
+
+                            <!-- SECTION HEADING -->
+
+                            <div class="profile-section-heading">
+
+                                <div class="profile-section-icon">
+                                    <i class="bi bi-person-lines-fill"></i>
+                                </div>
+
+                                <div>
+
+                                    <h5>Personal Information</h5>
+
+                                    <p>
+                                        Update your personal account details.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row g-4">
+
+                                <!-- FIRST NAME -->
+
+                                <div class="col-md-6">
+
+                                    <label
+                                        for="firstName"
+                                        class="profile-label"
+                                    >
+                                        First Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control profile-input"
+                                        id="firstName"
+                                        name="first_name"
+                                        placeholder="Enter first name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- LAST NAME -->
+
+                                <div class="col-md-6">
+
+                                    <label
+                                        for="lastName"
+                                        class="profile-label"
+                                    >
+                                        Last Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control profile-input"
+                                        id="lastName"
+                                        name="last_name"
+                                        placeholder="Enter last name"
+                                    >
+
+                                </div>
+
+
+                                <!-- EMAIL -->
+
+                                <div class="col-md-6">
+
+                                    <label
+                                        for="email"
+                                        class="profile-label"
+                                    >
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        class="form-control profile-input"
+                                        id="email"
+                                        readonly
+                                    >
+
+                                    <small class="profile-help-text">
+                                        <i class="bi bi-lock me-1"></i>
+                                        Email cannot be changed here.
+                                    </small>
+
+                                </div>
+
+
+                                <!-- PHONE -->
+
+                                <div class="col-md-6">
+
+                                    <label
+                                        for="phoneNumber"
+                                        class="profile-label"
+                                    >
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        class="form-control profile-input"
+                                        id="phoneNumber"
+                                        name="phone_number"
+                                        placeholder="Enter phone number"
+                                    >
+
+                                </div>
+
+
+                                <!-- PROFILE PICTURE -->
+
+                                <div class="col-12">
+
+                                    <label
+                                        for="profilePicture"
+                                        class="profile-label"
+                                    >
+                                        Change Profile Picture
+                                    </label>
+
+                                    <input
+                                        type="file"
+                                        class="form-control profile-input"
+                                        id="profilePicture"
+                                        accept="image/*"
+                                    >
+
+                                    <small class="profile-help-text">
+                                        <i class="bi bi-image me-1"></i>
+                                        Select an image to update your profile picture.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <hr class="profile-divider">
+
+
+                            <!-- FORM ACTIONS -->
+
+                            <div class="profile-form-actions d-flex
+                                justify-content-between align-items-center
+                                flex-wrap gap-3">
+
+                                <a
+                                    href="/accounts/addresses-page/"
+                                    class="btn-address"
+                                >
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    Manage Addresses
+
+                                </a>
+
+
+                                <button
+                                    type="submit"
+                                    class="btn-profile"
+                                    id="saveProfileButton"
+                                >
+
+                                    <i class="bi bi-check-circle"></i>
+
+                                    Save Changes
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: ACCOUNT SIDEBAR -->
+
+            <div class="col-lg-4">
+
+                <!-- ACCOUNT OVERVIEW -->
+
+                <div class="profile-side-card mb-4">
+
+                    <div class="profile-side-heading">
+
+                        <div class="icon">
+                            <i class="bi bi-grid-1x2"></i>
+                        </div>
+
+                        <h5>Account Overview</h5>
+
+                    </div>
+
+
+                    <div class="profile-info-box mb-3">
+
+                        <small>
+                            <i class="bi bi-person-badge me-1"></i>
+                            Account Role
+                        </small>
+
+                        <h6 id="accountRole">
+                            Loading...
+                        </h6>
+
+                    </div>
+
+
+                    <div class="profile-info-box mb-3">
+
+                        <small>
+                            <i class="bi bi-shield-check me-1"></i>
+                            Verification Status
+                        </small>
+
+                        <h6 id="verificationStatus">
+                            Loading...
+                        </h6>
+
+                    </div>
+
+
+                    <div class="profile-info-box">
+
+                        <small>
+                            <i class="bi bi-calendar3 me-1"></i>
+                            Member Since
+                        </small>
+
+                        <h6 id="memberSince">
+                            Loading...
+                        </h6>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+
+                <div class="profile-side-card">
+
+                    <div class="profile-side-heading">
+
+                        <div class="icon">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+
+                        <h5>Quick Links</h5>
+
+                    </div>
+
+
+                    <a
+                        href="/orders/my-orders/"
+                        class="profile-quick-link"
+                    >
+
+                        <span class="quick-link-left">
+
+                            <span class="quick-link-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </span>
+
+                            My Orders
+
+                        </span>
+
+                        <i class="bi bi-arrow-right arrow"></i>
+
+                    </a>
+
+
+                    <a
+                        href="/cart/wishlist/page/"
+                        class="profile-quick-link"
+                    >
+
+                        <span class="quick-link-left">
+
+                            <span class="quick-link-icon">
+                                <i class="bi bi-heart"></i>
+                            </span>
+
+                            My Wishlist
+
+                        </span>
+
+                        <i class="bi bi-arrow-right arrow"></i>
+
+                    </a>
+
+
+                    <a
+                        href="/cart/page/"
+                        class="profile-quick-link"
+                    >
+
+                        <span class="quick-link-left">
+
+                            <span class="quick-link-icon">
+                                <i class="bi bi-bag"></i>
+                            </span>
+
+                            My Cart
+
+                        </span>
+
+                        <i class="bi bi-arrow-right arrow"></i>
+
+                    </a>
+
+
+                    <a
+                        href="/accounts/addresses-page/"
+                        class="profile-quick-link"
+                    >
+
+                        <span class="quick-link-left">
+
+                            <span class="quick-link-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </span>
+
+                            My Addresses
+
+                        </span>
+
+                        <i class="bi bi-arrow-right arrow"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const profileForm =
+        document.getElementById("profileForm");
+
+    const message =
+        document.getElementById("profileMessage");
+
+    const saveButton =
+        document.getElementById("saveProfileButton");
+
+    const profileAvatar =
+        document.getElementById("profileAvatar");
+
+    const profilePictureInput =
+        document.getElementById("profilePicture");
+
+    let currentProfile = null;
+
+
+    /* =====================================
+       SHOW MESSAGE
+    ===================================== */
+
+    function showMessage(text, type = "success") {
+
+        message.innerHTML = `
+
+            <div class="alert alert-${type} alert-dismissible fade show">
+
+                ${escapeHTML(text)}
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+        `;
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+
+    }
+
+
+    /* =====================================
+       ESCAPE HTML
+    ===================================== */
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+
+        })[char]);
+
+    }
+
+
+    /* =====================================
+       FORMAT DATE
+    ===================================== */
+
+    function formatDate(date) {
+
+        if (!date) {
+            return "Not available";
+        }
+
+        const parsedDate = new Date(date);
+
+        if (Number.isNaN(parsedDate.getTime())) {
+            return "Not available";
+        }
+
+        return parsedDate.toLocaleDateString("en-IN", {
+
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+
+        });
+
+    }
+
+
+    /* =====================================
+       LOAD PROFILE
+    ===================================== */
+
+    async function loadProfile() {
+
+        if (
+            !window.CraftoraAuth ||
+            !CraftoraAuth.isLoggedIn()
+        ) {
+
+            window.location.href =
+                "/accounts/login-page/?next=" +
+                encodeURIComponent(window.location.pathname);
+
+            return;
+
+        }
+
+        try {
+
+            const response = await CraftoraAuth.apiFetch(
+                "/accounts/profile/",
+                {
+                    method: "GET"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Unable to load profile."
+                );
+
+            }
+
+            currentProfile = data;
+
+            renderProfile(data);
+
+        } catch (error) {
+
+            console.error("Profile loading error:", error);
+
+            showMessage(
+                error.message || "Unable to load your profile.",
+                "danger"
+            );
+
+        }
+
+    }
+
+
+    /* =====================================
+       RENDER PROFILE
+    ===================================== */
+
+    function renderProfile(data) {
+
+        document.getElementById("firstName").value =
+            data.first_name || "";
+
+
+        document.getElementById("lastName").value =
+            data.last_name || "";
+
+
+        document.getElementById("email").value =
+            data.email || "";
+
+
+        document.getElementById("phoneNumber").value =
+            data.phone_number || "";
+
+
+        const fullName =
+            `${data.first_name || ""} ${data.last_name || ""}`.trim();
+
+
+        document.getElementById("headerName").textContent =
+            fullName || "Craftora Member";
+
+
+        document.getElementById("headerEmail").textContent =
+            data.email || "";
+
+
+        document.getElementById("headerRole").textContent =
+            data.role || "Customer";
+
+
+        document.getElementById("accountRole").textContent =
+            data.role || "Customer";
+
+
+        document.getElementById("verificationStatus").textContent =
+            data.is_verified ? "Verified" : "Not Verified";
+
+
+        document.getElementById("memberSince").textContent =
+            formatDate(data.date_joined);
+
+
+        if (data.profile_picture) {
+
+            profileAvatar.src = data.profile_picture;
+
+        }
+
+    }
+
+
+    /* =====================================
+       PROFILE IMAGE PREVIEW
+    ===================================== */
+
+    profilePictureInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+
+        if (!file.type.startsWith("image/")) {
+
+            showMessage(
+                "Please select a valid image file.",
+                "danger"
+            );
+
+            this.value = "";
+
+            return;
+
+        }
+
+
+        if (file.size > 5 * 1024 * 1024) {
+
+            showMessage(
+                "Image size must be below 5 MB.",
+                "danger"
+            );
+
+            this.value = "";
+
+            return;
+
+        }
+
+
+        profileAvatar.src = URL.createObjectURL(file);
+
+    });
+
+
+    /* =====================================
+       UPDATE PROFILE
+    ===================================== */
+
+    profileForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!currentProfile) {
+            return;
+        }
+
+
+        saveButton.disabled = true;
+
+        saveButton.innerHTML = `
+
+            <span class="spinner-border spinner-border-sm me-2"></span>
+
+            Saving...
+
+        `;
+
+        message.innerHTML = "";
+
+
+        try {
+
+            const formData = new FormData();
+
+
+            formData.append(
+                "first_name",
+                document.getElementById("firstName").value.trim()
+            );
+
+
+            formData.append(
+                "last_name",
+                document.getElementById("lastName").value.trim()
+            );
+
+
+            formData.append(
+                "phone_number",
+                document.getElementById("phoneNumber").value.trim()
+            );
+
+
+            const imageFile = profilePictureInput.files[0];
+
+            if (imageFile) {
+
+                formData.append(
+                    "profile_picture",
+                    imageFile
+                );
+
+            }
+
+
+            const response = await CraftoraAuth.apiFetch(
+                "/accounts/profile/",
+                {
+                    method: "PATCH",
+                    body: formData
+                }
+            );
+
+
+            let data = {};
+
+            try {
+
+                data = await response.json();
+
+            } catch (error) {
+
+                data = {};
+
+            }
+
+
+            if (!response.ok) {
+
+                const errorMessage =
+                    data.detail ||
+                    Object.entries(data)
+                        .map(([key, value]) =>
+                            `${key}: ${
+                                Array.isArray(value)
+                                    ? value.join(", ")
+                                    : value
+                            }`
+                        )
+                        .join(" | ") ||
+                    "Unable to update profile.";
+
+                throw new Error(errorMessage);
+
+            }
+
+
+            currentProfile = data;
+
+            renderProfile(data);
+
+            profilePictureInput.value = "";
+
+
+            showMessage(
+                "Your profile has been updated successfully!",
+                "success"
+            );
+
+
+        } catch (error) {
+
+            console.error("Profile update error:", error);
+
+            showMessage(
+                error.message || "Unable to update profile.",
+                "danger"
+            );
+
+        } finally {
+
+            saveButton.disabled = false;
+
+            saveButton.innerHTML = `
+
+                <i class="bi bi-check-circle"></i>
+
+                Save Changes
+
+            `;
+
+        }
+
+    });
+
+
+    /* =====================================
+       INITIAL LOAD
+    ===================================== */
+
+    loadProfile();
+
+});
+
+</script>
+
+{% endblock %}

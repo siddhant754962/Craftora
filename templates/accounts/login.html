@@ -1,0 +1,292 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+.login-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F7F1E8;
+    padding: 60px 15px;
+}
+
+.login-card {
+    background: #fff;
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(41,40,32,.08);
+}
+
+.login-title {
+    font-family: 'Playfair Display', serif;
+    color: #292820;
+    font-weight: 700;
+}
+
+.login-subtitle {
+    color: #777;
+    font-size: 14px;
+}
+
+.login-input {
+    border: 1px solid #ddd;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+.login-input:focus {
+    border-color: #B77945;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.12);
+}
+
+.login-btn {
+    background: #B77945;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.login-btn:hover {
+    background: #292820;
+    color: white;
+}
+
+.login-link {
+    color: #B77945;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#loginMessage {
+    font-size: 14px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+
+            <h2 class="login-title">
+                Welcome Back
+            </h2>
+
+            <p class="login-subtitle">
+                Login to continue your Craftora journey.
+            </p>
+
+        </div>
+
+        <div id="loginMessage"></div>
+
+        <form id="loginForm">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    class="form-control login-input"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    class="form-control login-input"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                id="loginButton"
+                class="btn login-btn w-100"
+            >
+                Login to Craftora
+            </button>
+
+        </form>
+
+        <div class="text-center mt-4">
+
+            <p class="mb-0">
+                Don't have an account?
+
+                <a href="/accounts/register-page/" class="login-link">
+                    Create Account
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("loginMessage");
+    const button = document.getElementById("loginButton");
+
+    button.disabled = true;
+    button.textContent = "Logging in...";
+    message.innerHTML = "";
+
+    try {
+
+        // STEP 1: Login API
+        const response = await fetch("/accounts/login/", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Invalid email or password."
+            );
+        }
+
+        // STEP 2: Save JWT tokens
+        CraftoraAuth.saveTokens(data.access, data.refresh);
+
+        message.innerHTML = `
+            <div class="alert alert-success">
+                Login successful! Checking your account...
+            </div>
+        `;
+
+        // STEP 3: Fetch user profile
+        const profileResponse = await CraftoraAuth.apiFetch(
+            "/accounts/profile/"
+        );
+
+        if (!profileResponse.ok) {
+            throw new Error("Unable to load your account profile.");
+        }
+
+        const profile = await profileResponse.json();
+
+        // STEP 4: Artist redirect
+        if (profile.role === "ARTIST") {
+
+            try {
+
+                const sellerResponse = await CraftoraAuth.apiFetch(
+                    "/sellers/dashboard-data/"
+                );
+
+                if (sellerResponse.ok) {
+
+                    // Seller profile exists
+                    window.location.replace("/sellers/dashboard/");
+
+                } else if (sellerResponse.status === 404) {
+
+                    // Seller profile not registered
+                    window.location.replace("/sellers/register-page/");
+
+                } else {
+
+                    const errorData = await sellerResponse.json();
+
+                    throw new Error(
+                        errorData.detail ||
+                        "Unable to check seller account."
+                    );
+
+                }
+
+            } catch (error) {
+
+                throw error;
+
+            }
+
+            return;
+        }
+
+        // STEP 5: Admin redirect
+        if (profile.role === "ADMIN" || profile.is_superuser) {
+
+            window.location.replace("/");
+
+            return;
+        }
+
+        // STEP 6: Customer redirect
+        window.location.replace("/");
+
+    } catch(error) {
+
+        message.innerHTML = `
+            <div class="alert alert-danger">
+                ${error.message}
+            </div>
+        `;
+
+        CraftoraAuth.clearTokens();
+
+        button.disabled = false;
+        button.textContent = "Login to Craftora";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

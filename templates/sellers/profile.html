@@ -1,0 +1,554 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Seller Profile | Craftora{% endblock %}
+
+{% block extra_css %}
+<style>
+.seller-profile-page {
+    background: #f8f5ef;
+    min-height: 100vh;
+    padding: 40px 0 70px;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.profile-header h2 {
+    font-weight: 800;
+    color: #292820;
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    color: #858078;
+    margin: 0;
+}
+
+.profile-status {
+    padding: 9px 17px;
+    border-radius: 30px;
+    background: #fff0d9;
+    color: #a56b20;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-card {
+    background: #fff;
+    border: 1px solid #eee8de;
+    border-radius: 18px;
+    padding: 27px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(41,40,32,.035);
+}
+
+.profile-card h5 {
+    color: #292820;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.profile-card .card-subtitle {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 23px;
+}
+
+.profile-form label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #514d45;
+    margin-bottom: 8px;
+}
+
+.profile-form .form-control {
+    border: 1px solid #e9e3d9;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.profile-form .form-control:focus {
+    border-color: #b77945;
+    box-shadow: 0 0 0 3px rgba(183,121,69,.10);
+}
+
+.profile-form textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.profile-image-box {
+    border: 1px dashed #d9c8b5;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    background: #fcfaf7;
+}
+
+.profile-logo-preview {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #eee5d9;
+    background: #f5eee5;
+}
+
+.profile-banner-preview {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f5eee5;
+}
+
+.profile-upload-label {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 9px 15px;
+    border-radius: 9px;
+    background: #f0e6da;
+    color: #8c5b34;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-upload-label:hover {
+    background: #e9d8c6;
+}
+
+.profile-upload-input {
+    display: none;
+}
+
+.profile-save-btn {
+    background: #a96d3c;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 23px;
+    font-weight: 700;
+}
+
+.profile-save-btn:hover {
+    background: #8e592f;
+    color: #fff;
+}
+
+.profile-save-btn:disabled {
+    opacity: .65;
+}
+
+.profile-info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0ece6;
+    font-size: 13px;
+}
+
+.profile-info-item:last-child {
+    border-bottom: none;
+}
+
+.profile-info-item span {
+    color: #888;
+}
+
+.profile-info-item strong {
+    color: #292820;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.profile-message {
+    display: none;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.profile-message.show {
+    display: block;
+}
+
+.profile-message.success {
+    background: #e8f5eb;
+    color: #287343;
+}
+
+.profile-message.error {
+    background: #fcebea;
+    color: #a33a35;
+}
+
+@media(max-width: 576px) {
+    .seller-profile-page {
+        padding-top: 25px;
+    }
+
+    .profile-card {
+        padding: 19px;
+    }
+
+    .profile-header h2 {
+        font-size: 23px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="seller-profile-page">
+
+<div class="container">
+
+    <!-- PAGE HEADER -->
+    <div class="profile-header">
+
+        <div>
+            <h2>Seller Profile</h2>
+            <p>Manage your shop information and public identity.</p>
+        </div>
+
+        <span class="profile-status" id="sellerProfileStatus">
+            Loading...
+        </span>
+
+    </div>
+
+
+    <!-- MESSAGE -->
+    <div id="profileMessage" class="profile-message"></div>
+
+
+    <!-- LOADING -->
+    <div id="profileLoading" class="text-center py-5">
+        <div class="spinner-border text-secondary"></div>
+        <p class="text-muted mt-3">Loading seller profile...</p>
+    </div>
+
+
+    <!-- PROFILE CONTENT -->
+    <div id="profileContent" class="d-none">
+
+        <form id="sellerProfileForm" class="profile-form">
+
+            <div class="row g-4">
+
+                <!-- LEFT COLUMN -->
+                <div class="col-lg-8">
+
+                    <!-- SHOP INFORMATION -->
+                    <div class="profile-card">
+
+                        <h5>Shop Information</h5>
+
+                        <p class="card-subtitle">
+                            Basic information about your handmade business.
+                        </p>
+
+                        <div class="mb-3">
+                            <label for="shopName">Shop Name *</label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="shopName"
+                                name="shop_name"
+                                maxlength="150"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="shopDescription">
+                                Shop Description
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                id="shopDescription"
+                                name="description"
+                                placeholder="Tell customers about your shop and handmade products..."
+                            ></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="shopPhone">Shop Phone</label>
+
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="shopPhone"
+                                name="phone"
+                                maxlength="15"
+                                placeholder="Enter contact number"
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="shopLocation">Shop Location</label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="shopLocation"
+                                name="location"
+                                placeholder="City, State, Country"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- SOCIAL INFORMATION -->
+                    <div class="profile-card">
+
+                        <h5>Online Presence</h5>
+
+                        <p class="card-subtitle">
+                            Add your website and social media links.
+                        </p>
+
+                        <div class="mb-3">
+
+                            <label for="shopWebsite">Website URL</label>
+
+                            <input
+                                type="url"
+                                class="form-control"
+                                id="shopWebsite"
+                                name="website"
+                                placeholder="https://example.com"
+                            >
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="shopInstagram">
+                                Instagram URL
+                            </label>
+
+                            <input
+                                type="url"
+                                class="form-control"
+                                id="shopInstagram"
+                                name="instagram"
+                                placeholder="https://instagram.com/yourshop"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SHOP IMAGES -->
+                    <div class="profile-card">
+
+                        <h5>Shop Branding</h5>
+
+                        <p class="card-subtitle">
+                            Upload your shop logo and banner.
+                        </p>
+
+                        <div class="mb-4">
+
+                            <label class="d-block mb-3">
+                                Shop Logo
+                            </label>
+
+                            <div class="profile-image-box">
+
+                                <img
+                                    src=""
+                                    id="shopLogoPreview"
+                                    class="profile-logo-preview"
+                                    alt="Shop Logo Preview"
+                                >
+
+                                <br>
+
+                                <label
+                                    for="shopLogo"
+                                    class="profile-upload-label"
+                                >
+                                    <i class="bi bi-camera"></i>
+                                    Upload Logo
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="shopLogo"
+                                    name="logo"
+                                    class="profile-upload-input"
+                                    accept="image/*"
+                                >
+
+                                <small class="d-block text-muted mt-2">
+                                    Recommended: Square image.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="d-block mb-3">
+                                Shop Banner
+                            </label>
+
+                            <div class="profile-image-box">
+
+                                <img
+                                    src=""
+                                    id="shopBannerPreview"
+                                    class="profile-banner-preview"
+                                    alt="Shop Banner Preview"
+                                >
+
+                                <label
+                                    for="shopBanner"
+                                    class="profile-upload-label"
+                                >
+                                    <i class="bi bi-image"></i>
+                                    Upload Banner
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="shopBanner"
+                                    name="banner"
+                                    class="profile-upload-input"
+                                    accept="image/*"
+                                >
+
+                                <small class="d-block text-muted mt-2">
+                                    Recommended: Wide landscape image.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SAVE BUTTON -->
+                    <div class="d-flex justify-content-end mb-4">
+
+                        <button
+                            type="submit"
+                            class="profile-save-btn"
+                            id="saveSellerProfile"
+                        >
+                            <i class="bi bi-check2-circle"></i>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN -->
+                <div class="col-lg-4">
+
+                    <div class="profile-card">
+
+                        <h5>Seller Information</h5>
+
+                        <p class="card-subtitle">
+                            Your account and verification details.
+                        </p>
+
+                        <div class="profile-info-item">
+                            <span>Shop Name</span>
+                            <strong id="profileShopName">-</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Seller Status</span>
+                            <strong id="profileSellerStatus">-</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Commission Rate</span>
+                            <strong id="profileCommissionRate">-</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Shop Slug</span>
+                            <strong id="profileShopSlug">-</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Verification Note</span>
+                            <strong id="profileVerificationNote">-</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-card">
+
+                        <h5>Profile Tips</h5>
+
+                        <p class="text-muted small mt-3">
+                            <i class="bi bi-check-circle text-success"></i>
+                            Use a clear shop logo.
+                        </p>
+
+                        <p class="text-muted small">
+                            <i class="bi bi-check-circle text-success"></i>
+                            Write an attractive shop description.
+                        </p>
+
+                        <p class="text-muted small">
+                            <i class="bi bi-check-circle text-success"></i>
+                            Keep your contact details updated.
+                        </p>
+
+                        <p class="text-muted small mb-0">
+                            <i class="bi bi-check-circle text-success"></i>
+                            Add your social media links.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'js/seller-profile.js' %}"></script>
+{% endblock %}

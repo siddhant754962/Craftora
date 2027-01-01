@@ -1,0 +1,502 @@
+
+/* =====================================================
+   CRAFTORA FOOTER
+   Independent Footer Stylesheet
+===================================================== */
+
+.craftora-footer {
+    width: 100%;
+    background: #292820;
+    color: #f7f1e8;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.craftora-footer * {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   TOP FOOTER
+===================================================== */
+
+.craftora-footer-top {
+    padding: 48px 0 38px;
+    background: #292820;
+}
+
+.craftora-footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 0.85fr 1fr 1.25fr;
+    gap: 35px;
+    align-items: start;
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.craftora-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+
+    color: #f7f1e8 !important;
+    text-decoration: none !important;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.craftora-logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d9b58c;
+    color: #292820;
+
+    border-radius: 11px;
+    font-size: 20px;
+
+    transition: transform 0.3s ease;
+}
+
+.craftora-footer-logo:hover .craftora-logo-icon {
+    transform: rotate(12deg);
+}
+
+.craftora-footer-description {
+    max-width: 290px;
+    margin: 0 0 18px;
+
+    color: #c6beb1;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   SOCIAL ICONS
+===================================================== */
+
+.craftora-footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.craftora-footer-socials a {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 50%;
+
+    color: #f7f1e8 !important;
+    font-size: 14px;
+    text-decoration: none !important;
+
+    transition: all 0.3s ease;
+}
+
+.craftora-footer-socials a:hover {
+    background: #d9b58c;
+    color: #292820 !important;
+    border-color: #d9b58c;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   FOOTER COLUMNS
+===================================================== */
+
+.craftora-footer-column h4 {
+    position: relative;
+    margin: 3px 0 20px;
+    padding-bottom: 11px;
+
+    color: #e6c6a5;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.craftora-footer-column h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 27px;
+    height: 2px;
+
+    background: #b77945;
+    border-radius: 5px;
+}
+
+.craftora-footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.craftora-footer-column ul li {
+    margin-bottom: 11px;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.craftora-footer-column ul li a {
+    color: #c6beb1 !important;
+    font-size: 11px;
+    text-decoration: none !important;
+
+    display: inline-block;
+    transition: all 0.25s ease;
+}
+
+.craftora-footer-column ul li a:hover {
+    color: #e6c6a5 !important;
+    transform: translateX(4px);
+}
+
+
+/* =====================================================
+   ARTIST HELP CARD
+===================================================== */
+
+.craftora-footer-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 17px;
+    padding: 12px;
+
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 9px;
+}
+
+.craftora-footer-help > i {
+    color: #d9b58c;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.craftora-footer-help strong {
+    display: block;
+    color: #f7f1e8;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.craftora-footer-help p {
+    color: #c6beb1;
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =====================================================
+   NEWSLETTER STRIP
+===================================================== */
+
+.craftora-footer-newsletter {
+    background: #343229;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 17px 0;
+}
+
+.craftora-newsletter-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.craftora-newsletter-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.craftora-newsletter-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d9b58c;
+    color: #292820;
+
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.craftora-newsletter-info h4 {
+    color: #f7f1e8;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.craftora-newsletter-info p {
+    color: #c6beb1;
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.craftora-newsletter-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    color: #e6c6a5;
+    font-size: 10px;
+    font-weight: 600;
+
+    border: 1px solid rgba(221,190,169,0.2);
+    border-radius: 30px;
+}
+
+
+/* =====================================================
+   BOTTOM FOOTER
+===================================================== */
+
+.craftora-footer-bottom {
+    background: #24231e;
+    padding: 15px 0;
+}
+
+.craftora-footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.craftora-footer-bottom-inner p {
+    margin: 0;
+    color: #aaa397;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.craftora-footer-bottom-inner strong {
+    color: #e6c6a5;
+}
+
+.craftora-footer-bottom-inner .bi-heart-fill {
+    color: #d98a77;
+    margin: 0 3px;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .craftora-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 35px;
+    }
+
+    .craftora-footer-description {
+        max-width: 350px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 576px) {
+
+    .craftora-footer-top {
+        padding: 32px 0 25px;
+    }
+
+    .craftora-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 18px;
+    }
+
+    .craftora-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .craftora-footer-logo {
+        font-size: 24px;
+    }
+
+    .craftora-footer-description {
+        max-width: 100%;
+        font-size: 11px;
+    }
+
+    .craftora-footer-column h4 {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .craftora-footer-column ul li {
+        margin-bottom: 9px;
+    }
+
+    .craftora-footer-column ul li a {
+        font-size: 10px;
+    }
+
+    .craftora-footer-help {
+        padding: 9px;
+        gap: 7px;
+    }
+
+    .craftora-footer-help p {
+        font-size: 9px;
+    }
+
+    .craftora-footer-newsletter {
+        padding: 14px 0;
+    }
+
+    .craftora-newsletter-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .craftora-newsletter-info h4 {
+        font-size: 14px;
+    }
+
+    .craftora-footer-bottom-inner {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 7px;
+    }
+
+}
+
+
+/* =====================================================
+   EXTRA SMALL PHONES
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .craftora-footer-grid {
+        gap: 22px 12px;
+    }
+
+    .craftora-footer-column ul li a {
+        font-size: 9px;
+    }
+
+    .craftora-footer-description {
+        font-size: 10px;
+    }
+
+}
+
+
+
+/* ==========================================
+   SOCIAL BRAND ICONS
+========================================== */
+
+.craftora-footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 17px;
+}
+
+.craftora-footer-socials a {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #3a382f;
+
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+    font-size: 19px;
+    line-height: 1;
+
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.3s ease;
+}
+
+.craftora-footer-socials .footer-social-instagram:hover {
+    background: #E4405F;
+    border-color: #E4405F;
+    transform: translateY(-3px);
+}
+
+.craftora-footer-socials .footer-social-facebook:hover {
+    background: #1877F2;
+    border-color: #1877F2;
+    transform: translateY(-3px);
+}
+
+.craftora-footer-socials .footer-social-pinterest:hover {
+    background: #E60023;
+    border-color: #E60023;
+    transform: translateY(-3px);
+}
+
+/* Developer credit */
+
+.craftora-footer-credit strong {
+    color: #e6c6a5;
+    font-weight: 600;
+}
+
+.craftora-footer-credit .bi-heart-fill {
+    color: #d98a77;
+    margin: 0 3px;
+}
+
+@media (max-width: 576px) {
+    .craftora-footer-socials a {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+}
