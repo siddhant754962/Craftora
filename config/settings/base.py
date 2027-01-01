@@ -59,6 +59,8 @@ INSTALLED_APPS = [
     'django_filters',
     'corsheaders',
     'rest_framework_simplejwt.token_blacklist',
+    'cloudinary_storage',
+    'cloudinary',
 
     # Craftora Local Apps
     "accounts.apps.AccountsConfig",
@@ -277,3 +279,10 @@ RAZORPAY_WEBHOOK_SECRET = config(
     "RAZORPAY_WEBHOOK_SECRET",
     default=""
 )
+
+# Cloudinary Configuration
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': config('CLOUDINARY_CLOUD_NAME', default=''),
+    'API_KEY': config('CLOUDINARY_API_KEY', default=''),
+    'API_SECRET': config('CLOUDINARY_API_SECRET', default=''),
+}
