@@ -6,182 +6,728 @@
 {% block content %}
 
 <style>
-    .wishlist-page {
-        background: #F7F1E8;
-        min-height: 85vh;
-        padding: 45px 0;
-        color: #292820;
-    }
+/* =========================================
+   CRAFTORA WISHLIST - SCOPED DESIGN SYSTEM
+========================================= */
 
-    .wishlist-hero {
-        background: linear-gradient(135deg, #292820, #6B705C);
-        color: white;
+.wishlist-page {
+    --wl-bg: #faf8f4;
+    --wl-white: #ffffff;
+    --wl-ink: #28342d;
+    --wl-muted: #74796f;
+    --wl-green: #304b3b;
+    --wl-green-dark: #22382b;
+    --wl-gold: #b77945;
+    --wl-gold-dark: #925a31;
+    --wl-border: #e9e3d9;
+    --wl-soft: #f3eee6;
+    --wl-danger: #a5483d;
+
+    min-height: 85vh;
+    padding: 38px 0 75px;
+    background: var(--wl-bg);
+    color: var(--wl-ink);
+    overflow: hidden;
+}
+
+.wishlist-page,
+.wishlist-page * {
+    box-sizing: border-box;
+}
+
+.wishlist-page .container {
+    max-width: 1320px;
+}
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.wishlist-page .wishlist-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    color: var(--wl-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wishlist-page .wishlist-topline a {
+    color: var(--wl-green);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.wishlist-page .wishlist-topline a:hover {
+    color: var(--wl-gold-dark);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.wishlist-page .wishlist-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 48px;
+    margin-bottom: 28px;
+    border-radius: 24px;
+    background: #304b3b;
+    color: #ffffff;
+    box-shadow: 0 18px 42px rgba(35, 55, 42, .12);
+}
+
+.wishlist-page .wishlist-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 320px;
+    height: 320px;
+    top: -180px;
+    right: -70px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+}
+
+.wishlist-page .wishlist-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
+    bottom: -150px;
+    right: 100px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.wishlist-page .wishlist-hero-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.wishlist-page .wishlist-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50px;
+    background: rgba(255,255,255,.08);
+    color: #f6dfc7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.wishlist-page .wishlist-hero h1 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.wishlist-page .wishlist-hero p {
+    max-width: 540px;
+    margin: 0;
+    color: #e2e8e1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.wishlist-page .wishlist-hero-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 14px 21px;
+    border: 1px solid #ffffff;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #304b3b;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.wishlist-page .wishlist-hero-action:hover {
+    background: #f1e7da;
+    color: #22382b;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.wishlist-page .wishlist-overview {
+    display: grid;
+    grid-template-columns: minmax(220px, .8fr) minmax(0, 2fr);
+    gap: 17px;
+    margin-bottom: 35px;
+}
+
+.wishlist-page .wishlist-stat,
+.wishlist-page .wishlist-note {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 105px;
+    padding: 21px;
+    border: 1px solid var(--wl-border);
+    border-radius: 16px;
+    background: var(--wl-white);
+}
+
+.wishlist-page .wishlist-stat-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 49px;
+    width: 49px;
+    height: 49px;
+    border-radius: 15px;
+    background: #f8ece9;
+    color: #b44e4e;
+    font-size: 21px;
+}
+
+.wishlist-page .wishlist-stat h3 {
+    margin: 0 0 4px;
+    color: var(--wl-ink);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.wishlist-page .wishlist-stat small {
+    color: var(--wl-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wishlist-page .wishlist-note {
+    color: var(--wl-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.wishlist-page .wishlist-note i {
+    flex-shrink: 0;
+    color: var(--wl-gold);
+    font-size: 23px;
+}
+
+/* =========================================
+   MESSAGE AREA
+========================================= */
+
+.wishlist-page #wishlistMessage {
+    margin-bottom: 20px;
+}
+
+.wishlist-page #wishlistMessage:empty {
+    display: none;
+}
+
+.wishlist-page #wishlistMessage .alert {
+    border: 1px solid var(--wl-border);
+    border-radius: 12px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.wishlist-page .wishlist-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.wishlist-page .wishlist-section-head h2 {
+    margin: 0;
+    color: var(--wl-ink);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.wishlist-page .wishlist-section-head p {
+    margin: 6px 0 0;
+    color: var(--wl-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.wishlist-page #wishlistContainer > .row {
+    --bs-gutter-x: 20px;
+    --bs-gutter-y: 20px;
+}
+
+.wishlist-page .wishlist-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--wl-border);
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(30, 40, 32, .035);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.wishlist-page .wishlist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(30, 40, 32, .11);
+}
+
+.wishlist-page .wishlist-product-link {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #f0ece5;
+}
+
+.wishlist-page .wishlist-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    object-fit: cover;
+    background: #f0ece5;
+    transition: transform .35s ease;
+}
+
+.wishlist-page .wishlist-card:hover .wishlist-image {
+    transform: scale(1.04);
+}
+
+.wishlist-page .wishlist-no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    color: #a6a69b;
+    font-size: 38px;
+}
+
+.wishlist-page .wishlist-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px;
+}
+
+.wishlist-page .wishlist-body h5 {
+    display: -webkit-box;
+    overflow: hidden;
+    min-height: 42px;
+    margin: 0 0 8px;
+    color: #28342d;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.wishlist-page .wishlist-artist {
+    overflow: hidden;
+    margin: 0 0 13px;
+    color: #77796f;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wishlist-page .wishlist-price {
+    margin-top: auto;
+    margin-bottom: 16px;
+    color: #925a31;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* =========================================
+   PRODUCT BUTTONS
+========================================= */
+
+.wishlist-page .wishlist-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+}
+
+.wishlist-page .wishlist-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #304b3b;
+    border-radius: 9px;
+    background: #304b3b;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.wishlist-page .wishlist-btn:hover {
+    border-color: #22382b;
+    background: #22382b;
+    color: #ffffff;
+}
+
+.wishlist-page .wishlist-remove {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    min-height: 43px;
+    border: 1px solid #f0ded7;
+    border-radius: 9px;
+    background: #fbf1ed;
+    color: #a5483d;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.wishlist-page .wishlist-remove:hover {
+    background: #f3ded6;
+    color: #87382e;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.wishlist-page .wishlist-empty {
+    padding: 65px 22px;
+    border: 1px dashed #d9cbbb;
+    border-radius: 20px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.wishlist-page .wishlist-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 25px;
+    background: #f8ece9;
+    color: #b44e4e;
+    font-size: 33px;
+}
+
+.wishlist-page .wishlist-empty h4 {
+    margin: 0 0 9px;
+    color: var(--wl-ink);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.wishlist-page .wishlist-empty p {
+    max-width: 430px;
+    margin: 0 auto 22px;
+    color: var(--wl-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.wishlist-page .wishlist-empty .wishlist-btn {
+    display: inline-flex;
+    flex: initial;
+    min-height: 45px;
+    padding: 12px 19px;
+}
+
+/* =========================================
+   LOADING STATE
+========================================= */
+
+.wishlist-page .wishlist-loading {
+    padding: 55px 15px;
+    text-align: center;
+    color: var(--wl-muted);
+}
+
+.wishlist-page .wishlist-loading .spinner-border {
+    color: var(--wl-gold);
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+    .wishlist-page .wishlist-hero {
         padding: 35px;
-        border-radius: 20px;
-        margin-bottom: 30px;
     }
 
-    .wishlist-stat {
-        background: white;
-        padding: 20px;
-        border-radius: 14px;
-        border: 1px solid #eee5dc;
+    .wishlist-page .wishlist-overview {
+        grid-template-columns: 1fr 1.5fr;
     }
 
-    .wishlist-card {
-        background: white;
-        border-radius: 16px;
-        overflow: hidden;
-        border: 1px solid #eee5dc;
-        height: 100%;
-        transition: .25s;
+    .wishlist-page .wishlist-body {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 767.98px) {
+    .wishlist-page {
+        padding: 23px 0 50px;
     }
 
-    .wishlist-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0,0,0,.07);
-    }
-
-    .wishlist-image {
-        width: 100%;
-        height: 230px;
-        object-fit: cover;
-        background: #f5eee6;
-    }
-
-    .wishlist-body {
-        padding: 20px;
-    }
-
-    .wishlist-price {
-        color: #B77945;
-        font-size: 20px;
-        font-weight: 700;
-    }
-
-    .wishlist-btn {
-        background: #B77945;
-        color: white;
-        border: none;
-        padding: 10px 14px;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-
-    .wishlist-btn:hover {
-        background: #965d32;
-        color: white;
-    }
-
-    .wishlist-remove {
-        background: #f5eee6;
-        color: #965d32;
-        border: none;
-        padding: 10px 13px;
-        border-radius: 8px;
-    }
-
-    .wishlist-empty {
-        background: white;
+    .wishlist-page .wishlist-hero {
+        padding: 29px 23px;
         border-radius: 18px;
-        padding: 65px 20px;
-        text-align: center;
     }
 
-    .wishlist-empty i {
-        font-size: 65px;
-        color: #B77945;
+    .wishlist-page .wishlist-hero-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
     }
 
-    .wishlist-artist {
+    .wishlist-page .wishlist-hero-action {
+        width: 100%;
+    }
+
+    .wishlist-page .wishlist-overview {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .wishlist-page .wishlist-stat,
+    .wishlist-page .wishlist-note {
+        min-height: 85px;
+        padding: 16px;
+    }
+
+    .wishlist-page .wishlist-section-head h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .wishlist-page .wishlist-topline {
+        font-size: 11px;
+    }
+
+    .wishlist-page .wishlist-hero h1 {
+        font-size: 34px;
+    }
+
+    .wishlist-page .wishlist-hero p {
         font-size: 13px;
-        color: #888;
     }
 
-    @media(max-width:576px) {
-        .wishlist-hero {
-            padding: 25px 20px;
-        }
-
-        .wishlist-image {
-            height: 190px;
-        }
+    .wishlist-page .wishlist-card {
+        border-radius: 14px;
     }
+
+    .wishlist-page .wishlist-product-link {
+        aspect-ratio: 5 / 4;
+    }
+
+    .wishlist-page .wishlist-image {
+        min-height: 150px;
+    }
+
+    .wishlist-page .wishlist-body {
+        padding: 13px;
+    }
+
+    .wishlist-page .wishlist-body h5 {
+        min-height: 0;
+        font-size: 14px;
+    }
+
+    .wishlist-page .wishlist-price {
+        font-size: 19px;
+    }
+
+    .wishlist-page .wishlist-btn {
+        font-size: 12px;
+        padding: 9px 7px;
+    }
+
+    .wishlist-page .wishlist-remove {
+        flex-basis: 40px;
+        width: 40px;
+    }
+
+    .wishlist-page .wishlist-empty {
+        padding: 45px 15px;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .wishlist-page .wishlist-hero {
+        padding: 24px 17px;
+    }
+
+    .wishlist-page .wishlist-hero h1 {
+        font-size: 29px;
+    }
+
+    .wishlist-page .wishlist-body {
+        padding: 11px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .wishlist-page *,
+    .wishlist-page *::before,
+    .wishlist-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
 </style>
+
 
 <div class="wishlist-page">
 
     <div class="container">
 
-        <!-- HERO -->
-        <div class="wishlist-hero">
+        <!-- TOPLINE -->
+        <div class="wishlist-topline">
+            <span>CRAFTORA / YOUR ACCOUNT</span>
 
-            <div class="d-flex justify-content-between
-                align-items-center flex-wrap gap-3">
+            <a href="/products/">
+                <i class="bi bi-arrow-left me-1"></i>
+                Continue exploring
+            </a>
+        </div>
+
+
+        <!-- HERO -->
+        <section class="wishlist-hero">
+
+            <div class="wishlist-hero-inner">
 
                 <div>
-                    <span class="badge bg-light text-dark mb-3">
-                        CUSTOMER ACCOUNT
+
+                    <span class="wishlist-eyebrow">
+                        <i class="bi bi-stars"></i>
+                        YOUR PERSONAL COLLECTION
                     </span>
 
-                    <h1 class="fw-bold mb-2">
+                    <h1>
                         <i class="bi bi-heart-fill me-2"></i>
                         My Wishlist
                     </h1>
 
-                    <p class="mb-0">
-                        Your favourite handmade creations, all in one place.
+                    <p>
+                        Keep the handmade pieces you love close.
+                        Your favourite creations from independent
+                        artisans, all in one place.
                     </p>
+
                 </div>
 
-                <a href="/products/" class="btn btn-light fw-semibold">
-                    <i class="bi bi-shop me-2"></i>
-                    Explore Products
+                <a href="/products/" class="wishlist-hero-action">
+                    <i class="bi bi-shop-window"></i>
+                    Discover Handmade
                 </a>
 
             </div>
 
-        </div>
+        </section>
 
-        <!-- STATISTICS -->
-        <div class="row mb-4">
 
-            <div class="col-md-4">
+        <!-- OVERVIEW -->
+        <section class="wishlist-overview">
 
-                <div class="wishlist-stat">
+            <div class="wishlist-stat">
 
-                    <div class="d-flex align-items-center gap-3">
+                <div class="wishlist-stat-icon">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
 
-                        <i class="bi bi-heart fs-2 text-danger"></i>
-
-                        <div>
-                            <h3 class="fw-bold mb-0"
-                                id="wishlistCount">0</h3>
-
-                            <small class="text-muted">
-                                Saved Products
-                            </small>
-                        </div>
-
-                    </div>
-
+                <div>
+                    <h3 id="wishlistCount">0</h3>
+                    <small>Saved Creations</small>
                 </div>
 
             </div>
 
+
+            <div class="wishlist-note">
+
+                <i class="bi bi-hand-heart"></i>
+
+                <span>
+                    Every saved piece celebrates the skill and story
+                    of an artisan. When you are ready, move your
+                    favourite creation to your cart.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGES -->
+        <div id="wishlistMessage" aria-live="polite"></div>
+
+
+        <!-- SECTION HEADING -->
+        <div class="wishlist-section-head">
+
+            <div>
+                <h2>Your Saved Pieces</h2>
+
+                <p>
+                    A little collection of things worth keeping.
+                </p>
+            </div>
+
         </div>
 
-        <!-- MESSAGE -->
-        <div id="wishlistMessage"></div>
 
-        <!-- PRODUCTS -->
-        <div id="wishlistContainer">
+        <!-- WISHLIST PRODUCTS -->
+        <div id="wishlistContainer" aria-live="polite">
 
-            <div class="text-center py-5">
+            <div class="wishlist-loading">
 
-                <div class="spinner-border text-warning"></div>
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
 
-                <p class="text-muted mt-3">
+                <p class="mt-3">
                     Loading your wishlist...
                 </p>
 
@@ -193,7 +739,9 @@
 
 </div>
 
+
 {% endblock %}
+
 
 {% block extra_js %}
 
@@ -211,13 +759,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let wishlistItems = [];
 
+
+    // =====================================
     // AUTHENTICATION
-    if (!window.CraftoraAuth ||
-        !CraftoraAuth.isLoggedIn()) {
+    // =====================================
+
+    if (
+        !window.CraftoraAuth ||
+        !CraftoraAuth.isLoggedIn()
+    ) {
 
         container.innerHTML = `
             <div class="alert alert-warning">
                 Please login to view your wishlist.
+
                 <a href="/accounts/login-page/" class="alert-link">
                     Login Now
                 </a>
@@ -225,154 +780,240 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
 
         return;
+
     }
 
+
+    // =====================================
     // ESCAPE HTML
+    // =====================================
+
     function escapeHTML(value) {
 
         return String(value ?? "").replace(/[&<>"']/g, char => ({
+
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#039;"
+
         })[char]);
 
     }
 
-    // PRICE
+
+    // =====================================
+    // FORMAT PRICE
+    // =====================================
+
     function formatPrice(value) {
 
         return Number(value || 0).toLocaleString("en-IN", {
+
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
+
         });
 
     }
 
-    // MESSAGE
+
+    // =====================================
+    // SHOW MESSAGE
+    // =====================================
+
     function showMessage(type, message) {
 
         messageBox.innerHTML = `
-            <div class="alert alert-${type}">
+            <div class="alert alert-${type}" role="alert">
                 ${escapeHTML(message)}
             </div>
         `;
 
     }
 
-    // RENDER EMPTY
+
+    // =====================================
+    // EMPTY WISHLIST
+    // =====================================
+
     function renderEmpty() {
 
         container.innerHTML = `
+
             <div class="wishlist-empty">
 
-                <i class="bi bi-heart"></i>
+                <div class="wishlist-empty-icon">
+                    <i class="bi bi-heart"></i>
+                </div>
 
-                <h4 class="fw-bold mt-3">
+                <h4>
                     Your Wishlist is Empty
                 </h4>
 
-                <p class="text-muted">
-                    Save your favourite handmade products here.
+                <p>
+                    You haven't saved any handmade products yet.
+                    Explore our collection and save the creations
+                    you love.
                 </p>
 
-                <a href="/products/" class="wishlist-btn text-decoration-none">
+                <a href="/products/" class="wishlist-btn">
+
                     <i class="bi bi-shop me-2"></i>
+
                     Explore Products
+
                 </a>
 
             </div>
+
         `;
 
     }
 
-    // RENDER PRODUCTS
+
+    // =====================================
+    // RENDER WISHLIST
+    // =====================================
+
     function renderWishlist() {
 
         countElement.textContent = wishlistItems.length;
 
         if (!wishlistItems.length) {
+
             renderEmpty();
+
             return;
+
         }
 
+
         container.innerHTML = `
+
             <div class="row g-4">
 
                 ${wishlistItems.map(item => {
 
-                    const product = item.product_details || item.product || {};
+                    const product =
+                        item.product_details ||
+                        item.product ||
+                        {};
 
-                    const productId = typeof item.product === "object"
+                    const productId =
+                        typeof item.product === "object"
                         ? item.product.id
                         : item.product;
 
-                    const image = product.main_image ||
-                        (product.images?.find(img => img.is_primary)?.image) ||
+
+                    const image =
+                        product.main_image ||
+                        (
+                            product.images?.find(
+                                img => img.is_primary
+                            )?.image
+                        ) ||
                         product.images?.[0]?.image ||
                         "";
 
+
                     const productURL = product.slug
+
                         ? `/products/${encodeURIComponent(product.slug)}/`
+
                         : `/products/${encodeURIComponent(productId)}/`;
 
+
                     return `
-                        <div class="col-md-6 col-lg-4 col-xl-3">
+
+                        <div class="col-6 col-md-6 col-lg-4 col-xl-3">
 
                             <div class="wishlist-card">
 
-                                <a href="${productURL}">
+                                <a
+                                    href="${productURL}"
+                                    class="wishlist-product-link"
+                                >
+
                                     ${
                                         image
+
                                         ? `
+
                                             <img
                                                 src="${escapeHTML(image)}"
                                                 class="wishlist-image"
-                                                alt="${escapeHTML(product.name)}"
+                                                alt="${escapeHTML(product.name || "Handmade product")}"
+                                                loading="lazy"
                                                 onerror="this.style.display='none'"
                                             >
+
                                         `
+
                                         : `
-                                            <div class="wishlist-image
-                                                d-flex align-items-center
-                                                justify-content-center">
-                                                <i class="bi bi-image fs-1 text-secondary"></i>
+
+                                            <div class="wishlist-no-image">
+                                                <i class="bi bi-image"></i>
                                             </div>
+
                                         `
                                     }
+
                                 </a>
+
 
                                 <div class="wishlist-body">
 
-                                    <h5 class="fw-bold mb-2">
-                                        ${escapeHTML(product.name || "Product")}
+                                    <h5>
+                                        ${escapeHTML(
+                                            product.name || "Product"
+                                        )}
                                     </h5>
 
-                                    <p class="wishlist-artist mb-2">
-                                        By ${escapeHTML(product.artist_name || "Craftora Artist")}
+
+                                    <p class="wishlist-artist">
+
+                                        By ${escapeHTML(
+                                            product.artist_name ||
+                                            "Craftora Artist"
+                                        )}
+
                                     </p>
 
-                                    <div class="wishlist-price mb-3">
+
+                                    <div class="wishlist-price">
+
                                         ₹${formatPrice(product.price)}
+
                                     </div>
 
-                                    <div class="d-flex gap-2">
+
+                                    <div class="wishlist-actions">
 
                                         <button
-                                            class="wishlist-btn flex-grow-1"
+                                            type="button"
+                                            class="wishlist-btn"
                                             onclick="moveToCart(${Number(item.id)})"
                                         >
-                                            <i class="bi bi-cart-plus me-1"></i>
+
+                                            <i class="bi bi-cart-plus"></i>
+
                                             Add to Cart
+
                                         </button>
 
+
                                         <button
+                                            type="button"
                                             class="wishlist-remove"
                                             onclick="removeWishlistItem(${Number(item.id)})"
-                                            title="Remove"
+                                            title="Remove from wishlist"
+                                            aria-label="Remove from wishlist"
                                         >
+
                                             <i class="bi bi-trash"></i>
+
                                         </button>
 
                                     </div>
@@ -382,16 +1023,22 @@ document.addEventListener("DOMContentLoaded", function () {
                             </div>
 
                         </div>
+
                     `;
 
                 }).join("")}
 
             </div>
+
         `;
 
     }
 
+
+    // =====================================
     // LOAD WISHLIST
+    // =====================================
+
     async function loadWishlist() {
 
         try {
@@ -400,58 +1047,105 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const data = await response.json();
 
+
             if (!response.ok) {
-                throw new Error(data.detail || "Unable to load wishlist.");
+
+                throw new Error(
+                    data.detail || "Unable to load wishlist."
+                );
+
             }
 
+
             wishlistItems = Array.isArray(data)
+
                 ? data
-                : (data.items || data.results || []);
+
+                : (
+                    data.items ||
+                    data.results ||
+                    []
+                );
+
 
             renderWishlist();
 
-        } catch (error) {
+        }
+
+        catch (error) {
 
             console.error("Wishlist Error:", error);
 
             container.innerHTML = `
+
                 <div class="alert alert-danger">
+
                     ${escapeHTML(error.message)}
-                    <button class="btn btn-sm btn-outline-danger ms-2"
-                        onclick="loadWishlist()">
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger ms-2"
+                        onclick="loadWishlist()"
+                    >
                         Retry
                     </button>
+
                 </div>
+
             `;
 
         }
 
     }
 
+
+    // =====================================
     // REMOVE WISHLIST ITEM
+    // =====================================
+
     window.removeWishlistItem = async function (itemId) {
 
         try {
 
             const response = await CraftoraAuth.apiFetch(
+
                 `/cart/wishlist/items/${itemId}/remove/`,
-                { method: "DELETE" }
+
+                {
+                    method: "DELETE"
+                }
+
             );
+
 
             if (!response.ok) {
+
                 const data = await response.json();
-                throw new Error(data.detail || "Unable to remove item.");
+
+                throw new Error(
+                    data.detail || "Unable to remove item."
+                );
+
             }
 
+
             wishlistItems = wishlistItems.filter(
+
                 item => Number(item.id) !== Number(itemId)
+
             );
+
 
             renderWishlist();
 
-            showMessage("success", "Product removed from wishlist.");
+            showMessage(
+                "success",
+                "Product removed from wishlist."
+            );
 
-        } catch (error) {
+        }
+
+        catch (error) {
 
             showMessage("danger", error.message);
 
@@ -459,31 +1153,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
     };
 
+
+    // =====================================
     // MOVE TO CART
+    // =====================================
+
     window.moveToCart = async function (itemId) {
 
         try {
 
             const response = await CraftoraAuth.apiFetch(
+
                 `/cart/wishlist/items/${itemId}/move-to-cart/`,
-                { method: "POST" }
+
+                {
+                    method: "POST"
+                }
+
             );
+
 
             const data = await response.json();
 
+
             if (!response.ok) {
-                throw new Error(data.detail || "Unable to move product to cart.");
+
+                throw new Error(
+                    data.detail || "Unable to move product to cart."
+                );
+
             }
 
+
             wishlistItems = wishlistItems.filter(
+
                 item => Number(item.id) !== Number(itemId)
+
             );
+
 
             renderWishlist();
 
-            showMessage("success", "Product moved to your cart.");
+            showMessage(
+                "success",
+                "Product moved to your cart."
+            );
 
-        } catch (error) {
+        }
+
+        catch (error) {
 
             showMessage("danger", error.message);
 
@@ -491,7 +1209,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     };
 
+
+    // =====================================
     // INITIALIZE
+    // =====================================
+
     loadWishlist();
 
 });
